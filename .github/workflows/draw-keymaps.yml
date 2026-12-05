@@ -6,6 +6,7 @@ on:
       - "config/*.keymap"
       - "config/*.json"
       - "merge_layers.py"
+      - "corne-layout.json"
       - "keymap_drawer.config.yaml"
       - ".github/workflows/draw-keymaps.yml"
 
@@ -25,20 +26,23 @@ jobs:
       - name: Install keymap-drawer
         run: pip install keymap-drawer
 
-      - name: Parse, merge and draw
+      - name: Parse and draw
         run: |
           KEYMAP=$(ls config/*.keymap | head -n 1)
           NAME=$(basename "$KEYMAP" .keymap)
-          # ZMK keyboard name used to fetch the physical layout.
+          # ZMK keyboard name, used only for the standard all-layers image.
           # Change this if your keyboard is not called "corne".
           KEYBOARD=corne
 
           mkdir -p keymap-drawer
-          keymap -c keymap_drawer.config.yaml parse -z "$KEYMAP" > "keymap-drawer/$NAME.yaml"
-          keymap -c keymap_drawer.config.yaml draw -z "$KEYBOARD" "keymap-drawer/$NAME.yaml" > "keymap-drawer/$NAME.svg"
 
-          python merge_layers.py "keymap-drawer/$NAME.yaml" "keymap-drawer/merged.yaml"
-          keymap -c keymap_drawer.config.yaml draw -z "$KEYBOARD" keymap-drawer/merged.yaml > keymap-drawer/merged.svg
+          # 1. Standard image: every layer, default look
+          keymap parse -z "$KEYMAP" > "keymap-drawer/$NAME.yaml"
+          keymap draw -z "$KEYBOARD" "keymap-drawer/$NAME.yaml" > "keymap-drawer/$NAME.svg"
+
+          # 2. Basic Layers image: several layers on one set of keys
+          python merge_layers.py "keymap-drawer/$NAME.yaml" keymap-drawer/basic-layers.yaml corne-layout.json /tmp/basic-layers-layout.json
+          keymap -c keymap_drawer.config.yaml draw -j /tmp/basic-layers-layout.json keymap-drawer/basic-layers.yaml > keymap-drawer/basic-layers.svg
 
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
