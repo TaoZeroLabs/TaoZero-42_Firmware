@@ -16,7 +16,7 @@ layers:
     tl: '9'
     bl: _
   - br: T
-    tl: $$g_del$$
+    tr: $$g_del$$
     type: func
   - br: Y
     type: func
@@ -64,7 +64,7 @@ layers:
     bl: '{'
     tr: $$g_right$$
   - bl: '}'
-    tl: $$g_del_w$$
+    tr: $$g_del_w$$
   - tr: $$g_vol_dn$$
     h: CTRL
   - tl: '='

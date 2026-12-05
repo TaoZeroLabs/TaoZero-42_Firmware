@@ -249,7 +249,7 @@ use.func { fill: #ffffff; stroke: #ffffff; }
 </g>
 <g transform="translate(396, 54)" class="key func keypos-5">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key func"/>
-<use href="#g_del" xlink:href="#g_del" x="-23" y="-23" height="22" width="22.0" class="key func tl glyph g_del"/>
+<use href="#g_del" xlink:href="#g_del" x="1" y="-23" height="22" width="22.0" class="key func tr glyph g_del"/>
 <text x="23" y="23" class="key func br">T</text>
 </g>
 <g transform="translate(684, 54)" class="key func keypos-6">
@@ -346,7 +346,7 @@ use.func { fill: #ffffff; stroke: #ffffff; }
 </g>
 <g transform="translate(972, 135)" class="key keypos-22">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
-<use href="#g_del_w" xlink:href="#g_del_w" x="-23" y="-23" height="22" width="22.0" class="key tl glyph g_del_w"/>
+<use href="#g_del_w" xlink:href="#g_del_w" x="1" y="-23" height="22" width="22.0" class="key tr glyph g_del_w"/>
 <text x="-23" y="23" class="key bl">}</text>
 </g>
 <g transform="translate(1044, 135)" class="key keypos-23">
