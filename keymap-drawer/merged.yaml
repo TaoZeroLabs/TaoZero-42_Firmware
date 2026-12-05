@@ -3,10 +3,11 @@ layout:
 layers:
   Merged:
   - bl: +
-    tr: BT
+    tr: $$g_bt0$$
+    t: Tab
   - br: Q
     bl: ;
-    tr: BT
+    tr: $$g_bt1$$
   - br: W
     bl: '7'
     tl: '&'
@@ -17,28 +18,27 @@ layers:
     bl: '9'
     tl: _
   - br: T
-    bl: BACKSPACE
-    tl: DELETE
+    tl: $$g_del$$
     type: func
-    tr: Fn
   - br: Y
     type: func
-    tr: Fn
   - br: U
     tl: '['
   - br: I
     tl: ']'
-    tr: UPARROW
+    tr: $$g_up$$
   - br: O
     tl: /
   - br: P
     tl: \
-  - tr: VOLUMEUP
+  - tr: $$g_vol_up$$
+    t: Caps
   - bl: '-'
-    tr: BT
+    tr: $$g_bt2$$
+    t: Ctrl
   - br: A
     bl: '0'
-    tr: BT
+    tr: $$g_bt3$$
   - br: S
     bl: '4'
     tl: $
@@ -55,20 +55,22 @@ layers:
     bl: ':'
   - br: J
     tl: (
-    tr: LEFT
+    tr: $$g_left$$
   - br: K
     tl: )
-    tr: DOWN
+    tr: $$g_down$$
   - br: L
     tl: '{'
-    tr: RIGHT
+    tr: $$g_right$$
   - tl: '}'
-  - tr: VOLDN
+  - tr: $$g_vol_dn$$
+    t: Ctrl
   - bl: '='
-    tr: BT
+    tr: $$g_bt4$$
+    t: GUI
   - br: Z
     bl: ','
-    tr: BTCLR
+    tr: $$g_btx$$
   - br: X
     bl: '1'
     tl: '!'
@@ -88,14 +90,16 @@ layers:
   - tl: '>'
   - tl: '|'
   - tl: '~'
-  - tr: MUTE
-  - tl: ESCAPE
-  - t: NumPunc
-    type: numpunc
-  - t: Nav
-    type: nav
-  - t: Mouse
-    type: mouse
-  - t: Symbols
-    type: symbols
-  - bl: BACKSPACE
+    t: Alt
+  - tr: $$g_mute$$
+    t: GUI
+  - s: Shift
+    h: Esc
+  - type: numpunc
+  - type: nav
+    t: Nav
+  - type: mouse
+    t: Mouse
+  - type: symbols
+  - s: Shift
+    h: $$g_bksp$$
