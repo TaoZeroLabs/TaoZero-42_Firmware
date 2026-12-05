@@ -1,0 +1,63 @@
+draw_config:
+  key_w: 72
+  key_h: 72
+  small_pad: 11        # distance of legends from the key edge
+  glyph_tap_size: 20
+  glyph_hold_size: 24
+  glyph_shifted_size: 22
+  svg_extra_style: |
+    /* ---------- keys: black, white text ---------- */
+    rect.key { fill: #000000; stroke: #444444; }
+    text { fill: #ffffff; }
+    text.label { fill: #888888; stroke: none; }
+
+    /* ---------- font sizes ---------- */
+    text.tap, text.hold, text.shifted { font-size: 19px; font-weight: bold; }
+    text.tl, text.tr, text.bl, text.br, text.left { font-size: 21px; font-weight: bold; }
+
+    /* ---------- corner legend colors (text and glyphs) ---------- */
+    text.br { fill: #ffffff; }
+    text.tl { fill: #b90301; }
+    text.bl, text.left { fill: #4bb902; }
+    text.tr { fill: #038eff; }
+    use.hold, use.shifted { fill: #ffffff; stroke: #ffffff; }
+    use.tl { fill: #b90301; stroke: #b90301; }
+    use.bl { fill: #4bb902; stroke: #4bb902; }
+    use.tr { fill: #038eff; stroke: #038eff; }
+    use.g_del { fill: #4bb902; stroke: #4bb902; }
+    use.g_del_w { fill: #ffffff; stroke: #ffffff; }
+    use.g_up, use.g_down, use.g_left, use.g_right,
+    use.g_clk_l, use.g_clk_r, use.g_clk_m { fill: #ffffff; stroke: #ffffff; }
+
+    /* ---------- layer-switch keys: background = the legend color of that layer ---------- */
+    rect.numpunc { fill: #b90301; }
+    rect.symbols { fill: #4bb902; }
+    rect.func    { fill: #038eff; }
+    rect.nav, rect.mouse { fill: #ffffff; }
+    text.nav, text.mouse { fill: #000000; }
+    use.func { fill: #ffffff; stroke: #ffffff; }
+  glyphs:
+    g_clk_l: '<svg viewBox="-6.29 0 17.29 25.14"><path d="M11 16 A11 16 0 0 0 0 0 V16 Z" stroke="none"/></svg>'
+    g_clk_r: '<svg viewBox="-6.29 0 17.29 25.14"><path d="M0 16 A11 16 0 0 1 11 0 V16 Z" stroke="none"/></svg>'
+    g_clk_m: '<svg viewBox="-9.14 0 25.14 25.14"><path d="M3 0 H7 V16 H3 Z M9 0 H13 V16 H9 Z" stroke="none"/></svg>'
+    g_up: '<svg viewBox="-7.29 4 28.29 25.14"><path d="M12 4 L21 20 H3 Z" stroke="none"/></svg>'
+    g_down: '<svg viewBox="-7.29 4 28.29 25.14"><path d="M12 20 L3 4 H21 Z" stroke="none"/></svg>'
+    g_left: '<svg viewBox="-5.14 3 25.14 28.29"><path d="M4 12 L20 3 V21 Z" stroke="none"/></svg>'
+    g_right: '<svg viewBox="-5.14 3 25.14 28.29"><path d="M20 12 L4 3 V21 Z" stroke="none"/></svg>'
+    g_bt0: '<svg viewBox="-8.12 0 35.72 29.25"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M5.5 0 C10 0 11 3.5 11 10 C11 16.5 10 20 5.5 20 C1 20 0 16.5 0 10 C0 3.5 1 0 5.5 0 Z" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>'
+    g_bt1: '<svg viewBox="-8.12 0 35.72 29.25"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M1 5 L6 0 V20" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>'
+    g_bt2: '<svg viewBox="-8.12 0 35.72 29.25"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M0.5 5 C0.5 2 3 0 5.5 0 C8.5 0 10.5 2 10.5 5.5 C10.5 9 7 11.5 0.5 20 H11" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>'
+    g_bt3: '<svg viewBox="-8.12 0 35.72 29.25"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M1 3 C2 1 3.5 0 5.5 0 C8.5 0 10.5 2 10.5 5 C10.5 8.5 7.5 10 4.5 10 C8 10 11 11.5 11 15 C11 18.5 8.5 20 5.5 20 C3 20 1.5 19 0.5 17" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>'
+    g_bt4: '<svg viewBox="-8.12 0 35.72 29.25"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M8 20 V0 L0.5 14 H11.5" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>'
+    g_bt5: '<svg viewBox="-8.12 0 35.72 29.25"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M10 0.5 H2.5 L1.5 9 C3 7.8 4.5 7.3 6 7.3 C9 7.3 11 9.5 11 13.5 C11 17.5 9 20 5.5 20 C3 20 1.3 19 0.5 17" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>'
+    g_bt6: '<svg viewBox="-8.12 0 35.72 29.25"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M9.5 2 C8.5 1 7 0 5.5 0 C2.5 0 0.5 4 0.5 10 C0.5 17 2.5 20 5.5 20 C8.5 20 10.5 17.5 10.5 14 C10.5 10.5 8.5 8.5 5.5 8.5 C3 8.5 1.3 10 0.5 12" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>'
+    g_bt7: '<svg viewBox="-8.12 0 35.72 29.25"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M0.5 0.5 H11 L4.5 20" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>'
+    g_bt8: '<svg viewBox="-8.12 0 35.72 29.25"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M5.5 0 C2.5 0 1 2 1 5 C1 8 3 9.5 5.5 10 C8 9.5 10 8 10 5 C10 2 8.5 0 5.5 0 Z M5.5 10 C2.5 10.5 0.5 12.5 0.5 15 C0.5 18 2.5 20 5.5 20 C8.5 20 10.5 18 10.5 15 C10.5 12.5 8.5 10.5 5.5 10 Z" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>'
+    g_bt9: '<svg viewBox="-8.12 0 35.72 29.25"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M1.5 18 C2.5 19 4 20 5.5 20 C8.5 20 10.5 16 10.5 10 C10.5 3 8.5 0 5.5 0 C2.5 0 0.5 2.5 0.5 6 C0.5 9.5 2.5 11.5 5.5 11.5 C8 11.5 9.7 10 10.5 8" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>'
+    g_btx: '<svg viewBox="-8.12 0 35.72 29.25"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M0.5 0 L11 20 M11 0 L0.5 20" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>'
+    g_vol_up: '<svg viewBox="-4.97 3 28.47 23.29"><path d="M2.5 9 H7 L12.5 4 V20 L7 15 H2.5 Z" stroke="none"/><path d="M16 8.5 A5 5 0 0 1 16 15.5" style="fill:none;stroke-width:2;stroke-linecap:round"/><path d="M18.5 5.5 A9 9 0 0 1 18.5 18.5" style="fill:none;stroke-width:2;stroke-linecap:round"/></svg>'
+    g_vol_dn: '<svg viewBox="-4.09 3 24.59 23.29"><path d="M2.5 9 H7 L12.5 4 V20 L7 15 H2.5 Z" stroke="none"/><path d="M16 8.5 A5 5 0 0 1 16 15.5" style="fill:none;stroke-width:2;stroke-linecap:round"/></svg>'
+    g_mute: '<svg viewBox="-4.97 3 28.47 23.29"><path d="M2.5 9 H7 L12.5 4 V20 L7 15 H2.5 Z" stroke="none"/><path d="M16 9 L22 15 M22 9 L16 15" style="fill:none;stroke-width:2;stroke-linecap:round"/></svg>'
+    g_del: '<svg viewBox="2 2 20 20"><circle cx="12" cy="12" r="9" style="fill:none;stroke-width:2"/><path d="M8.5 8.5 L15.5 15.5 M15.5 8.5 L8.5 15.5" style="fill:none;stroke-width:2;stroke-linecap:round"/></svg>'
+    g_del_w: '<svg viewBox="2 2 20 20"><circle cx="12" cy="12" r="9" style="fill:none;stroke-width:2"/><path d="M8.5 8.5 L15.5 15.5 M15.5 8.5 L8.5 15.5" style="fill:none;stroke-width:2;stroke-linecap:round"/></svg>'
+    g_bksp: '<svg viewBox="0.5 3.5 22 17"><path d="M9 5 H21 V19 H9 L2 12 Z" style="fill:none;stroke-width:2;stroke-linejoin:round"/><path d="M12.5 9.5 L17.5 14.5 M17.5 9.5 L12.5 14.5" style="fill:none;stroke-width:2;stroke-linecap:round"/></svg>'
