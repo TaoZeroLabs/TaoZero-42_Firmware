@@ -12,4 +12,5 @@ or
 Fork, edit and compile using GUI keymap editor:   
 https://nickcoutsos.github.io/keymap-editor/  
 
+![Keymap](keymap-drawer/merged.svg)  
 ![Keymap](keymap-drawer/corne.svg)
