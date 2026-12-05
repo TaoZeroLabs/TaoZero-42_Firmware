@@ -1,119 +1,199 @@
-"""Merge several ZMK layers into one keymap-drawer layer.
+"""Build the "Basic Layers" overview: several ZMK layers drawn on one set of keys.
 
-Usage: python merge_layers.py parsed.yaml merged.yaml
+Usage: python merge_layers.py parsed.yaml basic-layers.yaml [layout.json layout-out.json]
 
-Key indices (3 rows x 12 columns = 0-35, thumb keys = 36-41):
-    row 0:  0 .. 11     row 1: 12 .. 23     row 2: 24 .. 35
-    thumbs: 36 37 38 | 39 40 41
-Glyph names (g_*) are drawn by keymap_drawer.config.yaml.
+The optional layout files make every 1.5u key in the physical layout draw as 1u (bottom edge kept
+in place), whatever is mapped to it: layout.json is the physical layout, layout-out.json is written.
+
+Everything is decided by what a key DOES (its binding), never by its position,
+so remapping keys in your .keymap moves the labels with them. Edit the SETTINGS
+block below to change layer names, labels and styles.
 """
+import json
+import math
+import re
 import sys
 
 import yaml
 
+# ------------------------------- SETTINGS -------------------------------
+BASE_LAYER = "Bravo"        # letters (and : ;) are shown from this layer, bottom right, white
+RED_LAYER = "NumPunc"       # legends shown upper left, red
+GREEN_LAYER = "Symbols"     # legends shown lower left, green
+OUTPUT_LAYER_NAME = "Basic Layers"
+
+# Layer-tap keys on the base layer: target layer -> (key style, label, keep other legends?)
+#   label: text, "tap" = the key's own tap function (SPACE -> SPC), or None for no label
+LAYER_KEYS = {
+    "NumPunc":    ("numpunc", "tap",  False),   # red key
+    "Symbols":    ("symbols", "tap",  False),   # green key
+    "Navigation": ("nav",     "NAV",  False),   # white key
+    "Mouse":      ("mouse",   "MOUS", False),   # white key
+    "Function":   ("func",    None,   True),    # blue key
+}
+
+SIDE = r"(?:LEFT |RIGHT |L|R)?"
+# Plain keys on the base layer that get a label on the bottom half of the key
+BOTTOM_LABELS = [
+    (r"TAB", "TAB"),
+    (SIDE + r"(?:CTRL|CONTROL)", "CTRL"),
+    (SIDE + r"(?:GUI|WIN|WINDOWS|CMD|COMMAND|META|SUPER)", "GUI"),
+    (SIDE + r"(?:ALT|OPT|OPTION)", "ALT"),
+    (r"(?:SFT\+|SHIFT\+)?CAPS ?LOCK", "CAPS"),
+    (r"ESC|ESCAPE", "ESC"),
+    (r"ENTER|RETURN|RET", "ENT"),
+    (r"SPACE", "SPC"),
+]
+SHORT = {"SPACE": "SPC", "ENTER": "ENT", "ESCAPE": "ESC", "BACKSPACE": "BKSP", "DELETE": "DEL", "TAB": "TAB"}
+
+# Bindings found on ANY layer that get an icon in the top right of their key
+GLYPH_FUNCS = [
+    (r"UP ARROW|UP", "g_up"), (r"DOWN ARROW|DOWN", "g_down"),
+    (r"LEFT ARROW|LEFT", "g_left"), (r"RIGHT ARROW|RIGHT", "g_right"),
+    (r"VOLUME UP|VOL UP", "g_vol_up"),
+    (r"VOLUME DOWN|VOLUME DN|VOL DOWN|VOL DN", "g_vol_dn"),
+    (r"MUTE", "g_mute"),
+    (r"BT CLR(?: ALL)?", "g_btx"),
+    (r"&MKP (?:LCLK|MB1)", "g_clk_l"),
+    (r"&MKP (?:RCLK|MB2)", "g_clk_r"),
+    (r"&MKP (?:MCLK|MB3)", "g_clk_m"),
+]
+# ------------------------------------------------------------------------
+
 src, out = sys.argv[1], sys.argv[2]
-data = yaml.safe_load(open(src))
-layers = data["layers"]
+layers = yaml.safe_load(open(src))["layers"]
 
 
-def get_layer(name):
-    for k, v in layers.items():
-        if k.lower() == name.lower():
-            return v
-    sys.exit(f"Layer '{name}' not found. Layers in file: {list(layers)}")
+def norm(s):
+    return re.sub(r"\s+", " ", str(s).replace("_", " ").upper()).strip()
 
 
-def legend(k):
-    """Main text of a key, or '' for transparent/empty keys."""
+def find_layer(name, required=False):
+    for k in layers:
+        if k.lower() == str(name).lower():
+            return k
+    if required:
+        sys.exit(f"Layer '{name}' not found. Layers in file: {list(layers)}")
+    return None
+
+
+def split(k):
+    """(tap, hold) text of a parsed key; ('', '') for transparent/empty keys."""
     if isinstance(k, dict):
         if k.get("type") == "trans":
-            return ""
-        s = str(k.get("t") or k.get("s") or "")
-    else:
-        s = str(k or "")
-    return "" if s in ("", "▽") else s
+            return "", ""
+        return str(k.get("t") or k.get("s") or ""), str(k.get("h") or "")
+    s = "" if k is None else str(k)
+    return ("", "") if s in ("", "▽") else (s, "")
 
 
-bravo = get_layer("Bravo")
-numpunc = get_layer("NumPunc")
-symbols = get_layer("Symbols")
+def match_label(tap):
+    for pattern, label in BOTTOM_LABELS:
+        if re.fullmatch(pattern, norm(tap)):
+            return label
+    return None
 
-# Large centered labels (taken from the Bravo layer positions)
-CENTER = {
-    0: "Tab", 11: "Caps",
-    12: "Ctrl", 23: "Ctrl",
-    24: "GUI", 35: "GUI",
-    34: "Alt",
-}
 
-# Top-right (blue) glyphs: arrows, bluetooth + number, volume
-BLUE_GLYPHS = {
-    8: "g_up", 19: "g_left", 20: "g_down", 21: "g_right",
-    0: "g_bt0", 1: "g_bt1", 12: "g_bt2", 13: "g_bt3", 24: "g_bt4", 25: "g_btx",
-    11: "g_vol_up", 23: "g_vol_dn", 35: "g_mute",
-}
+def glyph_for(k):
+    """Icon name for a binding such as an arrow, volume, bluetooth or mouse click."""
+    tap, hold = split(k)
+    if not tap:
+        return None
+    if norm(tap) == "BT" and re.fullmatch(r"\d", hold.strip()):
+        return f"g_bt{hold.strip()}"
+    m = re.fullmatch(r"BT (?:SEL )?(\d)", norm(tap))
+    if m:
+        return f"g_bt{m.group(1)}"
+    if not hold:
+        for pattern, glyph in GLYPH_FUNCS:
+            if re.fullmatch(pattern, norm(tap)):
+                return glyph
+    return None
 
-# Thumb keys with shift: top half = Shift, bottom half = tap legend
-SHIFT_THUMBS = {36: "Esc", 41: "$$g_bksp$$"}
 
-# Layer-switch keys: index -> (css type, label or None)
-LAYER_KEYS = {
-    37: ("numpunc", None),     # red
-    40: ("symbols", None),     # green
-    5: ("func", None),         # blue (keeps its Bravo letter and corner legends)
-    6: ("func", None),         # blue
-    38: ("nav", "Nav"),        # white
-    39: ("mouse", "Mouse"),    # white
-}
+base_name = find_layer(BASE_LAYER, required=True)
+base = layers[base_name]
+red = layers.get(find_layer(RED_LAYER))
+green = layers.get(find_layer(GREEN_LAYER))
+layer_keys = {find_layer(n).lower(): v for n, v in LAYER_KEYS.items() if find_layer(n)}
 
 merged = []
-for i in range(len(bravo)):
+for i in range(len(base)):
     key = {}
+    tap, hold = split(base[i])
+    ntap, nhold = norm(tap), norm(hold)
+    target = find_layer(hold) if hold else None
+    style = layer_keys.get(target.lower()) if target else None
 
-    # Bravo letters only -> bottom right (white)
-    b = legend(bravo[i])
-    if len(b) == 1 and b.isalpha():
-        key["br"] = b
+    # Base layer letters, colon, semicolon -> bottom right (white)
+    if len(tap) == 1 and (tap.isalpha() or tap in ":;"):
+        key["br"] = tap
 
-    # NumPunc -> bottom left (red)
-    n = legend(numpunc[i])
-    if n:
-        key["bl"] = n
+    # Red / green layer legends -> upper left / lower left
+    for layer, pos in ((red, "tl"), (green, "bl")):
+        if layer is None:
+            continue
+        t, _ = split(layer[i])
+        if not t or norm(t) == "BACKSPACE":
+            continue
+        if norm(t) in ("DELETE", "DEL"):
+            key["tl" if "tl" not in key else pos] = "$$g_del$$"
+        else:
+            key[pos] = t
 
-    # Symbols -> top left (green)
-    s = legend(symbols[i])
-    if s:
-        key["tl"] = s
+    # Plain delete on the base layer -> circled X, upper left (white)
+    if not hold and ntap in ("DELETE", "DEL") and "tl" not in key:
+        key["tl"] = "$$g_del_w$$"
 
-    # Key 5: show only the delete symbol (no backspace)
-    if i == 5:
-        key.pop("bl", None)
-        key["tl"] = "$$g_del$$"
+    # Arrows, bluetooth, volume, mouse clicks (from any layer) -> top right
+    for layer in layers.values():
+        g = glyph_for(layer[i])
+        if g:
+            key["tr"] = f"$${g}$$"
+            break
 
-    # Arrows / bluetooth / volume -> top right (blue)
-    if i in BLUE_GLYPHS:
-        key["tr"] = f"$$%s$$" % BLUE_GLYPHS[i]
+    # Plain modifier-like keys on the base layer -> label on the bottom half
+    if tap and not hold:
+        if ntap == "BACKSPACE":
+            key["h"] = "$$g_bksp$$"
+        else:
+            label = match_label(tap)
+            if label:
+                key["h"] = label
+        # a bottom label would collide with a lower-left legend: move that one to the left-middle
+        if "h" in key and "bl" in key:
+            key["left"] = key.pop("bl")
 
-    # Large centered modifier labels
-    if i in CENTER:
-        key["t"] = CENTER[i]
+    # Shift hold-tap -> SHFT on the top half, tap function on the bottom half
+    if hold and not style and re.search(r"\b(?:SHIFT|SHFT|SFT)\b", nhold):
+        bottom = "$$g_bksp$$" if ntap == "BACKSPACE" else (match_label(tap) or tap)
+        key = {"s": "SHFT", "h": bottom}
 
-    # Shift (top) + Esc / Backspace (bottom)
-    if i in SHIFT_THUMBS:
-        key = {"s": "Shift", "h": SHIFT_THUMBS[i]}
-
-    # Layer-switch keys: colored background
-    if i in LAYER_KEYS:
-        typ, label = LAYER_KEYS[i]
-        if i in (5, 6):
+    # Layer-tap keys -> colored by their target layer
+    if style:
+        typ, label, keep = style
+        if keep:
             key["type"] = typ
         else:
             key = {"type": typ}
-            if label:
-                key["t"] = label
+        if label:
+            key["t"] = SHORT.get(ntap, tap.upper()) if label == "tap" else label
 
     merged.append(key)
 
-data["layers"] = {"Merged": merged}
-data.pop("combos", None)
-yaml.safe_dump(data, open(out, "w"), allow_unicode=True, sort_keys=False)
+yaml.safe_dump({"layers": {OUTPUT_LAYER_NAME: merged}}, open(out, "w"), allow_unicode=True, sort_keys=False)
+
+# Draw every 1.5u physical key (the inner corne thumbs) as 1u, keeping its bottom edge in place
+if len(sys.argv) > 4:
+    layout = json.load(open(sys.argv[3]))
+    assert len(layout) == len(merged), f"layout has {len(layout)} keys but the keymap has {len(merged)}"
+    for phys in layout:
+        if phys["h"] > 1:
+            d = (phys["h"] - 1) / 2
+            a = math.radians(phys["r"])
+            phys["rx"] = round(phys["rx"] - d * math.sin(a), 4)
+            phys["ry"] = round(phys["ry"] + d * math.cos(a), 4)
+            phys["y"] = round(phys["ry"] - 0.5, 4)
+            phys["x"] = round(phys["rx"] - phys["w"] / 2, 4)
+            phys["h"] = 1.0
+    json.dump(layout, open(sys.argv[4], "w"), indent=1)
