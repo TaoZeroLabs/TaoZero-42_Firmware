@@ -1,28 +1,50 @@
 draw_config:
+  key_w: 68
+  key_h: 64
+  small_pad: 7        # offset of corner legends from the key edge
+  glyph_tap_size: 20
+  glyph_hold_size: 16
+  glyph_shifted_size: 16
   svg_extra_style: |
-    /* all keys black, all text white */
-    rect.key { fill: #000000; stroke: #444444; }
-    text { fill: #ffffff !important; }
+      /* ---------- keys: black, white text ---------- */
+      rect.key { fill: #000000; stroke: #444444; }
+      text { fill: #ffffff; }
+      text.label { fill: #888888; stroke: none; }
 
-    /* corner legends */
-    text.br { fill: #ffffff !important; }
-    text.bl { fill: #ff5555 !important; }
-    text.tl { fill: #50fa7b !important; }
-    text.tr { fill: #6ea8ff !important; }
+      /* ---------- font sizes ---------- */
+      text.tap { font-size: 18px; font-weight: bold; }
+      text.hold, text.shifted { font-size: 14px; }
+      text.tl, text.tr, text.bl, text.br { font-size: 15px; font-weight: bold; }
 
-    /* layer-switch key backgrounds */
-    rect.numpunc, .numpunc rect { fill: #c0392b; }
-    rect.symbols, .symbols rect { fill: #1e8e3e; }
-    rect.func,    .func rect    { fill: #1a56db; }
-    rect.nav,     .nav rect     { fill: #ffffff; }
-    rect.mouse,   .mouse rect   { fill: #ffffff; }
+      /* ---------- corner legend colors (text and glyphs) ---------- */
+      text.br { fill: #ffffff; }
+      text.bl { fill: #ff5555; }
+      text.tl { fill: #50fa7b; }
+      text.tr { fill: #6ea8ff; }
+      use.hold, use.shifted { fill: #ffffff; stroke: #ffffff; }
+      use.tl { fill: #50fa7b; stroke: #50fa7b; }
+      use.tr { fill: #6ea8ff; stroke: #6ea8ff; }
 
-    /* layer-switch key text (placed last so it wins) */
-    .numpunc text, .symbols text, .func text,
-    rect.numpunc ~ text, rect.symbols ~ text, rect.func ~ text {
-      fill: #ffffff !important;
-    }
-    .nav text, .mouse text,
-    rect.nav ~ text, rect.mouse ~ text {
-      fill: #000000 !important;
-    }
+      /* ---------- layer-switch keys (placed last so they win) ---------- */
+      rect.numpunc { fill: #c0392b; }
+      rect.symbols { fill: #1e8e3e; }
+      rect.func    { fill: #1a56db; }
+      rect.nav     { fill: #ffffff; }
+      rect.mouse   { fill: #ffffff; }
+      text.nav, text.mouse { fill: #000000; }
+  glyphs:
+    g_up: '<svg viewBox="0 0 24 24"><path d="M12 4 L21 20 H3 Z" stroke="none"/></svg>'
+    g_down: '<svg viewBox="0 0 24 24"><path d="M12 20 L3 4 H21 Z" stroke="none"/></svg>'
+    g_left: '<svg viewBox="0 0 24 24"><path d="M4 12 L20 3 V21 Z" stroke="none"/></svg>'
+    g_right: '<svg viewBox="0 0 24 24"><path d="M20 12 L4 3 V21 Z" stroke="none"/></svg>'
+    g_bt0: '<svg viewBox="0 0 36 24"><path d="M3.5 7 L13.5 17 L8.5 22 L8.5 2 L13.5 7 L3.5 17" style="fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><text x="26" y="13" style="fill:inherit;stroke:none;font-size:21px;font-weight:bold">0</text></svg>'
+    g_bt1: '<svg viewBox="0 0 36 24"><path d="M3.5 7 L13.5 17 L8.5 22 L8.5 2 L13.5 7 L3.5 17" style="fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><text x="26" y="13" style="fill:inherit;stroke:none;font-size:21px;font-weight:bold">1</text></svg>'
+    g_bt2: '<svg viewBox="0 0 36 24"><path d="M3.5 7 L13.5 17 L8.5 22 L8.5 2 L13.5 7 L3.5 17" style="fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><text x="26" y="13" style="fill:inherit;stroke:none;font-size:21px;font-weight:bold">2</text></svg>'
+    g_bt3: '<svg viewBox="0 0 36 24"><path d="M3.5 7 L13.5 17 L8.5 22 L8.5 2 L13.5 7 L3.5 17" style="fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><text x="26" y="13" style="fill:inherit;stroke:none;font-size:21px;font-weight:bold">3</text></svg>'
+    g_bt4: '<svg viewBox="0 0 36 24"><path d="M3.5 7 L13.5 17 L8.5 22 L8.5 2 L13.5 7 L3.5 17" style="fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><text x="26" y="13" style="fill:inherit;stroke:none;font-size:21px;font-weight:bold">4</text></svg>'
+    g_btx: '<svg viewBox="0 0 36 24"><path d="M3.5 7 L13.5 17 L8.5 22 L8.5 2 L13.5 7 L3.5 17" style="fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><text x="26" y="13" style="fill:inherit;stroke:none;font-size:21px;font-weight:bold">x</text></svg>'
+    g_vol_up: '<svg viewBox="0 0 24 24"><path d="M2.5 9 H7 L12.5 4 V20 L7 15 H2.5 Z" stroke="none"/><path d="M16 8.5 A5 5 0 0 1 16 15.5" style="fill:none;stroke-width:2;stroke-linecap:round"/><path d="M18.5 5.5 A9 9 0 0 1 18.5 18.5" style="fill:none;stroke-width:2;stroke-linecap:round"/></svg>'
+    g_vol_dn: '<svg viewBox="0 0 24 24"><path d="M2.5 9 H7 L12.5 4 V20 L7 15 H2.5 Z" stroke="none"/><path d="M16 8.5 A5 5 0 0 1 16 15.5" style="fill:none;stroke-width:2;stroke-linecap:round"/></svg>'
+    g_mute: '<svg viewBox="0 0 24 24"><path d="M2.5 9 H7 L12.5 4 V20 L7 15 H2.5 Z" stroke="none"/><path d="M16 9 L22 15 M22 9 L16 15" style="fill:none;stroke-width:2;stroke-linecap:round"/></svg>'
+    g_del: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" style="fill:none;stroke-width:2"/><path d="M8.5 8.5 L15.5 15.5 M15.5 8.5 L8.5 15.5" style="fill:none;stroke-width:2;stroke-linecap:round"/></svg>'
+    g_bksp: '<svg viewBox="0 0 24 24"><path d="M9 5 H21 V19 H9 L2 12 Z" style="fill:none;stroke-width:2;stroke-linejoin:round"/><path d="M12.5 9.5 L17.5 14.5 M17.5 9.5 L12.5 14.5" style="fill:none;stroke-width:2;stroke-linecap:round"/></svg>'
