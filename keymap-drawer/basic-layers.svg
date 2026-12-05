@@ -1,0 +1,451 @@
+<svg width="1140" height="465" viewBox="0 0 1140 465" class="keymap" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>/* start glyphs */
+<svg id="g_bksp">
+<svg viewBox="0.5 3.5 22 17"><path d="M9 5 H21 V19 H9 L2 12 Z" style="fill:none;stroke-width:2;stroke-linejoin:round"/><path d="M12.5 9.5 L17.5 14.5 M17.5 9.5 L12.5 14.5" style="fill:none;stroke-width:2;stroke-linecap:round"/></svg>
+</svg>
+<svg id="g_bt0">
+<svg viewBox="-8.12 0 35.72 29.25"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M5.5 0 C10 0 11 3.5 11 10 C11 16.5 10 20 5.5 20 C1 20 0 16.5 0 10 C0 3.5 1 0 5.5 0 Z" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>
+</svg>
+<svg id="g_bt1">
+<svg viewBox="-8.12 0 35.72 29.25"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M1 5 L6 0 V20" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>
+</svg>
+<svg id="g_bt2">
+<svg viewBox="-8.12 0 35.72 29.25"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M0.5 5 C0.5 2 3 0 5.5 0 C8.5 0 10.5 2 10.5 5.5 C10.5 9 7 11.5 0.5 20 H11" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>
+</svg>
+<svg id="g_bt3">
+<svg viewBox="-8.12 0 35.72 29.25"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M1 3 C2 1 3.5 0 5.5 0 C8.5 0 10.5 2 10.5 5 C10.5 8.5 7.5 10 4.5 10 C8 10 11 11.5 11 15 C11 18.5 8.5 20 5.5 20 C3 20 1.5 19 0.5 17" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>
+</svg>
+<svg id="g_bt4">
+<svg viewBox="-8.12 0 35.72 29.25"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M8 20 V0 L0.5 14 H11.5" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>
+</svg>
+<svg id="g_btx">
+<svg viewBox="-8.12 0 35.72 29.25"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M0.5 0 L11 20 M11 0 L0.5 20" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>
+</svg>
+<svg id="g_clk_l">
+<svg viewBox="-6.29 0 17.29 25.14"><path d="M11 16 A11 16 0 0 0 0 0 V16 Z" stroke="none"/></svg>
+</svg>
+<svg id="g_clk_m">
+<svg viewBox="-9.14 0 25.14 25.14"><path d="M3 0 H7 V16 H3 Z M9 0 H13 V16 H9 Z" stroke="none"/></svg>
+</svg>
+<svg id="g_clk_r">
+<svg viewBox="-6.29 0 17.29 25.14"><path d="M0 16 A11 16 0 0 1 11 0 V16 Z" stroke="none"/></svg>
+</svg>
+<svg id="g_del">
+<svg viewBox="2 2 20 20"><circle cx="12" cy="12" r="9" style="fill:none;stroke-width:2"/><path d="M8.5 8.5 L15.5 15.5 M15.5 8.5 L8.5 15.5" style="fill:none;stroke-width:2;stroke-linecap:round"/></svg>
+</svg>
+<svg id="g_del_w">
+<svg viewBox="2 2 20 20"><circle cx="12" cy="12" r="9" style="fill:none;stroke-width:2"/><path d="M8.5 8.5 L15.5 15.5 M15.5 8.5 L8.5 15.5" style="fill:none;stroke-width:2;stroke-linecap:round"/></svg>
+</svg>
+<svg id="g_down">
+<svg viewBox="-7.29 4 28.29 25.14"><path d="M12 20 L3 4 H21 Z" stroke="none"/></svg>
+</svg>
+<svg id="g_left">
+<svg viewBox="-5.14 3 25.14 28.29"><path d="M4 12 L20 3 V21 Z" stroke="none"/></svg>
+</svg>
+<svg id="g_mute">
+<svg viewBox="-4.97 3 28.47 23.29"><path d="M2.5 9 H7 L12.5 4 V20 L7 15 H2.5 Z" stroke="none"/><path d="M16 9 L22 15 M22 9 L16 15" style="fill:none;stroke-width:2;stroke-linecap:round"/></svg>
+</svg>
+<svg id="g_right">
+<svg viewBox="-5.14 3 25.14 28.29"><path d="M20 12 L4 3 V21 Z" stroke="none"/></svg>
+</svg>
+<svg id="g_up">
+<svg viewBox="-7.29 4 28.29 25.14"><path d="M12 4 L21 20 H3 Z" stroke="none"/></svg>
+</svg>
+<svg id="g_vol_dn">
+<svg viewBox="-4.09 3 24.59 23.29"><path d="M2.5 9 H7 L12.5 4 V20 L7 15 H2.5 Z" stroke="none"/><path d="M16 8.5 A5 5 0 0 1 16 15.5" style="fill:none;stroke-width:2;stroke-linecap:round"/></svg>
+</svg>
+<svg id="g_vol_up">
+<svg viewBox="-4.97 3 28.47 23.29"><path d="M2.5 9 H7 L12.5 4 V20 L7 15 H2.5 Z" stroke="none"/><path d="M16 8.5 A5 5 0 0 1 16 15.5" style="fill:none;stroke-width:2;stroke-linecap:round"/><path d="M18.5 5.5 A9 9 0 0 1 18.5 18.5" style="fill:none;stroke-width:2;stroke-linecap:round"/></svg>
+</svg>
+</defs>/* end glyphs */
+<style>/* inherit to force styles through use tags */
+svg path {
+    fill: inherit;
+}
+
+/* font and background color specifications */
+svg.keymap {
+    font-family: SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace;
+    font-size: 14px;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+    fill: #24292e;
+}
+
+/* default key styling */
+rect.key {
+    fill: #f6f8fa;
+}
+
+rect.key, rect.combo {
+    stroke: #c9cccf;
+    stroke-width: 1;
+}
+
+/* default key side styling, only used is draw_key_sides is set */
+rect.side {
+    filter: brightness(90%);
+}
+
+/* color accent for combo boxes */
+rect.combo, rect.combo-separate {
+    fill: #cdf;
+}
+
+/* color accent for held keys */
+rect.held, rect.combo.held {
+    fill: #fdd;
+}
+
+/* color accent for ghost (optional) keys */
+rect.ghost, rect.combo.ghost {
+    stroke-dasharray: 4, 4;
+    stroke-width: 2;
+}
+
+text {
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+/* styling for layer labels */
+text.label {
+    font-weight: bold;
+    text-anchor: start;
+    stroke: white;
+    stroke-width: 4;
+    paint-order: stroke;
+}
+
+/* styling for optional footer */
+text.footer {
+    text-anchor: end;
+    dominant-baseline: auto;
+    stroke: white;
+    stroke-width: 4;
+    paint-order: stroke;
+}
+
+/* styling for combo tap, and key non-tap label text */
+text.combo, text.hold, text.shifted, text.left, text.right, text.tl, text.tr, text.bl, text.br {
+    font-size: 11px;
+}
+
+text.hold, text.bl, text.br {
+    text-anchor: middle;
+    dominant-baseline: auto;
+}
+
+text.shifted, text.tl, text.tr {
+    text-anchor: middle;
+    dominant-baseline: hanging;
+}
+
+text.left, text.tl, text.bl {
+    text-anchor: start;
+}
+
+text.right, text.tr, text.br {
+    text-anchor: end;
+}
+
+text.layer-activator {
+    text-decoration: underline;
+}
+
+/* styling for hold/shifted label text in combo box */
+text.combo.hold, text.combo.shifted, text.combo.left, text.combo.right {
+    font-size: 8px;
+}
+
+/* lighter symbol for transparent keys */
+text.trans {
+    fill: #7b7e81;
+}
+
+/* styling for combo dendrons */
+path.combo {
+    stroke-width: 1;
+    stroke: gray;
+    fill: none;
+}
+
+/* Start Tabler Icons Cleanup */
+/* cannot use height/width with glyphs */
+.icon-tabler > path {
+    fill: inherit;
+    stroke: inherit;
+    stroke-width: 2;
+}
+/* hide tabler's default box */
+.icon-tabler > path[stroke="none"][fill="none"] {
+    visibility: hidden;
+}
+/* End Tabler Icons Cleanup */
+
+/* ---------- keys: black, white text ---------- */
+rect.key { fill: #000000; stroke: #444444; }
+text { fill: #ffffff; }
+text.label { fill: #888888; stroke: none; }
+
+/* ---------- font sizes ---------- */
+text.tap, text.hold, text.shifted { font-size: 19px; font-weight: bold; }
+text.tl, text.tr, text.bl, text.br, text.left { font-size: 21px; font-weight: bold; }
+
+/* ---------- corner legend colors (text and glyphs) ---------- */
+text.br { fill: #ffffff; }
+text.tl { fill: #b90301; }
+text.bl, text.left { fill: #4bb902; }
+text.tr { fill: #038eff; }
+use.hold, use.shifted { fill: #ffffff; stroke: #ffffff; }
+use.tl { fill: #b90301; stroke: #b90301; }
+use.bl { fill: #4bb902; stroke: #4bb902; }
+use.tr { fill: #038eff; stroke: #038eff; }
+use.g_del { fill: #4bb902; stroke: #4bb902; }
+use.g_del_w { fill: #ffffff; stroke: #ffffff; }
+use.g_up, use.g_down, use.g_left, use.g_right,
+use.g_clk_l, use.g_clk_r, use.g_clk_m { fill: #ffffff; stroke: #ffffff; }
+
+/* ---------- layer-switch keys: background = the legend color of that layer ---------- */
+rect.numpunc { fill: #b90301; }
+rect.symbols { fill: #4bb902; }
+rect.func    { fill: #038eff; }
+rect.nav, rect.mouse { fill: #ffffff; }
+text.nav, text.mouse { fill: #000000; }
+use.func { fill: #ffffff; stroke: #ffffff; }
+</style>
+<g transform="translate(30, 0)" class="layer-Basic Layers">
+<text x="0" y="28" class="label" id="Basic-Layers">Basic Layers:</text>
+<g transform="translate(0, 56)">
+<g transform="translate(36, 63)" class="key keypos-0">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="0" y="23" class="key hold">TAB</text>
+<text x="-23" y="-23" class="key tl">+</text>
+<use href="#g_bt0" xlink:href="#g_bt0" x="-4" y="-23" height="22" width="26.866324786324782" class="key tr glyph g_bt0"/>
+</g>
+<g transform="translate(108, 63)" class="key keypos-1">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="-23" class="key tl">;</text>
+<use href="#g_bt1" xlink:href="#g_bt1" x="-4" y="-23" height="22" width="26.866324786324782" class="key tr glyph g_bt1"/>
+<text x="23" y="23" class="key br">Q</text>
+</g>
+<g transform="translate(180, 45)" class="key keypos-2">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="-23" class="key tl">7</text>
+<text x="-23" y="23" class="key bl">&amp;</text>
+<text x="23" y="23" class="key br">W</text>
+</g>
+<g transform="translate(252, 36)" class="key keypos-3">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="-23" class="key tl">8</text>
+<text x="-23" y="23" class="key bl">*</text>
+<text x="23" y="23" class="key br">E</text>
+</g>
+<g transform="translate(324, 45)" class="key keypos-4">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="-23" class="key tl">9</text>
+<text x="-23" y="23" class="key bl">_</text>
+<text x="23" y="23" class="key br">R</text>
+</g>
+<g transform="translate(396, 54)" class="key func keypos-5">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key func"/>
+<use href="#g_del" xlink:href="#g_del" x="-23" y="-23" height="22" width="22.0" class="key func tl glyph g_del"/>
+<text x="23" y="23" class="key func br">T</text>
+</g>
+<g transform="translate(684, 54)" class="key func keypos-6">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key func"/>
+<text x="23" y="23" class="key func br">Y</text>
+</g>
+<g transform="translate(756, 45)" class="key keypos-7">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="23" class="key bl">[</text>
+<text x="23" y="23" class="key br">U</text>
+</g>
+<g transform="translate(828, 36)" class="key keypos-8">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<use href="#g_up" xlink:href="#g_up" x="-2" y="-23" height="22" width="24.75656324582339" class="key tr glyph g_up"/>
+<text x="-23" y="23" class="key bl">]</text>
+<text x="23" y="23" class="key br">I</text>
+</g>
+<g transform="translate(900, 45)" class="key keypos-9">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="23" class="key bl">/</text>
+<text x="23" y="23" class="key br">O</text>
+</g>
+<g transform="translate(972, 63)" class="key keypos-10">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="23" class="key bl">\</text>
+<text x="23" y="23" class="key br">P</text>
+</g>
+<g transform="translate(1044, 63)" class="key keypos-11">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="0" y="23" class="key hold">CAPS</text>
+<use href="#g_vol_up" xlink:href="#g_vol_up" x="-4" y="-23" height="22" width="26.893087161872046" class="key tr glyph g_vol_up"/>
+</g>
+<g transform="translate(36, 135)" class="key keypos-12">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="0" y="23" class="key hold">CTRL</text>
+<text x="-23" y="-23" class="key tl">-</text>
+<use href="#g_bt2" xlink:href="#g_bt2" x="-4" y="-23" height="22" width="26.866324786324782" class="key tr glyph g_bt2"/>
+</g>
+<g transform="translate(108, 135)" class="key keypos-13">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="-23" class="key tl">0</text>
+<use href="#g_bt3" xlink:href="#g_bt3" x="-4" y="-23" height="22" width="26.866324786324782" class="key tr glyph g_bt3"/>
+<text x="23" y="23" class="key br">A</text>
+</g>
+<g transform="translate(180, 117)" class="key keypos-14">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="-23" class="key tl">4</text>
+<use href="#g_clk_r" xlink:href="#g_clk_r" x="8" y="-23" height="22" width="15.13046937151949" class="key tr glyph g_clk_r"/>
+<text x="-23" y="23" class="key bl">$</text>
+<text x="23" y="23" class="key br">S</text>
+</g>
+<g transform="translate(252, 108)" class="key keypos-15">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="-23" class="key tl">5</text>
+<use href="#g_clk_m" xlink:href="#g_clk_m" x="1" y="-23" height="22" width="22.0" class="key tr glyph g_clk_m"/>
+<text x="-23" y="23" class="key bl">%</text>
+<text x="23" y="23" class="key br">D</text>
+</g>
+<g transform="translate(324, 117)" class="key keypos-16">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="-23" class="key tl">6</text>
+<use href="#g_clk_l" xlink:href="#g_clk_l" x="8" y="-23" height="22" width="15.13046937151949" class="key tr glyph g_clk_l"/>
+<text x="-23" y="23" class="key bl">^</text>
+<text x="23" y="23" class="key br">F</text>
+</g>
+<g transform="translate(396, 126)" class="key keypos-17">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="-23" class="key tl">.</text>
+<text x="-23" y="23" class="key bl">`</text>
+<text x="23" y="23" class="key br">G</text>
+</g>
+<g transform="translate(684, 126)" class="key keypos-18">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="-23" class="key tl">:</text>
+<text x="23" y="23" class="key br">H</text>
+</g>
+<g transform="translate(756, 117)" class="key keypos-19">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<use href="#g_left" xlink:href="#g_left" x="3" y="-23" height="22" width="19.550371155885475" class="key tr glyph g_left"/>
+<text x="-23" y="23" class="key bl">(</text>
+<text x="23" y="23" class="key br">J</text>
+</g>
+<g transform="translate(828, 108)" class="key keypos-20">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<use href="#g_down" xlink:href="#g_down" x="-2" y="-23" height="22" width="24.75656324582339" class="key tr glyph g_down"/>
+<text x="-23" y="23" class="key bl">)</text>
+<text x="23" y="23" class="key br">K</text>
+</g>
+<g transform="translate(900, 117)" class="key keypos-21">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<use href="#g_right" xlink:href="#g_right" x="3" y="-23" height="22" width="19.550371155885475" class="key tr glyph g_right"/>
+<text x="-23" y="23" class="key bl">{</text>
+<text x="23" y="23" class="key br">L</text>
+</g>
+<g transform="translate(972, 135)" class="key keypos-22">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<use href="#g_del_w" xlink:href="#g_del_w" x="-23" y="-23" height="22" width="22.0" class="key tl glyph g_del_w"/>
+<text x="-23" y="23" class="key bl">}</text>
+</g>
+<g transform="translate(1044, 135)" class="key keypos-23">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="0" y="23" class="key hold">CTRL</text>
+<use href="#g_vol_dn" xlink:href="#g_vol_dn" x="0" y="-23" height="22" width="23.227994847574067" class="key tr glyph g_vol_dn"/>
+</g>
+<g transform="translate(36, 207)" class="key keypos-24">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="0" y="23" class="key hold">GUI</text>
+<text x="-23" y="-23" class="key tl">=</text>
+<use href="#g_bt4" xlink:href="#g_bt4" x="-4" y="-23" height="22" width="26.866324786324782" class="key tr glyph g_bt4"/>
+</g>
+<g transform="translate(108, 207)" class="key keypos-25">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="-23" class="key tl">,</text>
+<use href="#g_btx" xlink:href="#g_btx" x="-4" y="-23" height="22" width="26.866324786324782" class="key tr glyph g_btx"/>
+<text x="23" y="23" class="key br">Z</text>
+</g>
+<g transform="translate(180, 189)" class="key keypos-26">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="-23" class="key tl">1</text>
+<text x="-23" y="23" class="key bl">!</text>
+<text x="23" y="23" class="key br">X</text>
+</g>
+<g transform="translate(252, 180)" class="key keypos-27">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="-23" class="key tl">2</text>
+<text x="-23" y="23" class="key bl">@</text>
+<text x="23" y="23" class="key br">C</text>
+</g>
+<g transform="translate(324, 189)" class="key keypos-28">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="-23" class="key tl">3</text>
+<text x="-23" y="23" class="key bl">#</text>
+<text x="23" y="23" class="key br">V</text>
+</g>
+<g transform="translate(396, 198)" class="key keypos-29">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="-23" class="key tl">&#x27;</text>
+<text x="-23" y="23" class="key bl">?</text>
+<text x="23" y="23" class="key br">B</text>
+</g>
+<g transform="translate(684, 198)" class="key keypos-30">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="-23" class="key tl">&quot;</text>
+<text x="23" y="23" class="key br">N</text>
+</g>
+<g transform="translate(756, 189)" class="key keypos-31">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="23" class="key bl">&lt;</text>
+<text x="23" y="23" class="key br">M</text>
+</g>
+<g transform="translate(828, 180)" class="key keypos-32">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="23" class="key bl">&gt;</text>
+<text x="23" y="23" class="key br">:</text>
+</g>
+<g transform="translate(900, 189)" class="key keypos-33">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="-23" y="23" class="key bl">|</text>
+<text x="23" y="23" class="key br">;</text>
+</g>
+<g transform="translate(972, 207)" class="key keypos-34">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="0" y="23" class="key hold">ALT</text>
+<text x="-23" y="0" class="key left">~</text>
+</g>
+<g transform="translate(1044, 207)" class="key keypos-35">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="0" y="23" class="key hold">GUI</text>
+<use href="#g_mute" xlink:href="#g_mute" x="-4" y="-23" height="22" width="26.893087161872046" class="key tr glyph g_mute"/>
+</g>
+<g transform="translate(288, 263)" class="key keypos-36">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<text x="0" y="23" class="key hold">ESC</text>
+<text x="0" y="-23" class="key shifted">SHFT</text>
+</g>
+<g transform="translate(367, 274) rotate(15.0)" class="key numpunc keypos-37">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key numpunc"/>
+<text x="0" y="0" class="key numpunc tap">SPC</text>
+</g>
+<g transform="translate(442, 304) rotate(30.0)" class="key nav keypos-38">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key nav"/>
+<text x="0" y="0" class="key nav tap">NAV</text>
+</g>
+<g transform="translate(638, 304) rotate(-30.0)" class="key mouse keypos-39">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key mouse"/>
+<text x="0" y="0" class="key mouse tap">MOUS</text>
+</g>
+<g transform="translate(713, 274) rotate(-15.0)" class="key symbols keypos-40">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key symbols"/>
+<text x="0" y="0" class="key symbols tap">SPC</text>
+</g>
+<g transform="translate(792, 263)" class="key keypos-41">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<use href="#g_bksp" xlink:href="#g_bksp" x="-16" y="-1" height="24" width="31.058823529411764" class="key hold glyph g_bksp"/>
+<text x="0" y="-23" class="key shifted">SHFT</text>
+</g>
+</g>
+</g>
+</svg>
