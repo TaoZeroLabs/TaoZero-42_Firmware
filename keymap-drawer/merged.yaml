@@ -1,105 +1,111 @@
-layout:
-  zmk_keyboard: corne
 layers:
-  Merged:
-  - bl: +
+  Basic Layers:
+  - tl: +
     tr: $$g_bt0$$
-    t: Tab
+    h: TAB
   - br: Q
-    bl: ;
+    tl: ;
     tr: $$g_bt1$$
   - br: W
-    bl: '7'
-    tl: '&'
+    tl: '7'
+    bl: '&'
   - br: E
-    bl: '8'
-    tl: '*'
+    tl: '8'
+    bl: '*'
   - br: R
-    bl: '9'
-    tl: _
+    tl: '9'
+    bl: _
   - br: T
     tl: $$g_del$$
     type: func
   - br: Y
     type: func
   - br: U
-    tl: '['
+    bl: '['
   - br: I
-    tl: ']'
+    bl: ']'
     tr: $$g_up$$
   - br: O
-    tl: /
+    bl: /
   - br: P
-    tl: \
+    bl: \
   - tr: $$g_vol_up$$
-    t: Caps
-  - bl: '-'
+    h: CAPS
+  - tl: '-'
     tr: $$g_bt2$$
-    t: Ctrl
+    h: CTRL
   - br: A
-    bl: '0'
+    tl: '0'
     tr: $$g_bt3$$
   - br: S
-    bl: '4'
-    tl: $
+    tl: '4'
+    bl: $
+    tr: $$g_clk_r$$
   - br: D
-    bl: '5'
-    tl: '%'
+    tl: '5'
+    bl: '%'
+    tr: $$g_clk_m$$
   - br: F
-    bl: '6'
-    tl: ^
+    tl: '6'
+    bl: ^
+    tr: $$g_clk_l$$
   - br: G
-    bl: .
-    tl: '`'
+    tl: .
+    bl: '`'
   - br: H
-    bl: ':'
+    tl: ':'
   - br: J
-    tl: (
+    bl: (
     tr: $$g_left$$
   - br: K
-    tl: )
+    bl: )
     tr: $$g_down$$
   - br: L
-    tl: '{'
+    bl: '{'
     tr: $$g_right$$
-  - tl: '}'
+  - bl: '}'
+    tl: $$g_del_w$$
   - tr: $$g_vol_dn$$
-    t: Ctrl
-  - bl: '='
+    h: CTRL
+  - tl: '='
     tr: $$g_bt4$$
-    t: GUI
+    h: GUI
   - br: Z
-    bl: ','
+    tl: ','
     tr: $$g_btx$$
   - br: X
-    bl: '1'
-    tl: '!'
+    tl: '1'
+    bl: '!'
   - br: C
-    bl: '2'
-    tl: '@'
+    tl: '2'
+    bl: '@'
   - br: V
-    bl: '3'
-    tl: '#'
+    tl: '3'
+    bl: '#'
   - br: B
-    bl: ''''
-    tl: '?'
+    tl: ''''
+    bl: '?'
   - br: N
-    bl: '"'
+    tl: '"'
   - br: M
-    tl: <
-  - tl: '>'
-  - tl: '|'
-  - tl: '~'
-    t: Alt
+    bl: <
+  - br: ':'
+    bl: '>'
+  - br: ;
+    bl: '|'
+  - h: ALT
+    left: '~'
   - tr: $$g_mute$$
-    t: GUI
-  - s: Shift
-    h: Esc
+    h: GUI
+  - s: SHFT
+    h: ESC
   - type: numpunc
+    t: SPC
   - type: nav
-    t: Nav
+    t: NAV
   - type: mouse
-    t: Mouse
+    t: MOUS
   - type: symbols
-  - s: Shift
+    t: SPC
+  - s: SHFT
     h: $$g_bksp$$
