@@ -1,9 +1,10 @@
 """Build the "Basic Layers" overview: several ZMK layers drawn on one set of keys.
 
-Usage: python merge_layers.py parsed.yaml basic-layers.yaml [layout.json layout-out.json]
+Usage: python merge_layers.py parsed.yaml basic-layers.yaml [layout.json [layout-out.json]]
 
-The optional layout files make every 1.5u key in the physical layout draw as 1u (bottom edge kept
-in place), whatever is mapped to it: layout.json is the physical layout, layout-out.json is written.
+Every 1.5u key in the physical layout is redrawn as 1u (bottom edge kept in place), whatever is
+mapped to it. layout.json defaults to corne-layout.json, and when no output file is given it is
+updated in place (safe to run repeatedly), so older workflows keep working.
 
 Everything is decided by what a key DOES (its binding), never by its position,
 so remapping keys in your .keymap moves the labels with them. Edit the SETTINGS
@@ -11,6 +12,7 @@ block below to change layer names, labels and styles.
 """
 import json
 import math
+import os
 import re
 import sys
 
@@ -184,16 +186,21 @@ for i in range(len(base)):
 yaml.safe_dump({"layers": {OUTPUT_LAYER_NAME: merged}}, open(out, "w"), allow_unicode=True, sort_keys=False)
 
 # Draw every 1.5u physical key (the inner corne thumbs) as 1u, keeping its bottom edge in place
-if len(sys.argv) > 4:
-    layout = json.load(open(sys.argv[3]))
-    assert len(layout) == len(merged), f"layout has {len(layout)} keys but the keymap has {len(merged)}"
-    for phys in layout:
-        if phys["h"] > 1:
-            d = (phys["h"] - 1) / 2
-            a = math.radians(phys["r"])
-            phys["rx"] = round(phys["rx"] - d * math.sin(a), 4)
-            phys["ry"] = round(phys["ry"] + d * math.cos(a), 4)
-            phys["y"] = round(phys["ry"] - 0.5, 4)
-            phys["x"] = round(phys["rx"] - phys["w"] / 2, 4)
-            phys["h"] = 1.0
-    json.dump(layout, open(sys.argv[4], "w"), indent=1)
+layout_in = sys.argv[3] if len(sys.argv) > 3 else "corne-layout.json"
+layout_out = sys.argv[4] if len(sys.argv) > 4 else layout_in
+if os.path.exists(layout_in):
+    layout = json.load(open(layout_in))
+    if len(layout) != len(merged):
+        print(f"warning: {layout_in} has {len(layout)} keys but the keymap has {len(merged)}; layout left unchanged",
+              file=sys.stderr)
+    else:
+        for phys in layout:
+            if phys["h"] > 1:
+                d = (phys["h"] - 1) / 2
+                a = math.radians(phys["r"])
+                phys["rx"] = round(phys["rx"] - d * math.sin(a), 4)
+                phys["ry"] = round(phys["ry"] + d * math.cos(a), 4)
+                phys["y"] = round(phys["ry"] - 0.5, 4)
+                phys["x"] = round(phys["rx"] - phys["w"] / 2, 4)
+                phys["h"] = 1.0
+        json.dump(layout, open(layout_out, "w"), indent=1)
