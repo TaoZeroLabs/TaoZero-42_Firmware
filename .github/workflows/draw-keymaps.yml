@@ -5,9 +5,9 @@ on:
     paths:
       - "config/*.keymap"
       - "config/*.json"
-      - "merge_layers.py"
-      - "corne-layout.json"
-      - "keymap_drawer.config.yaml"
+      - "keymap-drawer/merge_layers.py"
+      - "keymap-drawer/corne-layout.json"
+      - "keymap-drawer/keymap_drawer.config.yaml"
       - ".github/workflows/draw-keymaps.yml"
 
 permissions:
@@ -41,10 +41,10 @@ jobs:
           keymap draw -z "$KEYBOARD" "keymap-drawer/$NAME.yaml" > "keymap-drawer/$NAME.svg"
 
           # 2. Basic Layers image: several layers on one set of keys
-          python merge_layers.py "keymap-drawer/$NAME.yaml" keymap-drawer/basic-layers.yaml corne-layout.json /tmp/basic-layers-layout.json
-          keymap -c keymap_drawer.config.yaml draw -j /tmp/basic-layers-layout.json keymap-drawer/basic-layers.yaml > keymap-drawer/basic-layers.svg
+          python keymap-drawer/merge_layers.py "keymap-drawer/$NAME.yaml" keymap-drawer/basic-layers.yaml keymap-drawer/corne-layout.json /tmp/basic-layers-layout.json
+          keymap -c keymap-drawer/keymap_drawer.config.yaml draw -j /tmp/basic-layers-layout.json keymap-drawer/basic-layers.yaml > keymap-drawer/basic-layers.svg
 
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "keymap-drawer: render keymaps"
-          file_pattern: "keymap-drawer/*"
+          file_pattern: "keymap-drawer/*.svg keymap-drawer/*.yaml"
