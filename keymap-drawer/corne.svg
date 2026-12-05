@@ -123,6 +123,33 @@ path.combo {
     visibility: hidden;
 }
 /* End Tabler Icons Cleanup */
+
+/* all keys black, all text white */
+rect.key { fill: #000000; stroke: #444444; }
+text { fill: #ffffff !important; }
+
+/* corner legends */
+text.br { fill: #ffffff !important; }
+text.bl { fill: #ff5555 !important; }
+text.tl { fill: #50fa7b !important; }
+text.tr { fill: #6ea8ff !important; }
+
+/* layer-switch key backgrounds */
+rect.numpunc, .numpunc rect { fill: #c0392b; }
+rect.symbols, .symbols rect { fill: #1e8e3e; }
+rect.func,    .func rect    { fill: #1a56db; }
+rect.nav,     .nav rect     { fill: #ffffff; }
+rect.mouse,   .mouse rect   { fill: #ffffff; }
+
+/* layer-switch key text (placed last so it wins) */
+.numpunc text, .symbols text, .func text,
+rect.numpunc ~ text, rect.symbols ~ text, rect.func ~ text {
+  fill: #ffffff !important;
+}
+.nav text, .mouse text,
+rect.nav ~ text, rect.mouse ~ text {
+  fill: #000000 !important;
+}
 </style>
 <g transform="translate(30, 0)" class="layer-Alpha">
 <text x="0" y="28" class="label" id="Alpha">Alpha:</text>

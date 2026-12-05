@@ -1,0 +1,101 @@
+layout:
+  zmk_keyboard: corne
+layers:
+  Merged:
+  - bl: +
+    tr: BT
+  - br: Q
+    bl: ;
+    tr: BT
+  - br: W
+    bl: '7'
+    tl: '&'
+  - br: E
+    bl: '8'
+    tl: '*'
+  - br: R
+    bl: '9'
+    tl: _
+  - br: T
+    bl: BACKSPACE
+    tl: DELETE
+    type: func
+    tr: Fn
+  - br: Y
+    type: func
+    tr: Fn
+  - br: U
+    tl: '['
+  - br: I
+    tl: ']'
+    tr: UPARROW
+  - br: O
+    tl: /
+  - br: P
+    tl: \
+  - tr: VOLUMEUP
+  - bl: '-'
+    tr: BT
+  - br: A
+    bl: '0'
+    tr: BT
+  - br: S
+    bl: '4'
+    tl: $
+  - br: D
+    bl: '5'
+    tl: '%'
+  - br: F
+    bl: '6'
+    tl: ^
+  - br: G
+    bl: .
+    tl: '`'
+  - br: H
+    bl: ':'
+  - br: J
+    tl: (
+    tr: LEFT
+  - br: K
+    tl: )
+    tr: DOWN
+  - br: L
+    tl: '{'
+    tr: RIGHT
+  - tl: '}'
+  - tr: VOLDN
+  - bl: '='
+    tr: BT
+  - br: Z
+    bl: ','
+    tr: BTCLR
+  - br: X
+    bl: '1'
+    tl: '!'
+  - br: C
+    bl: '2'
+    tl: '@'
+  - br: V
+    bl: '3'
+    tl: '#'
+  - br: B
+    bl: ''''
+    tl: '?'
+  - br: N
+    bl: '"'
+  - br: M
+    tl: <
+  - tl: '>'
+  - tl: '|'
+  - tl: '~'
+  - tr: MUTE
+  - tl: ESCAPE
+  - t: NumPunc
+    type: numpunc
+  - t: Nav
+    type: nav
+  - t: Mouse
+    type: mouse
+  - t: Symbols
+    type: symbols
+  - bl: BACKSPACE
