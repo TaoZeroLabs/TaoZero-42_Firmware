@@ -132,6 +132,7 @@ for i in range(len(base)):
         key["br"] = tap
 
     # Red / green layer legends -> upper left / lower left
+    delete_glyph = None
     for layer, pos in ((red, "tl"), (green, "bl")):
         if layer is None:
             continue
@@ -139,13 +140,13 @@ for i in range(len(base)):
         if not t or norm(t) == "BACKSPACE":
             continue
         if norm(t) in ("DELETE", "DEL"):
-            key["tl" if "tl" not in key else pos] = "$$g_del$$"
+            delete_glyph = delete_glyph or "$$g_del$$"          # green circled X
         else:
             key[pos] = t
 
-    # Plain delete on the base layer -> circled X, upper left (white)
-    if not hold and ntap in ("DELETE", "DEL") and "tl" not in key:
-        key["tl"] = "$$g_del_w$$"
+    # Plain delete on the base layer -> white circled X
+    if not hold and ntap in ("DELETE", "DEL"):
+        delete_glyph = delete_glyph or "$$g_del_w$$"
 
     # Arrows, bluetooth, volume, mouse clicks (from any layer) -> top right
     for layer in layers.values():
@@ -153,6 +154,11 @@ for i in range(len(base)):
         if g:
             key["tr"] = f"$${g}$$"
             break
+
+    # Delete (circled X) -> upper right; if an icon already sits there, use the next free corner
+    if delete_glyph:
+        free = [p for p in ("tr", "tl", "bl", "br") if p not in key]
+        key[free[0] if free else "tr"] = delete_glyph
 
     # Plain modifier-like keys on the base layer -> label on the bottom half
     if tap and not hold:
