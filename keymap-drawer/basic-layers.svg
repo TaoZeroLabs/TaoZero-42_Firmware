@@ -285,15 +285,15 @@ use.A7 { fill: #ffffff !important; stroke: #ffffff !important; }
 <text x="-23" y="23" class="key L1 L2 L3 L7 bl">_</text>
 <text x="23" y="23" class="key L1 L2 L3 L7 br">R</text>
 </g>
-<g transform="translate(396, 54)" class="key L1 L3 L7 A7 keypos-5">
-<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key L1 L3 L7 A7"/>
-<text x="23" y="-23" class="key L1 L3 L7 A7 tr">F10</text>
-<use href="#g_del-1" xlink:href="#g_del-1" x="-23" y="-1" height="24" width="24.0" class="key L1 L3 L7 A7 bl glyph g_del-1"/>
-<text x="23" y="23" class="key L1 L3 L7 A7 br">T</text>
+<g transform="translate(396, 54)" class="key L1 L3 L7 keypos-5">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key L1 L3 L7"/>
+<text x="23" y="-23" class="key L1 L3 L7 tr">F10</text>
+<use href="#g_del-1" xlink:href="#g_del-1" x="-23" y="-1" height="24" width="24.0" class="key L1 L3 L7 bl glyph g_del-1"/>
+<text x="23" y="23" class="key L1 L3 L7 br">T</text>
 </g>
-<g transform="translate(684, 54)" class="key L1 A7 keypos-6">
-<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key L1 A7"/>
-<text x="23" y="23" class="key L1 A7 br">Y</text>
+<g transform="translate(684, 54)" class="key L1 keypos-6">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key L1"/>
+<text x="23" y="23" class="key L1 br">Y</text>
 </g>
 <g transform="translate(756, 45)" class="key L1 L3 L4 keypos-7">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key L1 L3 L4"/>
@@ -393,7 +393,7 @@ use.A7 { fill: #ffffff !important; stroke: #ffffff !important; }
 </g>
 <g transform="translate(1044, 135)" class="key L1 L7 keypos-23">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key L1 L7"/>
-<text x="0" y="23" class="key L1 L7 hold">CTRL</text>
+<text x="0" y="23" class="key L1 L7 hold">ALT</text>
 <use href="#g_vol_dn-9" xlink:href="#g_vol_dn-9" x="-2" y="-23" height="24" width="25.33175914994097" class="key L1 L7 tr glyph g_vol_dn-9"/>
 </g>
 <g transform="translate(36, 207)" class="key L1 L2 L7 keypos-24">
@@ -458,15 +458,13 @@ use.A7 { fill: #ffffff !important; stroke: #ffffff !important; }
 <text x="-23" y="23" class="key L1 L3 L4 bl">|</text>
 <text x="23" y="23" class="key L1 L3 L4 br">;</text>
 </g>
-<g transform="translate(972, 207)" class="key L1 L3 keypos-34">
-<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key L1 L3"/>
-<text x="0" y="0" class="key L1 L3 tap">ALT</text>
-<text x="-23" y="23" class="key L1 L3 bl">~</text>
+<g transform="translate(972, 207)" class="key L3 keypos-34">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key L3"/>
+<text x="-23" y="23" class="key L3 bl">~</text>
 </g>
-<g transform="translate(1044, 207)" class="key L1 L7 keypos-35">
-<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key L1 L7"/>
-<text x="0" y="23" class="key L1 L7 hold">GUI</text>
-<use href="#g_mute-9" xlink:href="#g_mute-9" x="-6" y="-23" height="24" width="29.33648170011806" class="key L1 L7 tr glyph g_mute-9"/>
+<g transform="translate(1044, 207)" class="key L7 keypos-35">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key L7"/>
+<use href="#g_mute-9" xlink:href="#g_mute-9" x="-6" y="-23" height="24" width="29.33648170011806" class="key L7 tr glyph g_mute-9"/>
 </g>
 <g transform="translate(288, 263)" class="key L1 keypos-36">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key L1"/>

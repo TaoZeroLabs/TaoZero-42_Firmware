@@ -140,9 +140,9 @@ layers:
   - br: T
     bl: $$g_del-1$$
     tr: F10
-    type: L1 L3 L7 A7
+    type: L1 L3 L7
   - br: Y
-    type: L1 A7
+    type: L1
   - br: U
     bl: '['
     tr: $$g_pgup-9$$
@@ -207,7 +207,7 @@ layers:
   - br: $$g_del-3$$
     bl: '}'
     type: L1 L3
-  - h: CTRL
+  - h: ALT
     tr: $$g_vol_dn-9$$
     type: L1 L7
   - h: GUI
@@ -253,11 +253,9 @@ layers:
     tr: $$g_end-9$$
     type: L1 L3 L4
   - bl: '~'
-    t: ALT
-    type: L1 L3
-  - h: GUI
-    tr: $$g_mute-9$$
-    type: L1 L7
+    type: L3
+  - tr: $$g_mute-9$$
+    type: L7
   - h: ESC
     s: $$g_shift-8$$
     type: L1

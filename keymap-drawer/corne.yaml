@@ -49,8 +49,8 @@ layers:
   - W
   - E
   - R
-  - {t: T, h: Function}
-  - {t: Y, h: Function}
+  - T
+  - Y
   - U
   - I
   - O
@@ -67,7 +67,7 @@ layers:
   - K
   - L
   - DELETE
-  - RIGHT CONTROL
+  - RIGHT ALT
   - LEFT GUI
   - Z
   - X
@@ -78,8 +78,8 @@ layers:
   - M
   - ':'
   - ;
-  - RIGHT ALT
-  - RIGHT GUI
+  - Function
+  - Sft+Ctl+RIGHT ALT
   - {t: ESCAPE, h: LEFT SHIFT}
   - {t: SPACE, h: NumPunc}
   - {t: ENTER, h: Navigation}
