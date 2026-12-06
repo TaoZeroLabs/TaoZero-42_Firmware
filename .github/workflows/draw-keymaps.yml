@@ -6,8 +6,10 @@ on:
       - "config/*.keymap"
       - "config/*.json"
       - "keymap-drawer/merge_layers.py"
+      - "keymap-drawer/advanced_layers.py"
+      - "keymap-drawer/layer_common.py"
+      - "keymap-drawer/hotkeys-windows.yaml"
       - "keymap-drawer/corne-layout.json"
-      - "keymap-drawer/keymap_drawer.config.yaml"
       - ".github/workflows/draw-keymaps.yml"
 
 permissions:
@@ -40,9 +42,16 @@ jobs:
           keymap parse -z "$KEYMAP" > "keymap-drawer/$NAME.yaml"
           keymap draw -z "$KEYBOARD" "keymap-drawer/$NAME.yaml" > "keymap-drawer/$NAME.svg"
 
-          # 2. Basic Layers image: several layers on one set of keys
-          python keymap-drawer/merge_layers.py "keymap-drawer/$NAME.yaml" keymap-drawer/basic-layers.yaml keymap-drawer/corne-layout.json /tmp/basic-layers-layout.json
-          keymap -c keymap-drawer/keymap_drawer.config.yaml draw -j /tmp/basic-layers-layout.json keymap-drawer/basic-layers.yaml > keymap-drawer/basic-layers.svg
+          # 2. Basic Layers: several layers on one set of keys
+          python keymap-drawer/merge_layers.py "keymap-drawer/$NAME.yaml" keymap-drawer/basic-layers.yaml keymap-drawer/corne-layout.json /tmp/layout.json
+          keymap draw -j /tmp/layout.json keymap-drawer/basic-layers.yaml > keymap-drawer/basic-layers.svg
+
+          # 3. Advanced Layers: the Power layer and after, hotkeys in plain words
+          rm -f keymap-drawer/advanced-layers.yaml keymap-drawer/advanced-layers.svg
+          python keymap-drawer/advanced_layers.py "keymap-drawer/$NAME.yaml" keymap-drawer/advanced-layers.yaml keymap-drawer/hotkeys-windows.yaml
+          if [ -f keymap-drawer/advanced-layers.yaml ]; then
+            keymap draw -j /tmp/layout.json keymap-drawer/advanced-layers.yaml > keymap-drawer/advanced-layers.svg
+          fi
 
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
