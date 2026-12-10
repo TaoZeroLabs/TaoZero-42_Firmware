@@ -8,6 +8,7 @@ on:
       - "keymap-drawer/merge_layers.py"
       - "keymap-drawer/advanced_layers.py"
       - "keymap-drawer/layer_common.py"
+      - "keymap-drawer/glyph_index.py"
       - "keymap-drawer/hotkeys-windows.yaml"
       - "keymap-drawer/corne-layout.json"
       - ".github/workflows/draw-keymaps.yml"
