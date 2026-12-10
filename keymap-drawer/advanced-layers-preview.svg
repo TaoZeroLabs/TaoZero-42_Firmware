@@ -1,0 +1,327 @@
+<svg width="1140" height="465" viewBox="0 0 1140 465" class="keymap" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:c2pa="http://c2pa.org/manifest">
+<style>/* inherit to force styles through use tags */
+svg path {
+    fill: inherit;
+}
+
+/* font and background color specifications */
+svg.keymap {
+    font-family: SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace;
+    font-size: 14px;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+    fill: #24292e;
+}
+
+/* default key styling */
+rect.key {
+    fill: #f6f8fa;
+}
+
+rect.key, rect.combo {
+    stroke: #c9cccf;
+    stroke-width: 1;
+}
+
+/* default key side styling, only used is draw_key_sides is set */
+rect.side {
+    filter: brightness(90%);
+}
+
+/* color accent for combo boxes */
+rect.combo, rect.combo-separate {
+    fill: #cdf;
+}
+
+/* color accent for held keys */
+rect.held, rect.combo.held {
+    fill: #fdd;
+}
+
+/* color accent for ghost (optional) keys */
+rect.ghost, rect.combo.ghost {
+    stroke-dasharray: 4, 4;
+    stroke-width: 2;
+}
+
+text {
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+/* styling for layer labels */
+text.label {
+    font-weight: bold;
+    text-anchor: start;
+    stroke: white;
+    stroke-width: 4;
+    paint-order: stroke;
+}
+
+/* styling for optional footer */
+text.footer {
+    text-anchor: end;
+    dominant-baseline: auto;
+    stroke: white;
+    stroke-width: 4;
+    paint-order: stroke;
+}
+
+/* styling for combo tap, and key non-tap label text */
+text.combo, text.hold, text.shifted, text.left, text.right, text.tl, text.tr, text.bl, text.br {
+    font-size: 11px;
+}
+
+text.hold, text.bl, text.br {
+    text-anchor: middle;
+    dominant-baseline: auto;
+}
+
+text.shifted, text.tl, text.tr {
+    text-anchor: middle;
+    dominant-baseline: hanging;
+}
+
+text.left, text.tl, text.bl {
+    text-anchor: start;
+}
+
+text.right, text.tr, text.br {
+    text-anchor: end;
+}
+
+text.layer-activator {
+    text-decoration: underline;
+}
+
+/* styling for hold/shifted label text in combo box */
+text.combo.hold, text.combo.shifted, text.combo.left, text.combo.right {
+    font-size: 8px;
+}
+
+/* lighter symbol for transparent keys */
+text.trans {
+    fill: #7b7e81;
+}
+
+/* styling for combo dendrons */
+path.combo {
+    stroke-width: 1;
+    stroke: gray;
+    fill: none;
+}
+
+/* Start Tabler Icons Cleanup */
+/* cannot use height/width with glyphs */
+.icon-tabler > path {
+    fill: inherit;
+    stroke: inherit;
+    stroke-width: 2;
+}
+/* hide tabler's default box */
+.icon-tabler > path[stroke="none"][fill="none"] {
+    visibility: hidden;
+}
+/* End Tabler Icons Cleanup */
+
+rect.key { fill: #000000; stroke: #444444; }
+text { fill: #ffffff; }
+text.label { fill: #888888; stroke: none; }
+text.tap, text.hold, text.shifted { font-size: 19px; font-weight: bold; }
+text.tl, text.tr, text.bl, text.br, text.left, text.right { font-size: 21px; font-weight: bold; }
+use { fill: #ffffff; stroke: #ffffff; }
+text.W { font-size: 12px; }
+rect.A4 { fill: #ffffff; }
+text.A4 { fill: #000000 !important; }
+use.A4 { fill: #000000 !important; stroke: #000000 !important; }
+rect.A5 { fill: #ffffff; }
+text.A5 { fill: #000000 !important; }
+use.A5 { fill: #000000 !important; stroke: #000000 !important; }
+</style>
+<g transform="translate(30, 0)" class="layer-Power">
+<text x="0" y="28" class="label" id="Power">Power:</text>
+<g transform="translate(0, 56)">
+<g transform="translate(36, 63)" class="key keypos-0">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(108, 63)" class="key keypos-1">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(180, 45)" class="key W keypos-2">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">DESKTOP</text>
+<text x="0" y="23" class="key W hold">LEFT</text>
+<text x="0" y="-23" class="key W shifted">SWITCH</text>
+</g>
+<g transform="translate(252, 36)" class="key W keypos-3">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">TAB</text>
+<text x="0" y="-23" class="key W shifted">OPEN</text>
+</g>
+<g transform="translate(324, 45)" class="key W keypos-4">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">DESKTOP</text>
+<text x="0" y="23" class="key W hold">RIGHT</text>
+<text x="0" y="-23" class="key W shifted">SWITCH</text>
+</g>
+<g transform="translate(396, 54)" class="key keypos-5">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(684, 54)" class="key keypos-6">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(756, 45)" class="key W keypos-7">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">WINDOW</text>
+<text x="0" y="23" class="key W hold">LEFT</text>
+<text x="0" y="-23" class="key W shifted">SNAP</text>
+</g>
+<g transform="translate(828, 36)" class="key W keypos-8">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">WINDOW</text>
+<text x="0" y="-23" class="key W shifted">MAXIMIZE</text>
+</g>
+<g transform="translate(900, 45)" class="key W keypos-9">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">WINDOW</text>
+<text x="0" y="23" class="key W hold">RIGHT</text>
+<text x="0" y="-23" class="key W shifted">SNAP</text>
+</g>
+<g transform="translate(972, 63)" class="key keypos-10">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(1044, 63)" class="key keypos-11">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(36, 135)" class="key keypos-12">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(108, 135)" class="key W keypos-13">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">DESKTOP</text>
+<text x="0" y="-23" class="key W shifted">SHOW</text>
+</g>
+<g transform="translate(180, 117)" class="key W keypos-14">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">TAB</text>
+<text x="0" y="23" class="key W hold">BACK</text>
+<text x="0" y="-23" class="key W shifted">SWITCH</text>
+</g>
+<g transform="translate(252, 108)" class="key W keypos-15">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">TAB</text>
+<text x="0" y="-23" class="key W shifted">CLOSE</text>
+</g>
+<g transform="translate(324, 117)" class="key W keypos-16">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">TAB</text>
+<text x="0" y="23" class="key W hold">FORWARD</text>
+<text x="0" y="-23" class="key W shifted">SWITCH</text>
+</g>
+<g transform="translate(396, 126)" class="key W keypos-17">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">TAB</text>
+<text x="0" y="-23" class="key W shifted">REOPEN</text>
+</g>
+<g transform="translate(684, 126)" class="key keypos-18">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(756, 117)" class="key W keypos-19">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">WINDOWS</text>
+<text x="0" y="23" class="key W hold">BACK</text>
+<text x="0" y="-23" class="key W shifted">CYCLE</text>
+</g>
+<g transform="translate(828, 108)" class="key W keypos-20">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">WINDOW</text>
+<text x="0" y="-23" class="key W shifted">MINIMIZE</text>
+</g>
+<g transform="translate(900, 117)" class="key W keypos-21">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">WINDOWS</text>
+<text x="0" y="23" class="key W hold">FORWARD</text>
+<text x="0" y="-23" class="key W shifted">CYCLE</text>
+</g>
+<g transform="translate(972, 135)" class="key W keypos-22">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">WINDOW</text>
+<text x="0" y="-23" class="key W shifted">OPEN</text>
+</g>
+<g transform="translate(1044, 135)" class="key keypos-23">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(36, 207)" class="key keypos-24">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(108, 207)" class="key keypos-25">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(180, 189)" class="key W keypos-26">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">DESKTOP</text>
+<text x="0" y="-23" class="key W shifted">CLOSE</text>
+</g>
+<g transform="translate(252, 180)" class="key W keypos-27">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">TASK</text>
+<text x="0" y="23" class="key W hold">VIEW</text>
+<text x="0" y="-23" class="key W shifted">OPEN</text>
+</g>
+<g transform="translate(324, 189)" class="key W keypos-28">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">DESKTOP</text>
+<text x="0" y="-23" class="key W shifted">ADD</text>
+</g>
+<g transform="translate(396, 198)" class="key keypos-29">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(684, 198)" class="key keypos-30">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(756, 189)" class="key W keypos-31">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">SWITCHER</text>
+<text x="0" y="23" class="key W hold">BACK</text>
+<text x="0" y="-23" class="key W shifted">OPEN</text>
+</g>
+<g transform="translate(828, 180)" class="key W keypos-32">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">WINDOW</text>
+<text x="0" y="-23" class="key W shifted">CLOSE</text>
+</g>
+<g transform="translate(900, 189)" class="key W keypos-33">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key W"/>
+<text x="0" y="0" class="key W tap">SWITCHER</text>
+<text x="0" y="23" class="key W hold">FORWARD</text>
+<text x="0" y="-23" class="key W shifted">OPEN</text>
+</g>
+<g transform="translate(972, 207)" class="key keypos-34">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(1044, 207)" class="key keypos-35">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(288, 263)" class="key keypos-36">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(367, 274) rotate(15.0)" class="key keypos-37">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(442, 304) rotate(30.0)" class="key A4 keypos-38">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key A4"/>
+<text x="0" y="0" class="key A4 tap">PWR</text>
+</g>
+<g transform="translate(638, 304) rotate(-30.0)" class="key A5 keypos-39">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key A5"/>
+<text x="0" y="0" class="key A5 tap">PWR</text>
+</g>
+<g transform="translate(713, 274) rotate(-15.0)" class="key keypos-40">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+<g transform="translate(792, 263)" class="key keypos-41">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+</g>
+</g>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyM2I3N2FmNS02MWQ2LTQwZjMtYjZkMC1lYjkxZDJjOTI4MmQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaClObf7OrNVEFWYT1b9PvvcAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1ZmYzM2VlNC1jYTFlLTRmOWUtYjhjYi1mOGZjYjg0MWZmNThscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoJmXj+ORUFz3q7ZOSyj/wTAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggJWWkO/57khv5DqeJ6qMhpzBCiSl3pX+h6WTbMJp6CHikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLA84OeFjsBF1r3z6HF3GWcAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDbIyqSms2Oygwt49uApGzwDAXAE8ktckx/tPF63fE/+ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GS9FZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjIzYjc3YWY1LTYxZDYtNDBmMy1iNmQwLWViOTFkMmM5MjgyZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjEzZDMzZThhLTAxNTEtNGNhYS1hZDVmLTA3OWViZjZlYTQ0NHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAlZaQ7/nuSG/kOp4nqoyGnMEKJKXelf6HpZNswmnoIeKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggdJ9b7Kp9WPspKEVr7yXN5gFu/2Vm8Y+OxNCBGUCsGf+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggaZ0QrB4YgebfTZ/OwW5lRPkcpLrmkjD+nuTKNL0w1Ot0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQF8VrQkX8RC5BWd+TJF+m5fTzZqKLzpbesHsChXOjI2p+GnrqQK+yFVMKYWf/RDaEGpPExqIp5VSTiofpqY1WKw=</c2pa:manifest></metadata></svg>
