@@ -16,8 +16,8 @@ https://nickcoutsos.github.io/keymap-editor/
 --------------------------------------------------------------------------------------------
 
 Hold color-filled key to activate corresponding layer, press color letters to type  
-Hold NAV and arrows for arrow keys, ESDF keys for scrolling  
-Hold MOUS and arrows for mouse movement, also hold CTRL for mouse-slow, FDS for mouse clicks  
+Hold NAV and solid-arrows for arrow keys, ESDF keys for scrolling  
+Hold MOUS and hollow-arrows for mouse movement, also hold CTRL for mouse-slow, FDS for mouse clicks  
 
 ![Keymap](keymap-drawer/basic-layers.svg)  
 
