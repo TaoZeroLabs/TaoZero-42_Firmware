@@ -9,6 +9,7 @@ on:
       - "keymap-drawer/advanced_layers.py"
       - "keymap-drawer/layer_common.py"
       - "keymap-drawer/glyph_index.py"
+      - "keymap-drawer/legend_card.py"
       - "keymap-drawer/hotkeys-windows.yaml"
       - "keymap-drawer/corne-layout.json"
       - ".github/workflows/draw-keymaps.yml"
@@ -53,6 +54,12 @@ jobs:
           if [ -f keymap-drawer/advanced-layers.yaml ]; then
             keymap draw -j /tmp/layout.json keymap-drawer/advanced-layers.yaml > keymap-drawer/advanced-layers.svg
           fi
+
+          # 4. Legend card: explains the symbols that are not self-explanatory (as wide as the images)
+          rm -f keymap-drawer/legend-card.svg
+          VIEWS="keymap-drawer/basic-layers.yaml"
+          if [ -f keymap-drawer/advanced-layers.yaml ]; then VIEWS="$VIEWS keymap-drawer/advanced-layers.yaml"; fi
+          python keymap-drawer/legend_card.py keymap-drawer/legend-card.svg keymap-drawer/basic-layers.svg $VIEWS
 
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
