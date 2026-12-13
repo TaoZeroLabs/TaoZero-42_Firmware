@@ -124,10 +124,11 @@ INDEX = [
 # ---- legend card: plain-text meaning of the symbols that are NOT self-explanatory.
 # (meaning, glyphs it covers, section, max glyphs to draw). Words follow the label rules: what it does,
 # what it affects, then a direction; the forward version of a back/forward pair says FORWARD.
+# Variations are drawn in the order listed: numbered ones (bluetooth profiles, mouse buttons 4 and 5) ascend.
 # Glyphs that are not listed here (arrows, volume, zoom, tab, enter, space, backspace, shift ...) are
 # treated as visually obvious and are not explained.
 LEGEND = [
-    ("CLICK MOUSE", ["g_clk_l", "g_clk_m", "g_clk_r"], "MOUSE", None),
+    ("CLICK MOUSE", ["g_clk_r", "g_clk_m", "g_clk_l"], "MOUSE", None),     # right, middle, left (the order on the keys)
     ("MOVE MOUSE POINTER", ["g_mv_up", "g_mv_down", "g_mv_left", "g_mv_right"], "MOUSE", None),
     ("SCROLL MOUSE WHEEL", ["g_scr_up", "g_scr_down", "g_scr_left", "g_scr_right"], "MOUSE", None),
     ("GO BACK / FORWARD", ["g_back", "g_fwd"], "MOUSE", None),
