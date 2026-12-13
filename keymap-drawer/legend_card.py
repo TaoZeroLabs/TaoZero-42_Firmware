@@ -46,7 +46,7 @@ if not entries:
 
 # ---- layout: sections, entries flow left to right by their real width, then wrap
 PAD, ROW, HEAD, GAP, CHAR = 12, 52, 26, 34, 8.4
-parts, y, x = [f'<text x="{PAD}" y="26" font-family="monospace" font-size="14" font-weight="bold" fill="#888">Legend:</text>'], 40, PAD
+parts, y, x = [f'<text x="{PAD}" y="26" font-family="monospace" font-size="14" font-weight="bold" fill="#6e7781">Legend:</text>'], 40, PAD
 section = None
 for meaning, glyphs, sec in entries:
     box = 14 + 36 * len(glyphs)
@@ -55,7 +55,7 @@ for meaning, glyphs, sec in entries:
         if x > PAD:
             y += ROW
         section, x = sec, PAD
-        parts.append(f'<text x="{PAD}" y="{y + 12}" font-family="monospace" font-size="11" letter-spacing="2" fill="#999">{sec}</text>')
+        parts.append(f'<text x="{PAD}" y="{y + 12}" font-family="monospace" font-size="11" letter-spacing="2" fill="#6e7781">{sec}</text>')
         y += HEAD
     elif x > PAD and x + width > W - PAD:                   # does not fit on this row: wrap
         x, y = PAD, y + ROW
@@ -70,5 +70,7 @@ for meaning, glyphs, sec in entries:
     x += width + GAP
 y += ROW
 H = y + 6
+# own background: the card must read the same on light and dark pages (README themes), so it is not transparent
+parts.insert(0, f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>')
 open(out, "w").write(f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">' + "".join(parts) + "</svg>\n")
 print(f"legend card: {len(entries)} entries, {W}x{H}")
