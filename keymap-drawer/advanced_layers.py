@@ -20,18 +20,18 @@ import yaml
 from layer_common import BASE_CSS, FIELD, WHITE, Resolver, draw_config, glyph_variant, ink_for, norm, split, write_view
 
 # ============================== SETTINGS ==============================
-BASE = 1            # layer number of the base layer ("Bravo"): where the Nav / Mouse keys are found
-ADV_START = 8       # first layer number shown (the Power layer)
+BASE = 0            # layer number of the base layer ("Alpha"): where the Nav / Mouse keys are found
+ADV_START = 7       # first layer number shown (the Power layer)
 HOTKEYS = "hotkeys-windows.yaml"   # hotkey index (next to this script); one index per operating system
 WORD_SIZE = 12      # font size (px) of hotkey words
 # layer number -> color of the keys that activate it (+ their default label)
 ACTIVATORS = {
-    4: {"color": WHITE, "label": "NAV"},    # Navigation
-    5: {"color": WHITE, "label": "MOUS"},   # Mouse
+    3: {"color": WHITE, "label": "NAV"},    # Navigation
+    4: {"color": WHITE, "label": "MOUS"},   # Mouse
 }
 # shown layer number -> label on those keys while that layer is drawn (the keys you hold to reach it)
 LAYER_LABELS = {
-    8: "PWR",                                # Power
+    7: "PWR",                                # Power
 }
 # ======================================================================
 
@@ -97,6 +97,9 @@ if BASE >= len(nums):
     sys.exit(f"BASE is layer {BASE}, but the keymap only has {len(nums)} layers: {dict(enumerate(names))}")
 base = nums[BASE]
 R = Resolver(names)
+print(f"info: Advanced Layers: base layer {BASE}={names[BASE]}, "
+      + ", ".join(f"{n}={names[n]} ({c['label']})" for n, c in ACTIVATORS.items() if n < len(names))
+      + f", showing layer {ADV_START}" + (f"={names[ADV_START]}" if ADV_START < len(names) else "") + " and after", file=sys.stderr)
 unlabeled = {}
 
 # which keys activate Navigation / Mouse (found from the base layer, so it follows remapping)
