@@ -35,7 +35,7 @@ from layer_common import (BASE_CSS, CLS, FIELD, WHITE, RED, GREEN, BLUE, Resolve
                           glyph_width, ink_for, shrink_layout, split, write_view)
 
 # ============================== SETTINGS ==============================
-BASE = 1            # layer number of the base layer ("Bravo")
+BASE = 0            # layer number of the base layer ("Alpha")
 BASE_LONG_POS = 2   # spot for strings longer than 1 character (base layer always; other layers when their own spot is taken)
 HOLD_POS = 9        # spot for the hold part of a hold-tap: mod-tap holds (shift, ctrl ...) and layer-switch labels
 
@@ -43,13 +43,15 @@ HOLD_POS = 9        # spot for the hold part of a hold-tap: mod-tap holds (shift
 #   "label": optional text shown, in the hold spot (HOLD_POS), on keys that ACTIVATE this layer.
 #   "size":  optional font size (px) for this layer's text legends (default 21).
 # When two layers share a position, the one listed first wins on keys where both have a legend.
+# (Layer numbers are the order of the layers in your .keymap, starting at 0. If you add, delete or
+# reorder layers, update the numbers here - the build log prints which name each number points to.)
 LAYERS = {
-    1: {"pos": 3, "color": WHITE},                    # Bravo
-    2: {"pos": 7, "color": RED},                      # NumPunc
-    3: {"pos": 1, "color": GREEN},                    # Symbols
-    5: {"pos": 9, "color": WHITE, "label": "MOUS"},   # Mouse
-    4: {"pos": 9, "color": WHITE, "label": "NAV"},    # Navigation
-    7: {"pos": 9, "color": BLUE, "size": 16},         # Function
+    0: {"pos": 3, "color": WHITE},                    # Alpha
+    1: {"pos": 7, "color": RED},                      # NumPunc
+    2: {"pos": 1, "color": GREEN},                    # Symbols
+    4: {"pos": 9, "color": WHITE, "label": "MOUS"},   # Mouse
+    3: {"pos": 9, "color": WHITE, "label": "NAV"},    # Navigation
+    6: {"pos": 9, "color": BLUE, "size": 16},         # Function
 }
 
 # Functions that are never shown from non-base layers (none: every legend is shown if it has a spot)
@@ -67,6 +69,7 @@ if BASE not in LAYERS:
     sys.exit("BASE must also be listed in LAYERS")
 base = nums[BASE]
 R = Resolver(names)
+print("info: Basic Layers uses " + ", ".join(f"{n}={names[n]}" for n in LAYERS), file=sys.stderr)
 
 GAP = 1             # minimum space (px) between legends on the same row
 HALF = 23           # distance (px) from the key center to the corner legends
