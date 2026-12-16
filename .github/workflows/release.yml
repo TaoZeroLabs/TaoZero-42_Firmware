@@ -20,13 +20,30 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: firmware
-          path: firmware
+          path: downloaded-firmware
 
-      - name: Create firmware ZIP
+      - name: Inspect and package firmware
+        shell: bash
         run: |
-          zip -j firmware.zip firmware/*
+          set -euo pipefail
 
-      - name: Attach ZIP to release
-        uses: softprops/action-gh-release@v2
+          echo "Files downloaded from ZMK:"
+          find downloaded-firmware -type f -print
+
+          if [ -z "$(find downloaded-firmware -type f -print -quit)" ]; then
+            echo "::error::No firmware files were downloaded!"
+            exit 1
+          fi
+
+          cd downloaded-firmware
+          zip -r ../firmware.zip .
+          cd ..
+
+          echo "Created firmware.zip:"
+          ls -lh firmware.zip
+
+      - name: Attach firmware ZIP to release
+        uses: softprops/action-gh-release@v3
         with:
           files: firmware.zip
+          fail_on_unmatched_files: true
