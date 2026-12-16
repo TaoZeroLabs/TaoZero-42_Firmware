@@ -16,13 +16,13 @@ jobs:
       contents: write
 
     steps:
-      - name: Download firmware artifacts
+      - name: Download firmware artifact
         uses: actions/download-artifact@v4
         with:
           name: firmware
           path: firmware
 
-      - name: Attach firmware to release
+      - name: Attach firmware ZIP to release
         uses: softprops/action-gh-release@v2
         with:
-          files: firmware/*
+          files: firmware/firmware.zip
