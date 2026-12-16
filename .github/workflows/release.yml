@@ -22,7 +22,11 @@ jobs:
           name: firmware
           path: firmware
 
-      - name: Attach firmware ZIP to release
+      - name: Create firmware ZIP
+        run: |
+          zip -j firmware.zip firmware/*
+
+      - name: Attach ZIP to release
         uses: softprops/action-gh-release@v2
         with:
-          files: firmware/firmware.zip
+          files: firmware.zip
