@@ -2,46 +2,46 @@ layout: {zmk_keyboard: corne}
 layers:
   Alpha:
   - TAB
-  - Q
+  - V
   - W
-  - E
-  - R
-  - T
-  - Y
-  - U
-  - I
-  - O
+  - F
   - P
+  - {t: DELETE, h: Power}
+  - {t: INSERT, h: Power}
+  - J
+  - U
+  - L
+  - Y
   - Sft+CAPSLOCK
   - LEFT CONTROL
   - A
+  - R
   - S
-  - D
-  - F
+  - T
   - G
-  - H
-  - J
-  - K
-  - L
-  - DELETE
-  - RIGHT ALT
+  - M
+  - N
+  - E
+  - I
+  - O
+  - RIGHT CONTROL
   - LEFT GUI
   - Z
   - X
   - C
-  - V
+  - D
+  - LEFT ALT
+  - RIGHT ALT
+  - H
   - B
-  - N
-  - M
-  - ':'
-  - ;
-  - Function
-  - Sft+Ctl+RIGHT ALT
+  - K
+  - Q
+  - RIGHT GUI
   - {t: ESCAPE, h: LEFT SHIFT}
-  - {t: SPACE, h: NumPunc}
-  - {t: ENTER, h: Navigation}
-  - {t: ENTER, h: Mouse}
   - {t: SPACE, h: Symbols}
+  - {t: ENTER, h: Mouse}
+  - {t: ENTER, h: MouseSlow}
+  - {t: SPACE, h: Navigation}
   - {t: BACKSPACE, h: RIGHT SHIFT}
   NumPunc:
   - +
@@ -81,7 +81,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {type: held}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - ENTER
   - SPACE
@@ -124,10 +124,10 @@ layers:
   - '~'
   - {t: ▽, type: trans}
   - ESCAPE
-  - SPACE
+  - {t: SPACE, type: held}
   - ENTER
   - {t: ▽, type: trans}
-  - {type: held}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   Navigation:
   - {t: ▽, type: trans}
@@ -168,9 +168,9 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {type: held}
-  - Power
   - {t: ▽, type: trans}
+  - Power
+  - {type: held}
   - {t: ▽, type: trans}
   Mouse:
   - {t: ▽, type: trans}
@@ -211,8 +211,8 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - Power
-  - {type: held}
+  - {t: Power, type: held}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   MouseSlow:
@@ -228,7 +228,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {type: held}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -293,7 +293,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {type: held}
+  - {t: ▽, type: trans}
   - MUTE
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -307,7 +307,7 @@ layers:
   - Ctl+Gui+LEFT ARROW
   - Ctl+T
   - Ctl+Gui+RIGHT ARROW
-  - {t: ▽, type: trans}
+  - {type: held}
   - {t: ▽, type: trans}
   - Gui+LEFT
   - Gui+UP ARROW
@@ -340,7 +340,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {type: held}
-  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}

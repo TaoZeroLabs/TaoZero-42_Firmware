@@ -211,7 +211,7 @@ layers:
     tl: +
     tr: $$g_bt0-9$$
     type: P3L0 P7L1 P9L6
-  - br: Q
+  - br: V
     tl: ;
     tr: $$g_bt1-9$$
     type: P3L0 P7L1 P9L6
@@ -220,38 +220,36 @@ layers:
     bl: '&'
     tr: $$g_zoom_in-9$$
     type: P1L2 P3L0 P7L1 P9L3
-  - br: E
+  - br: F
     tl: '8'
     bl: '*'
     tr: $$g_scr_up-9$$
     type: P1L2 P3L0 P7L1 P9L3
-  - br: R
+  - br: P
     tl: '9'
     bl: _
     tr: $$g_zoom_out-9$$
     type: P1L2 P3L0 P7L1 P9L3
-  - br: T
+  - br: $$g_del-3$$
     tl: $$g_bksp-7$$
-    bl: F10
-    type: P1L6 P3L0 P7L1
-  - br: Y
-    type: P3L0
-  - br: U
+    type: P3L0 P7L1
+  - {}
+  - br: J
     bl: '['
     tr: $$g_fwd-9$$
     tl: $$g_pgup-7$$
     type: P1L2 P3L0 P7L3 P9L4
-  - br: I
+  - br: U
     bl: ']'
     tr: $$g_mv_up-9$$
     tl: $$g_up-7$$
     type: P1L2 P3L0 P7L3 P9L4
-  - br: O
+  - br: L
     bl: /
     tr: $$g_back-9$$
     tl: $$g_pgdn-7$$
     type: P1L2 P3L0 P7L3 P9L4
-  - br: P
+  - br: Y
     bl: \
     type: P1L2 P3L0
   - br: $$g_caps-3$$
@@ -265,17 +263,17 @@ layers:
     tl: '0'
     tr: $$g_bt3-9$$
     type: P3L0 P7L1 P9L6
-  - br: S
+  - br: R
     tl: '4'
     bl: $
     tr: $$g_clk_r-9$$
     type: P1L2 P3L0 P7L1 P9L4
-  - br: D
+  - br: S
     tl: '5'
     bl: '%'
     tr: $$g_clk_m-9$$
     type: P1L2 P3L0 P7L1 P9L4
-  - br: F
+  - br: T
     tl: '6'
     bl: ^
     tr: $$g_clk_l-9$$
@@ -285,28 +283,28 @@ layers:
     bl: '`'
     tr: F11
     type: P1L2 P3L0 P7L1 P9L6
-  - br: H
+  - br: M
     tl: ':'
     type: P3L0 P7L1
-  - br: J
+  - br: N
     bl: (
     tr: $$g_mv_left-9$$
     tl: $$g_left-7$$
     type: P1L2 P3L0 P7L3 P9L4
-  - br: K
+  - br: E
     bl: )
     tr: $$g_mv_down-9$$
     tl: $$g_down-7$$
     type: P1L2 P3L0 P7L3 P9L4
-  - br: L
+  - br: I
     bl: '{'
     tr: $$g_mv_right-9$$
     tl: $$g_right-7$$
     type: P1L2 P3L0 P7L3 P9L4
-  - br: $$g_del-3$$
+  - br: O
     bl: '}'
     type: P1L2 P3L0
-  - h: ALT
+  - h: CTRL
     tr: $$g_vol_dn-9$$
     type: P2L0 P9L6
   - h: GUI
@@ -327,47 +325,48 @@ layers:
     bl: '@'
     tr: F2
     type: P1L2 P3L0 P7L1 P9L6
-  - br: V
+  - br: D
     tl: '3'
     bl: '#'
     tr: F3
     type: P1L2 P3L0 P7L1 P9L6
-  - br: B
+  - h: ALT
     tl: ''''
-    bl: '?'
-    tr: F12
-    type: P1L2 P3L0 P7L1 P9L6
-  - br: N
+    tr: '?'
+    type: P2L0 P7L1 P9L2
+  - h: ALT
     tl: '"'
-    type: P3L0 P7L1
-  - br: M
+    type: P2L0 P7L1
+  - br: H
     bl: <
     tr: $$g_home-9$$
     type: P1L2 P3L0 P9L3
-  - br: ':'
+  - br: B
     bl: '>'
     type: P1L2 P3L0
-  - br: ;
+  - br: K
     bl: '|'
     tr: $$g_end-9$$
     type: P1L2 P3L0 P9L3
-  - bl: '~'
-    type: P1L2 A6
-  - tr: $$g_mute-9$$
-    type: P9L6
+  - br: Q
+    bl: '~'
+    type: P1L2 P3L0
+  - h: GUI
+    tr: $$g_mute-9$$
+    type: P2L0 P9L6
   - h: ESC
     tr: $$g_shift-9$$
     type: P2L0 P9L0
   - br: $$g_space-3$$
-    type: P3L0 A1
-  - br: $$g_enter-3$$
-    tr: NAV
-    type: P3L0 P9L3 A3
+    type: P3L0 A2
   - br: $$g_enter-3$$
     tr: MOUS
     type: P3L0 P9L4 A4
+  - br: $$g_enter-3$$
+    type: P3L0
   - br: $$g_space-3$$
-    type: P3L0 A2
+    tr: NAV
+    type: P3L0 P9L3 A3
   - br: $$g_bksp-3$$
     tr: $$g_shift-9$$
     type: P3L0 P9L0
