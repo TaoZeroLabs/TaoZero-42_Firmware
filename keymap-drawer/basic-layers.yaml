@@ -16,85 +16,65 @@ draw_config:
 
     text.tl, text.tr, text.bl, text.br, text.left, text.right { font-size: 21px; font-weight: bold; }
 
-    text.tl.P7L1 { fill: #ffffff; }
+    text.tl.P7L0 { fill: #ffffff; }
 
-    use.tl.P7L1 { fill: #ffffff; stroke: #ffffff; }
+    use.tl.P7L0 { fill: #ffffff; stroke: #ffffff; }
 
-    text.tr.P9L1 { fill: #ffffff; }
+    text.tr.P9L0 { fill: #ffffff; }
 
-    use.tr.P9L1 { fill: #ffffff; stroke: #ffffff; }
+    use.tr.P9L0 { fill: #ffffff; stroke: #ffffff; }
 
-    text.bl.P1L1 { fill: #ffffff; }
+    text.bl.P1L0 { fill: #ffffff; }
 
-    use.bl.P1L1 { fill: #ffffff; stroke: #ffffff; }
+    use.bl.P1L0 { fill: #ffffff; stroke: #ffffff; }
 
-    text.hold.P2L1 { fill: #ffffff; }
+    text.hold.P2L0 { fill: #ffffff; }
 
-    use.hold.P2L1 { fill: #ffffff; stroke: #ffffff; }
+    use.hold.P2L0 { fill: #ffffff; stroke: #ffffff; }
 
-    text.br.P3L1 { fill: #ffffff; }
+    text.br.P3L0 { fill: #ffffff; }
 
-    use.br.P3L1 { fill: #ffffff; stroke: #ffffff; }
+    use.br.P3L0 { fill: #ffffff; stroke: #ffffff; }
 
-    text.tl.P7L2 { fill: #b90301; }
+    text.tl.P7L1 { fill: #b90301; }
 
-    use.tl.P7L2 { fill: #b90301; stroke: #b90301; }
+    use.tl.P7L1 { fill: #b90301; stroke: #b90301; }
 
-    text.tr.P9L2 { fill: #b90301; }
+    text.tr.P9L1 { fill: #b90301; }
 
-    use.tr.P9L2 { fill: #b90301; stroke: #b90301; }
+    use.tr.P9L1 { fill: #b90301; stroke: #b90301; }
 
-    text.bl.P1L2 { fill: #b90301; }
+    text.bl.P1L1 { fill: #b90301; }
 
-    use.bl.P1L2 { fill: #b90301; stroke: #b90301; }
+    use.bl.P1L1 { fill: #b90301; stroke: #b90301; }
 
-    text.hold.P2L2 { fill: #b90301; }
+    text.hold.P2L1 { fill: #b90301; }
 
-    use.hold.P2L2 { fill: #b90301; stroke: #b90301; }
+    use.hold.P2L1 { fill: #b90301; stroke: #b90301; }
 
-    text.br.P3L2 { fill: #b90301; }
+    text.br.P3L1 { fill: #b90301; }
 
-    use.br.P3L2 { fill: #b90301; stroke: #b90301; }
+    use.br.P3L1 { fill: #b90301; stroke: #b90301; }
 
-    text.tl.P7L3 { fill: #4bb902; }
+    text.tl.P7L2 { fill: #4bb902; }
 
-    use.tl.P7L3 { fill: #4bb902; stroke: #4bb902; }
+    use.tl.P7L2 { fill: #4bb902; stroke: #4bb902; }
 
-    text.tr.P9L3 { fill: #4bb902; }
+    text.tr.P9L2 { fill: #4bb902; }
 
-    use.tr.P9L3 { fill: #4bb902; stroke: #4bb902; }
+    use.tr.P9L2 { fill: #4bb902; stroke: #4bb902; }
 
-    text.bl.P1L3 { fill: #4bb902; }
+    text.bl.P1L2 { fill: #4bb902; }
 
-    use.bl.P1L3 { fill: #4bb902; stroke: #4bb902; }
+    use.bl.P1L2 { fill: #4bb902; stroke: #4bb902; }
 
-    text.hold.P2L3 { fill: #4bb902; }
+    text.hold.P2L2 { fill: #4bb902; }
 
-    use.hold.P2L3 { fill: #4bb902; stroke: #4bb902; }
+    use.hold.P2L2 { fill: #4bb902; stroke: #4bb902; }
 
-    text.br.P3L3 { fill: #4bb902; }
+    text.br.P3L2 { fill: #4bb902; }
 
-    use.br.P3L3 { fill: #4bb902; stroke: #4bb902; }
-
-    text.tl.P7L5 { fill: #ffffff; }
-
-    use.tl.P7L5 { fill: #ffffff; stroke: #ffffff; }
-
-    text.tr.P9L5 { fill: #ffffff; }
-
-    use.tr.P9L5 { fill: #ffffff; stroke: #ffffff; }
-
-    text.bl.P1L5 { fill: #ffffff; }
-
-    use.bl.P1L5 { fill: #ffffff; stroke: #ffffff; }
-
-    text.hold.P2L5 { fill: #ffffff; }
-
-    use.hold.P2L5 { fill: #ffffff; stroke: #ffffff; }
-
-    text.br.P3L5 { fill: #ffffff; }
-
-    use.br.P3L5 { fill: #ffffff; stroke: #ffffff; }
+    use.br.P3L2 { fill: #4bb902; stroke: #4bb902; }
 
     text.tl.P7L4 { fill: #ffffff; }
 
@@ -116,43 +96,57 @@ draw_config:
 
     use.br.P3L4 { fill: #ffffff; stroke: #ffffff; }
 
-    text.tl.P7L7 { fill: #038eff; font-size: 16px; }
+    text.tl.P7L3 { fill: #ffffff; }
 
-    use.tl.P7L7 { fill: #038eff; stroke: #038eff; }
+    use.tl.P7L3 { fill: #ffffff; stroke: #ffffff; }
 
-    text.tr.P9L7 { fill: #038eff; font-size: 16px; }
+    text.tr.P9L3 { fill: #ffffff; }
 
-    use.tr.P9L7 { fill: #038eff; stroke: #038eff; }
+    use.tr.P9L3 { fill: #ffffff; stroke: #ffffff; }
 
-    text.bl.P1L7 { fill: #038eff; font-size: 16px; }
+    text.bl.P1L3 { fill: #ffffff; }
 
-    use.bl.P1L7 { fill: #038eff; stroke: #038eff; }
+    use.bl.P1L3 { fill: #ffffff; stroke: #ffffff; }
 
-    text.hold.P2L7 { fill: #038eff; font-size: 16px; }
+    text.hold.P2L3 { fill: #ffffff; }
 
-    use.hold.P2L7 { fill: #038eff; stroke: #038eff; }
+    use.hold.P2L3 { fill: #ffffff; stroke: #ffffff; }
 
-    text.br.P3L7 { fill: #038eff; font-size: 16px; }
+    text.br.P3L3 { fill: #ffffff; }
 
-    use.br.P3L7 { fill: #038eff; stroke: #038eff; }
+    use.br.P3L3 { fill: #ffffff; stroke: #ffffff; }
 
-    rect.A2 { fill: #b90301; }
+    text.tl.P7L6 { fill: #038eff; font-size: 16px; }
+
+    use.tl.P7L6 { fill: #038eff; stroke: #038eff; }
+
+    text.tr.P9L6 { fill: #038eff; font-size: 16px; }
+
+    use.tr.P9L6 { fill: #038eff; stroke: #038eff; }
+
+    text.bl.P1L6 { fill: #038eff; font-size: 16px; }
+
+    use.bl.P1L6 { fill: #038eff; stroke: #038eff; }
+
+    text.hold.P2L6 { fill: #038eff; font-size: 16px; }
+
+    use.hold.P2L6 { fill: #038eff; stroke: #038eff; }
+
+    text.br.P3L6 { fill: #038eff; font-size: 16px; }
+
+    use.br.P3L6 { fill: #038eff; stroke: #038eff; }
+
+    rect.A1 { fill: #b90301; }
+
+    text.A1 { fill: #ffffff !important; }
+
+    use.A1 { fill: #ffffff !important; stroke: #ffffff !important; }
+
+    rect.A2 { fill: #4bb902; }
 
     text.A2 { fill: #ffffff !important; }
 
     use.A2 { fill: #ffffff !important; stroke: #ffffff !important; }
-
-    rect.A3 { fill: #4bb902; }
-
-    text.A3 { fill: #ffffff !important; }
-
-    use.A3 { fill: #ffffff !important; stroke: #ffffff !important; }
-
-    rect.A5 { fill: #ffffff; }
-
-    text.A5 { fill: #000000 !important; }
-
-    use.A5 { fill: #000000 !important; stroke: #000000 !important; }
 
     rect.A4 { fill: #ffffff; }
 
@@ -160,11 +154,17 @@ draw_config:
 
     use.A4 { fill: #000000 !important; stroke: #000000 !important; }
 
-    rect.A7 { fill: #038eff; }
+    rect.A3 { fill: #ffffff; }
 
-    text.A7 { fill: #ffffff !important; }
+    text.A3 { fill: #000000 !important; }
 
-    use.A7 { fill: #ffffff !important; stroke: #ffffff !important; }
+    use.A3 { fill: #000000 !important; stroke: #000000 !important; }
+
+    rect.A6 { fill: #038eff; }
+
+    text.A6 { fill: #ffffff !important; }
+
+    use.A6 { fill: #ffffff !important; stroke: #ffffff !important; }
 
     '
   glyphs:
@@ -181,7 +181,6 @@ draw_config:
     g_clk_l-9: <svg viewBox="-7.86 0.00 18.86 27.43"><path d="M11 16 A11 16 0 0 0 0 0 V16 Z" stroke="none"/></svg>
     g_clk_m-9: <svg viewBox="-4.14 0.00 17.14 27.43"><path d="M3 0 H7 V16 H3 Z M9 0 H13 V16 H9 Z" stroke="none"/></svg>
     g_clk_r-9: <svg viewBox="-7.86 0.00 18.86 27.43"><path d="M0 16 A11 16 0 0 1 11 0 V16 Z" stroke="none"/></svg>
-    g_del-1: <svg viewBox="2.00 -2.00 24.00 24.00"><circle cx="12" cy="12" r="9" style="fill:none;stroke-width:2"/><path d="M8.5 8.5 L15.5 15.5 M15.5 8.5 L8.5 15.5" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
     g_del-3: <svg viewBox="-2.00 -2.00 24.00 24.00"><circle cx="12" cy="12" r="9" style="fill:none;stroke-width:2"/><path d="M8.5 8.5 L15.5 15.5 M15.5 8.5 L8.5 15.5" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
     g_down-7: <svg viewBox="3.00 4.00 30.86 27.43"><path d="M12 20 L3 4 H21 Z" stroke="none"/></svg>
     g_end-9: <svg viewBox="-4.29 5.00 22.29 22.29"><path d="M6 6 L17 17 M17 9 V17 H9" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
@@ -211,164 +210,164 @@ layers:
   - br: $$g_tab-3$$
     tl: +
     tr: $$g_bt0-9$$
-    type: P3L1 P7L2 P9L7
+    type: P3L0 P7L1 P9L6
   - br: Q
     tl: ;
     tr: $$g_bt1-9$$
-    type: P3L1 P7L2 P9L7
+    type: P3L0 P7L1 P9L6
   - br: W
     tl: '7'
     bl: '&'
     tr: $$g_zoom_in-9$$
-    type: P1L3 P3L1 P7L2 P9L4
+    type: P1L2 P3L0 P7L1 P9L3
   - br: E
     tl: '8'
     bl: '*'
     tr: $$g_scr_up-9$$
-    type: P1L3 P3L1 P7L2 P9L4
+    type: P1L2 P3L0 P7L1 P9L3
   - br: R
     tl: '9'
     bl: _
     tr: $$g_zoom_out-9$$
-    type: P1L3 P3L1 P7L2 P9L4
+    type: P1L2 P3L0 P7L1 P9L3
   - br: T
     tl: $$g_bksp-7$$
-    bl: $$g_del-1$$
-    type: P1L3 P3L1 P7L2
+    bl: F10
+    type: P1L6 P3L0 P7L1
   - br: Y
-    type: P3L1
+    type: P3L0
   - br: U
     bl: '['
     tr: $$g_fwd-9$$
     tl: $$g_pgup-7$$
-    type: P1L3 P3L1 P7L4 P9L5
+    type: P1L2 P3L0 P7L3 P9L4
   - br: I
     bl: ']'
     tr: $$g_mv_up-9$$
     tl: $$g_up-7$$
-    type: P1L3 P3L1 P7L4 P9L5
+    type: P1L2 P3L0 P7L3 P9L4
   - br: O
     bl: /
     tr: $$g_back-9$$
     tl: $$g_pgdn-7$$
-    type: P1L3 P3L1 P7L4 P9L5
+    type: P1L2 P3L0 P7L3 P9L4
   - br: P
     bl: \
-    type: P1L3 P3L1
+    type: P1L2 P3L0
   - br: $$g_caps-3$$
     tr: $$g_vol_up-9$$
-    type: P3L1 P9L7
+    type: P3L0 P9L6
   - h: CTRL
     tl: '-'
     tr: $$g_bt2-9$$
-    type: P2L1 P7L2 P9L7
+    type: P2L0 P7L1 P9L6
   - br: A
     tl: '0'
     tr: $$g_bt3-9$$
-    type: P3L1 P7L2 P9L7
+    type: P3L0 P7L1 P9L6
   - br: S
     tl: '4'
     bl: $
     tr: $$g_clk_r-9$$
-    type: P1L3 P3L1 P7L2 P9L5
+    type: P1L2 P3L0 P7L1 P9L4
   - br: D
     tl: '5'
     bl: '%'
     tr: $$g_clk_m-9$$
-    type: P1L3 P3L1 P7L2 P9L5
+    type: P1L2 P3L0 P7L1 P9L4
   - br: F
     tl: '6'
     bl: ^
     tr: $$g_clk_l-9$$
-    type: P1L3 P3L1 P7L2 P9L5
+    type: P1L2 P3L0 P7L1 P9L4
   - br: G
     tl: .
     bl: '`'
     tr: F11
-    type: P1L3 P3L1 P7L2 P9L7
+    type: P1L2 P3L0 P7L1 P9L6
   - br: H
     tl: ':'
-    type: P3L1 P7L2
+    type: P3L0 P7L1
   - br: J
     bl: (
     tr: $$g_mv_left-9$$
     tl: $$g_left-7$$
-    type: P1L3 P3L1 P7L4 P9L5
+    type: P1L2 P3L0 P7L3 P9L4
   - br: K
     bl: )
     tr: $$g_mv_down-9$$
     tl: $$g_down-7$$
-    type: P1L3 P3L1 P7L4 P9L5
+    type: P1L2 P3L0 P7L3 P9L4
   - br: L
     bl: '{'
     tr: $$g_mv_right-9$$
     tl: $$g_right-7$$
-    type: P1L3 P3L1 P7L4 P9L5
+    type: P1L2 P3L0 P7L3 P9L4
   - br: $$g_del-3$$
     bl: '}'
-    type: P1L3 P3L1
+    type: P1L2 P3L0
   - h: ALT
     tr: $$g_vol_dn-9$$
-    type: P2L1 P9L7
+    type: P2L0 P9L6
   - h: GUI
     tl: '='
     tr: $$g_bt4-9$$
-    type: P2L1 P7L2 P9L7
+    type: P2L0 P7L1 P9L6
   - br: Z
     tl: ','
     tr: $$g_btX-9$$
-    type: P3L1 P7L2 P9L7
+    type: P3L0 P7L1 P9L6
   - br: X
     tl: '1'
     bl: '!'
     tr: F1
-    type: P1L3 P3L1 P7L2 P9L7
+    type: P1L2 P3L0 P7L1 P9L6
   - br: C
     tl: '2'
     bl: '@'
     tr: F2
-    type: P1L3 P3L1 P7L2 P9L7
+    type: P1L2 P3L0 P7L1 P9L6
   - br: V
     tl: '3'
     bl: '#'
     tr: F3
-    type: P1L3 P3L1 P7L2 P9L7
+    type: P1L2 P3L0 P7L1 P9L6
   - br: B
     tl: ''''
     bl: '?'
     tr: F12
-    type: P1L3 P3L1 P7L2 P9L7
+    type: P1L2 P3L0 P7L1 P9L6
   - br: N
     tl: '"'
-    type: P3L1 P7L2
+    type: P3L0 P7L1
   - br: M
     bl: <
     tr: $$g_home-9$$
-    type: P1L3 P3L1 P9L4
+    type: P1L2 P3L0 P9L3
   - br: ':'
     bl: '>'
-    type: P1L3 P3L1
+    type: P1L2 P3L0
   - br: ;
     bl: '|'
     tr: $$g_end-9$$
-    type: P1L3 P3L1 P9L4
+    type: P1L2 P3L0 P9L3
   - bl: '~'
-    type: P1L3 A7
+    type: P1L2 A6
   - tr: $$g_mute-9$$
-    type: P9L7
+    type: P9L6
   - h: ESC
     tr: $$g_shift-9$$
-    type: P2L1 P9L1
+    type: P2L0 P9L0
   - br: $$g_space-3$$
-    type: P3L1 A2
+    type: P3L0 A1
   - br: $$g_enter-3$$
     tr: NAV
-    type: P3L1 P9L4 A4
+    type: P3L0 P9L3 A3
   - br: $$g_enter-3$$
     tr: MOUS
-    type: P3L1 P9L5 A5
+    type: P3L0 P9L4 A4
   - br: $$g_space-3$$
-    type: P3L1 A3
+    type: P3L0 A2
   - br: $$g_bksp-3$$
     tr: $$g_shift-9$$
-    type: P3L1 P9L1
+    type: P3L0 P9L0

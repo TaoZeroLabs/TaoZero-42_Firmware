@@ -131,12 +131,12 @@ text.tap, text.hold, text.shifted { font-size: 19px; font-weight: bold; }
 text.tl, text.tr, text.bl, text.br, text.left, text.right { font-size: 21px; font-weight: bold; }
 use { fill: #ffffff; stroke: #ffffff; }
 text.W { font-size: 12px; }
+rect.A3 { fill: #ffffff; }
+text.A3 { fill: #000000 !important; }
+use.A3 { fill: #000000 !important; stroke: #000000 !important; }
 rect.A4 { fill: #ffffff; }
 text.A4 { fill: #000000 !important; }
 use.A4 { fill: #000000 !important; stroke: #000000 !important; }
-rect.A5 { fill: #ffffff; }
-text.A5 { fill: #000000 !important; }
-use.A5 { fill: #000000 !important; stroke: #000000 !important; }
 </style>
 <g transform="translate(30, 0)" class="layer-Power">
 <text x="0" y="28" class="label" id="Power">Power:</text>
@@ -308,13 +308,13 @@ use.A5 { fill: #000000 !important; stroke: #000000 !important; }
 <g transform="translate(367, 274) rotate(15.0)" class="key keypos-37">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
 </g>
-<g transform="translate(442, 304) rotate(30.0)" class="key A4 keypos-38">
+<g transform="translate(442, 304) rotate(30.0)" class="key A3 keypos-38">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key A3"/>
+<text x="0" y="0" class="key A3 tap">PWR</text>
+</g>
+<g transform="translate(638, 304) rotate(-30.0)" class="key A4 keypos-39">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key A4"/>
 <text x="0" y="0" class="key A4 tap">PWR</text>
-</g>
-<g transform="translate(638, 304) rotate(-30.0)" class="key A5 keypos-39">
-<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key A5"/>
-<text x="0" y="0" class="key A5 tap">PWR</text>
 </g>
 <g transform="translate(713, 274) rotate(-15.0)" class="key keypos-40">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>

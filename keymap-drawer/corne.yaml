@@ -2,49 +2,6 @@ layout: {zmk_keyboard: corne}
 layers:
   Alpha:
   - TAB
-  - V
-  - W
-  - F
-  - P
-  - {t: DELETE, h: Function}
-  - {t: INSERT, h: Function}
-  - J
-  - U
-  - L
-  - Y
-  - Sft+CAPSLOCK
-  - LEFT CONTROL
-  - A
-  - R
-  - S
-  - T
-  - G
-  - M
-  - N
-  - E
-  - I
-  - O
-  - RIGHT CONTROL
-  - LEFT GUI
-  - Z
-  - X
-  - C
-  - D
-  - LEFT ALT
-  - RIGHT ALT
-  - H
-  - B
-  - K
-  - Q
-  - RIGHT GUI
-  - {t: ESCAPE, h: LEFT SHIFT}
-  - {t: SPACE, h: NumPunc}
-  - {t: ENTER, h: Navigation}
-  - {t: ENTER, h: Mouse}
-  - {t: SPACE, h: Symbols}
-  - {t: BACKSPACE, h: RIGHT SHIFT}
-  Bravo:
-  - TAB
   - Q
   - W
   - E
@@ -135,7 +92,7 @@ layers:
   - '&'
   - '*'
   - _
-  - DELETE
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - '['
   - ']'
@@ -307,7 +264,7 @@ layers:
   - F7
   - F8
   - F9
-  - {t: F10, type: held}
+  - F10
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: Alpha, h: toggle}
@@ -322,7 +279,7 @@ layers:
   - F11
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: Bravo, h: toggle}
+  - {t: Alpha, h: toggle}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - VOL DN
@@ -336,7 +293,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {type: held}
   - MUTE
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
