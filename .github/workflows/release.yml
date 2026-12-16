@@ -4,6 +4,12 @@ name: Build and publish firmware release
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to upload firmware to
+        required: true
+        type: string
 
 jobs:
   build:
@@ -13,37 +19,53 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     permissions:
+      actions: read
       contents: write
 
     steps:
-      - name: Download firmware artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: firmware
-          path: downloaded-firmware
-
-      - name: Inspect and package firmware
+      - name: Download original firmware ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
 
-          echo "Files downloaded from ZMK:"
-          find downloaded-firmware -type f -print
+          ARTIFACT_ID=$(gh api \
+            "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" \
+            --jq '.artifacts[] | select(.name == "firmware" and .expired == false) | .id' \
+            | head -n 1)
 
-          if [ -z "$(find downloaded-firmware -type f -print -quit)" ]; then
-            echo "::error::No firmware files were downloaded!"
+          if [[ -z "$ARTIFACT_ID" ]]; then
+            echo "::error::Could not find the firmware artifact!"
             exit 1
           fi
 
-          cd downloaded-firmware
-          zip -r ../firmware.zip .
-          cd ..
+          echo "Found firmware artifact: $ARTIFACT_ID"
 
-          echo "Created firmware.zip:"
+          curl --fail --location --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" \
+            --output firmware.zip
+
+          unzip -t firmware.zip
           ls -lh firmware.zip
 
-      - name: Attach firmware ZIP to release
-        uses: softprops/action-gh-release@v3
-        with:
-          files: firmware.zip
-          fail_on_unmatched_files: true
+      - name: Upload ZIP to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          gh release upload "$RELEASE_TAG" firmware.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --clobber
+
+          echo "Successfully attached firmware.zip!"
+
+          gh release view "$RELEASE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --json assets \
+            --jq '.assets[].name'
