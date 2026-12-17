@@ -77,22 +77,20 @@ jobs:
 
           echo "All branch builds started!"
 
-      # Set up Python for PDF generation
+      # Set up Python and Chromium
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      # Install Inkscape and Pillow
-      - name: Install PDF tools
+      - name: Install PDF rendering tools
         shell: bash
         run: |
           set -euo pipefail
 
-          sudo apt-get update
-          sudo apt-get install -y inkscape
+          python -m pip install --upgrade Pillow playwright
 
-          python -m pip install --upgrade Pillow
+          python -m playwright install --with-deps chromium
 
       # Create the single-page keymap PDF generator
       - name: Create keymap PDF generator
@@ -100,11 +98,11 @@ jobs:
         run: |
           cat > "$RUNNER_TEMP/create_keymap_pdf.py" <<'PY'
           import sys
-          import subprocess
           import tempfile
           from pathlib import Path
 
           from PIL import Image
+          from playwright.sync_api import sync_playwright
 
           source_root = Path(sys.argv[1]).resolve()
           output_pdf = Path(sys.argv[2]).resolve()
@@ -139,46 +137,167 @@ jobs:
               PAGE_HEIGHT - (2 * MARGIN) - (2 * GAP)
           ) // 3
 
+          RENDER_WIDTH = 2600
+
           rendered_images = []
 
           with tempfile.TemporaryDirectory() as temp:
               temp_dir = Path(temp)
 
-              # Render each SVG using Inkscape
-              for index, relative_path in enumerate(svg_files):
-                  svg_path = source_root / relative_path
-                  png_path = temp_dir / f"keymap-{index}.png"
+              # Use Chromium to render the original SVGs
+              # This supports browser SVG rendering features
+              with sync_playwright() as playwright:
 
-                  print(f"Rendering {relative_path}...")
-
-                  subprocess.run(
-                      [
-                          "inkscape",
-                          str(svg_path),
-                          "--export-type=png",
-                          f"--export-filename={png_path}",
-                          "--export-width=2600",
-                      ],
-                      check=True,
-                      cwd=source_root,
+                  browser = playwright.chromium.launch(
+                      headless=True,
+                      args=["--allow-file-access-from-files"],
                   )
 
-                  if not png_path.is_file() or png_path.stat().st_size == 0:
-                      raise RuntimeError(
-                          f"Inkscape failed to render {relative_path}"
+                  for index, relative_path in enumerate(svg_files):
+                      svg_path = source_root / relative_path
+                      png_path = temp_dir / f"keymap-{index}.png"
+
+                      print(f"Rendering with Chromium: {relative_path}")
+
+                      page = browser.new_page(
+                          viewport={
+                              "width": RENDER_WIDTH,
+                              "height": 1800,
+                          },
+                          device_scale_factor=1,
+                          color_scheme="light",
                       )
 
-                  image = Image.open(png_path).convert("RGBA")
+                      # Open the original SVG as a full document
+                      page.goto(
+                          svg_path.as_uri(),
+                          wait_until="load",
+                          timeout=120000,
+                      )
 
-                  # Preserve aspect ratio while fitting the page
-                  image.thumbnail(
-                      (MAX_WIDTH, MAX_HEIGHT),
-                      Image.Resampling.LANCZOS,
-                  )
+                      # Wait for fonts and SVG resources
+                      page.evaluate("""
+                          async () => {
+                              if (document.fonts) {
+                                  await document.fonts.ready;
+                              }
 
-                  rendered_images.append(image)
+                              await Promise.all(
+                                  Array.from(document.images).map(image => {
+                                      if (image.complete) {
+                                          return Promise.resolve();
+                                      }
 
-              # Calculate total image height
+                                      return new Promise(resolve => {
+                                          image.addEventListener(
+                                              "load", resolve, {once: true}
+                                          );
+                                          image.addEventListener(
+                                              "error", resolve, {once: true}
+                                          );
+                                      });
+                                  })
+                              );
+                          }
+                      """)
+
+                      # Read the actual SVG viewBox dimensions
+                      dimensions = page.evaluate("""
+                          () => {
+                              const svg =
+                                  document.documentElement.localName === "svg"
+                                      ? document.documentElement
+                                      : document.querySelector("svg");
+
+                              if (!svg) {
+                                  throw new Error("SVG root not found");
+                              }
+
+                              const vb = svg.viewBox.baseVal;
+                              const rect = svg.getBoundingClientRect();
+
+                              return {
+                                  width: vb.width || rect.width,
+                                  height: vb.height || rect.height
+                              };
+                          }
+                      """)
+
+                      svg_width = dimensions["width"]
+                      svg_height = dimensions["height"]
+
+                      if svg_width <= 0 or svg_height <= 0:
+                          raise RuntimeError(
+                              f"Invalid SVG dimensions: {relative_path}"
+                          )
+
+                      render_height = max(
+                          1,
+                          round(
+                              RENDER_WIDTH *
+                              svg_height / svg_width
+                          ),
+                      )
+
+                      # Match the viewport to the SVG aspect ratio
+                      page.set_viewport_size({
+                          "width": RENDER_WIDTH,
+                          "height": render_height,
+                      })
+
+                      page.evaluate("""
+                          async () => {
+                              if (document.fonts) {
+                                  await document.fonts.ready;
+                              }
+                          }
+                      """)
+
+                      # Capture the complete rendered SVG
+                      page.screenshot(
+                          path=str(png_path),
+                          full_page=True,
+                          omit_background=False,
+                          animations="disabled",
+                          timeout=120000,
+                      )
+
+                      page.close()
+
+                      if not png_path.is_file() or png_path.stat().st_size == 0:
+                          raise RuntimeError(
+                              f"Chromium rendering failed: {relative_path}"
+                          )
+
+                      # Prepare image for the PDF
+                      image = Image.open(png_path).convert("RGBA")
+
+                      # Flatten transparency onto white
+                      white = Image.new(
+                          "RGBA",
+                          image.size,
+                          (255, 255, 255, 255),
+                      )
+
+                      white.alpha_composite(image)
+                      image = white.convert("RGBA")
+
+                      # Fit image while preserving aspect ratio
+                      image.thumbnail(
+                          (MAX_WIDTH, MAX_HEIGHT),
+                          Image.Resampling.LANCZOS,
+                      )
+
+                      rendered_images.append(image)
+
+                      print(
+                          f"Rendered {relative_path}: "
+                          f"{image.width}x{image.height}"
+                      )
+
+                  browser.close()
+
+              # Calculate available image height
               total_height = (
                   sum(image.height for image in rendered_images)
                   + GAP * (len(rendered_images) - 1)
@@ -212,30 +331,30 @@ jobs:
                       + GAP * (len(rendered_images) - 1)
                   )
 
-              # Create a single white Letter-sized page
-              page = Image.new(
+              # Create a white Letter-sized page
+              sheet = Image.new(
                   "RGBA",
                   (PAGE_WIDTH, PAGE_HEIGHT),
                   (255, 255, 255, 255),
               )
 
-              # Center all three images vertically and horizontally
+              # Center all three images on one page
               y = (PAGE_HEIGHT - total_height) // 2
 
               for image in rendered_images:
                   x = (PAGE_WIDTH - image.width) // 2
 
-                  page.alpha_composite(image, (x, y))
+                  sheet.alpha_composite(image, (x, y))
 
                   y += image.height + GAP
 
-              # Export exactly one page
+              # Save one-page PDF
               output_pdf.parent.mkdir(
                   parents=True,
                   exist_ok=True,
               )
 
-              page.convert("RGB").save(
+              sheet.convert("RGB").save(
                   output_pdf,
                   "PDF",
                   resolution=300.0,
@@ -314,7 +433,6 @@ jobs:
             completed=false
 
             for attempt in $(seq 1 180); do
-
               run_json=$(gh api \
                 "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}")
 
