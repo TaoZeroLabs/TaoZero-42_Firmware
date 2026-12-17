@@ -1,3 +1,4 @@
+
 /*
  * Copyright (c) 2020 The ZMK Contributors
  *
@@ -5,7 +6,7 @@
  */
 
 #define ZMK_POINTING_DEFAULT_MOVE_VAL 1000  // default: 600
-#define ZMK_POINTING_DEFAULT_SCRL_VAL  10    // default: 10
+#define ZMK_POINTING_DEFAULT_SCRL_VAL  10   // default: 10
 #define SLOW_LAYER 5
 #define FAST_LAYER 1
 
@@ -81,7 +82,7 @@
 &trans  &trans  &kp LC(PLUS)    &msc SCRL_UP    &kp LC(MINUS)    &trans    &trans  &kp PAGE_UP  &kp UP_ARROW  &kp PAGE_DOWN  &trans  &trans
 &trans  &trans  &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_RIGHT  &trans    &trans  &kp LEFT     &kp DOWN      &kp RIGHT      &trans  &trans
 &trans  &trans  &trans          &trans          &trans           &trans    &trans  &kp HOME     &trans        &kp END        &trans  &trans
-                                &trans          &trans           &trans    &mo 7   &trans       &trans
+                                &trans          &trans           &trans    &trans  &trans       &trans
             >;
         };
 
@@ -90,7 +91,7 @@
 &trans  &trans  &trans     &trans     &trans     &trans    &trans  &mkp MB5        &mmv MOVE_UP    &mkp MB4         &trans  &trans
 &mo 5   &trans  &mkp RCLK  &mkp MCLK  &mkp LCLK  &trans    &trans  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &trans  &trans
 &trans  &trans  &trans     &trans     &trans     &trans    &trans  &trans          &trans          &trans           &trans  &trans
-                           &trans     &trans     &mo 7     &trans  &trans          &trans
+                           &trans     &trans     &trans     &trans  &trans          &trans
             >;
         };
 
@@ -125,5 +126,12 @@
         extra2 { status = "reserved"; };
     };
 
-    conditional_layers { compatible = "zmk,conditional-layers"; };
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+
+        power_layer {
+            if-layers = <3 4>;
+            then-layer = <7>;
+        };
+    };
 };
