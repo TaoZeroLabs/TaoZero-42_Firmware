@@ -60,8 +60,8 @@
 <svg id="g_left-7">
 <svg viewBox="4.00 3.00 27.43 30.86"><path d="M4 12 L20 3 V21 Z" stroke="none"/></svg>
 </svg>
-<svg id="g_mute-9">
-<svg viewBox="-7.56 3.00 31.06 25.41"><path d="M2.5 9 H7 L12.5 4 V20 L7 15 H2.5 Z" stroke="none"/><path d="M16 9 L22 15 M22 9 L16 15" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
+<svg id="g_mute-7">
+<svg viewBox="1.50 3.00 31.06 25.41"><path d="M2.5 9 H7 L12.5 4 V20 L7 15 H2.5 Z" stroke="none"/><path d="M16 9 L22 15 M22 9 L16 15" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
 </svg>
 <svg id="g_mv_down-9">
 <svg viewBox="-9.86 4.00 30.86 27.43"><path d="M12 19 L4 5 H20 Z" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
@@ -102,8 +102,8 @@
 <svg id="g_vol_dn-9">
 <svg viewBox="-6.32 3.00 26.82 25.41"><path d="M2.5 9 H7 L12.5 4 V20 L7 15 H2.5 Z" stroke="none"/><path d="M16 8.5 A5 5 0 0 1 16 15.5" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
 </svg>
-<svg id="g_vol_up-9">
-<svg viewBox="-7.56 3.00 31.06 25.41"><path d="M2.5 9 H7 L12.5 4 V20 L7 15 H2.5 Z" stroke="none"/><path d="M16 8.5 A5 5 0 0 1 16 15.5" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><path d="M18.5 5.5 A9 9 0 0 1 18.5 18.5" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
+<svg id="g_vol_up-7">
+<svg viewBox="1.50 3.00 31.06 25.41"><path d="M2.5 9 H7 L12.5 4 V20 L7 15 H2.5 Z" stroke="none"/><path d="M16 8.5 A5 5 0 0 1 16 15.5" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><path d="M18.5 5.5 A9 9 0 0 1 18.5 18.5" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
 </svg>
 <svg id="g_zoom_in-9">
 <svg viewBox="-6.24 2.00 28.24 28.24"><circle cx="10" cy="10" r="7" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><path d="M15.5 15.5 L21 21" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><path d="M7 10 H13 M10 7 V13" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
@@ -390,10 +390,9 @@ use.A6 { fill: #ffffff !important; stroke: #ffffff !important; }
 <text x="-23" y="23" class="key P1L2 P3L0 bl">\</text>
 <text x="23" y="23" class="key P1L2 P3L0 br">P</text>
 </g>
-<g transform="translate(1044, 63)" class="key P3L0 P9L6 keypos-11">
-<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P3L0 P9L6"/>
-<use href="#g_vol_up-9" xlink:href="#g_vol_up-9" x="-6" y="-23" height="24" width="29.33648170011806" class="key P3L0 P9L6 tr glyph g_vol_up-9"/>
-<use href="#g_caps-3" xlink:href="#g_caps-3" x="2" y="-1" height="24" width="20.567959527824623" class="key P3L0 P9L6 br glyph g_caps-3"/>
+<g transform="translate(1044, 63)" class="key P3L0 keypos-11">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P3L0"/>
+<use href="#g_caps-3" xlink:href="#g_caps-3" x="2" y="-1" height="24" width="20.567959527824623" class="key P3L0 br glyph g_caps-3"/>
 </g>
 <g transform="translate(36, 135)" class="key P2L0 P7L1 P9L6 keypos-12">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P2L0 P7L1 P9L6"/>
@@ -466,10 +465,9 @@ use.A6 { fill: #ffffff !important; stroke: #ffffff !important; }
 <text x="-23" y="23" class="key P1L2 P3L0 bl">}</text>
 <use href="#g_del-3" xlink:href="#g_del-3" x="-1" y="-1" height="24" width="24.0" class="key P1L2 P3L0 br glyph g_del-3"/>
 </g>
-<g transform="translate(1044, 135)" class="key P2L0 P9L6 keypos-23">
-<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P2L0 P9L6"/>
-<text x="0" y="23" class="key P2L0 P9L6 hold">ALT</text>
-<use href="#g_vol_dn-9" xlink:href="#g_vol_dn-9" x="-2" y="-23" height="24" width="25.33175914994097" class="key P2L0 P9L6 tr glyph g_vol_dn-9"/>
+<g transform="translate(1044, 135)" class="key P2L0 keypos-23">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P2L0"/>
+<text x="0" y="23" class="key P2L0 hold">ALT</text>
 </g>
 <g transform="translate(36, 207)" class="key P2L0 P7L1 P9L6 keypos-24">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P2L0 P7L1 P9L6"/>
@@ -516,30 +514,32 @@ use.A6 { fill: #ffffff !important; stroke: #ffffff !important; }
 <text x="-23" y="-23" class="key P3L0 P7L1 tl">&quot;</text>
 <text x="23" y="23" class="key P3L0 P7L1 br">N</text>
 </g>
-<g transform="translate(756, 189)" class="key P1L2 P3L0 P9L3 keypos-31">
-<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P1L2 P3L0 P9L3"/>
-<use href="#g_home-9" xlink:href="#g_home-9" x="-1" y="-23" height="24" width="24.0" class="key P1L2 P3L0 P9L3 tr glyph g_home-9"/>
-<text x="-23" y="23" class="key P1L2 P3L0 P9L3 bl">&lt;</text>
-<text x="23" y="23" class="key P1L2 P3L0 P9L3 br">M</text>
+<g transform="translate(756, 189)" class="key P1L2 P3L0 P7L6 P9L3 keypos-31">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P1L2 P3L0 P7L6 P9L3"/>
+<use href="#g_vol_up-7" xlink:href="#g_vol_up-7" x="-23" y="-23" height="24" width="29.33648170011806" class="key P1L2 P3L0 P7L6 P9L3 tl glyph g_vol_up-7"/>
+<use href="#g_home-9" xlink:href="#g_home-9" x="-1" y="-23" height="24" width="24.0" class="key P1L2 P3L0 P7L6 P9L3 tr glyph g_home-9"/>
+<text x="-23" y="23" class="key P1L2 P3L0 P7L6 P9L3 bl">&lt;</text>
+<text x="23" y="23" class="key P1L2 P3L0 P7L6 P9L3 br">M</text>
 </g>
-<g transform="translate(828, 180)" class="key P1L2 P3L0 keypos-32">
-<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P1L2 P3L0"/>
-<text x="-23" y="23" class="key P1L2 P3L0 bl">&gt;</text>
-<text x="23" y="23" class="key P1L2 P3L0 br">:</text>
+<g transform="translate(828, 180)" class="key P1L2 P3L0 P9L6 keypos-32">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P1L2 P3L0 P9L6"/>
+<use href="#g_vol_dn-9" xlink:href="#g_vol_dn-9" x="-2" y="-23" height="24" width="25.33175914994097" class="key P1L2 P3L0 P9L6 tr glyph g_vol_dn-9"/>
+<text x="-23" y="23" class="key P1L2 P3L0 P9L6 bl">&gt;</text>
+<text x="23" y="23" class="key P1L2 P3L0 P9L6 br">:</text>
 </g>
-<g transform="translate(900, 189)" class="key P1L2 P3L0 P9L3 keypos-33">
-<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P1L2 P3L0 P9L3"/>
-<use href="#g_end-9" xlink:href="#g_end-9" x="-1" y="-23" height="24" width="24.000000000000004" class="key P1L2 P3L0 P9L3 tr glyph g_end-9"/>
-<text x="-23" y="23" class="key P1L2 P3L0 P9L3 bl">|</text>
-<text x="23" y="23" class="key P1L2 P3L0 P9L3 br">;</text>
+<g transform="translate(900, 189)" class="key P1L2 P3L0 P7L6 P9L3 keypos-33">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P1L2 P3L0 P7L6 P9L3"/>
+<use href="#g_mute-7" xlink:href="#g_mute-7" x="-23" y="-23" height="24" width="29.33648170011806" class="key P1L2 P3L0 P7L6 P9L3 tl glyph g_mute-7"/>
+<use href="#g_end-9" xlink:href="#g_end-9" x="-1" y="-23" height="24" width="24.000000000000004" class="key P1L2 P3L0 P7L6 P9L3 tr glyph g_end-9"/>
+<text x="-23" y="23" class="key P1L2 P3L0 P7L6 P9L3 bl">|</text>
+<text x="23" y="23" class="key P1L2 P3L0 P7L6 P9L3 br">;</text>
 </g>
 <g transform="translate(972, 207)" class="key P1L2 A6 keypos-34">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P1L2 A6"/>
 <text x="-23" y="23" class="key P1L2 A6 bl">~</text>
 </g>
-<g transform="translate(1044, 207)" class="key P9L6 keypos-35">
-<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P9L6"/>
-<use href="#g_mute-9" xlink:href="#g_mute-9" x="-6" y="-23" height="24" width="29.33648170011806" class="key P9L6 tr glyph g_mute-9"/>
+<g transform="translate(1044, 207)" class="key keypos-35">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
 </g>
 <g transform="translate(288, 263)" class="key P2L0 P9L0 keypos-36">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P2L0 P9L0"/>

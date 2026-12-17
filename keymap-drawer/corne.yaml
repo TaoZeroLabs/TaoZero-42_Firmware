@@ -267,10 +267,10 @@ layers:
   - F10
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: Alpha, h: toggle}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - VOLUME UP
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - {t: BT, h: '2'}
   - {t: BT, h: '3'}
   - F4
@@ -279,10 +279,10 @@ layers:
   - F11
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: Alpha, h: toggle}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - VOL DN
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - {t: BT, h: '4'}
   - BT CLR
   - F1
@@ -290,11 +290,11 @@ layers:
   - F3
   - F12
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {type: held}
+  - VOLUME UP
+  - VOLUME DOWN
   - MUTE
+  - {type: held}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
