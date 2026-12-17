@@ -26,6 +26,7 @@ jobs:
       contents: write
 
     steps:
+      # Discover every branch and trigger its build
       - name: Discover and build all branches
         env:
           GH_TOKEN: ${{ github.token }}
@@ -74,6 +75,7 @@ jobs:
 
           echo "All branch builds started!"
 
+      # Install Chromium and PDF libraries
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -84,26 +86,31 @@ jobs:
         run: |
           set -euo pipefail
 
-          python -m pip install --upgrade Pillow playwright
+          python -m pip install --upgrade \
+            Pillow \
+            PyMuPDF \
+            playwright
 
           python -m playwright install --with-deps chromium
 
-      # Generate a single-page, full-width keymap PDF
+      # Create vector PDF generator
       - name: Create keymap PDF generator
         shell: bash
         run: |
           cat > "$RUNNER_TEMP/create_keymap_pdf.py" <<'PY'
           import sys
           import tempfile
+          import html
           from pathlib import Path
 
+          import fitz
           from PIL import Image, ImageChops
           from playwright.sync_api import sync_playwright
 
           source_root = Path(sys.argv[1]).resolve()
           output_pdf = Path(sys.argv[2]).resolve()
 
-          # SVG files in the exact requested order
+          # Original SVGs in the exact requested order
           svg_files = [
               "keymap-drawer/basic-layers.svg",
               "keymap-drawer/legend-card.svg",
@@ -116,36 +123,94 @@ jobs:
           ]
 
           if missing:
-              print("Missing required keymap SVG files:")
+              print("Missing required SVG files:")
               for name in missing:
                   print(f"  - {name}")
               sys.exit(1)
 
-          # PDF page settings at 300 DPI
-          PAGE_WIDTH = 2550
-          MARGIN = 140
-          GAP = 60
+          # Chromium rendering dimensions
+          RENDER_WIDTH = 2400
 
-          MAX_WIDTH = PAGE_WIDTH - (2 * MARGIN)
-          RENDER_WIDTH = 3200
+          # Final PDF layout, measured in PDF points
+          PAGE_WIDTH = 612       # 8.5 inches
+          SIDE_MARGIN = 24
+          TOP_MARGIN = 24
+          BOTTOM_MARGIN = 24
+          IMAGE_GAP = 16
 
-          rendered_images = []
+          CONTENT_WIDTH = PAGE_WIDTH - (2 * SIDE_MARGIN)
+
+          source_documents = []
+          clipped_pages = []
 
           with tempfile.TemporaryDirectory() as temp:
               temp_dir = Path(temp)
 
+              # Render all SVGs using Chromium
               with sync_playwright() as playwright:
 
                   browser = playwright.chromium.launch(
                       headless=True,
-                      args=["--allow-file-access-from-files"],
+                      args=[
+                          "--allow-file-access-from-files",
+                      ],
                   )
 
                   for index, relative_path in enumerate(svg_files):
-                      svg_path = source_root / relative_path
-                      png_path = temp_dir / f"keymap-{index}.png"
 
-                      print(f"Rendering: {relative_path}")
+                      svg_path = source_root / relative_path
+
+                      pdf_path = temp_dir / f"vector-{index}.pdf"
+                      screenshot_path = temp_dir / f"bounds-{index}.png"
+                      html_path = temp_dir / f"wrapper-{index}.html"
+
+                      print(f"Opening original SVG: {relative_path}")
+
+                      # Create HTML wrapper that displays the original SVG.
+                      # Printing this page to PDF preserves vector artwork.
+                      svg_uri = html.escape(
+                          svg_path.as_uri(),
+                          quote=True,
+                      )
+
+                      document_html = f"""
+                      <!DOCTYPE html>
+                      <html>
+                      <head>
+                          <meta charset="utf-8">
+                          <style>
+                              * {{
+                                  margin: 0;
+                                  padding: 0;
+                                  box-sizing: border-box;
+                              }}
+
+                              html, body {{
+                                  margin: 0;
+                                  padding: 0;
+                                  background: white;
+                                  width: {RENDER_WIDTH}px;
+                                  overflow: hidden;
+                              }}
+
+                              img {{
+                                  display: block;
+                                  width: {RENDER_WIDTH}px;
+                                  height: auto;
+                                  max-width: none;
+                              }}
+                          </style>
+                      </head>
+                      <body>
+                          <img id="artwork" src="{svg_uri}">
+                      </body>
+                      </html>
+                      """
+
+                      html_path.write_text(
+                          document_html,
+                          encoding="utf-8",
+                      )
 
                       page = browser.new_page(
                           viewport={
@@ -157,119 +222,104 @@ jobs:
                       )
 
                       page.goto(
-                          svg_path.as_uri(),
+                          html_path.as_uri(),
                           wait_until="load",
                           timeout=120000,
                       )
 
-                      # Wait for fonts and embedded image resources
+                      # Wait for the SVG image to load completely
+                      page.wait_for_function("""
+                          () => {
+                              const img = document.getElementById("artwork");
+
+                              return img
+                                  && img.complete
+                                  && img.naturalWidth > 0
+                                  && img.naturalHeight > 0;
+                          }
+                      """, timeout=120000)
+
                       page.evaluate("""
                           async () => {
+                              const img = document.getElementById("artwork");
+
+                              await img.decode();
+
                               if (document.fonts) {
                                   await document.fonts.ready;
                               }
-
-                              await Promise.all(
-                                  Array.from(document.images).map(image => {
-                                      if (image.complete) {
-                                          return Promise.resolve();
-                                      }
-
-                                      return new Promise(resolve => {
-                                          image.addEventListener(
-                                              "load", resolve, {once: true}
-                                          );
-                                          image.addEventListener(
-                                              "error", resolve, {once: true}
-                                          );
-                                      });
-                                  })
-                              );
                           }
                       """)
 
                       dimensions = page.evaluate("""
                           () => {
-                              const svg =
-                                  document.documentElement.localName === "svg"
-                                      ? document.documentElement
-                                      : document.querySelector("svg");
-
-                              if (!svg) {
-                                  throw new Error("SVG root not found");
-                              }
-
-                              const vb = svg.viewBox.baseVal;
-                              const rect = svg.getBoundingClientRect();
+                              const img = document.getElementById("artwork");
+                              const rect = img.getBoundingClientRect();
 
                               return {
-                                  width: vb.width || rect.width,
-                                  height: vb.height || rect.height
+                                  width: rect.width,
+                                  height: rect.height
                               };
                           }
                       """)
 
-                      svg_width = dimensions["width"]
-                      svg_height = dimensions["height"]
-
-                      if svg_width <= 0 or svg_height <= 0:
-                          raise RuntimeError(
-                              f"Invalid SVG dimensions: {relative_path}"
-                          )
-
                       render_height = max(
                           1,
-                          round(
-                              RENDER_WIDTH *
-                              svg_height / svg_width
-                          ),
+                          round(dimensions["height"]),
                       )
 
+                      # Match viewport to actual SVG dimensions
                       page.set_viewport_size({
                           "width": RENDER_WIDTH,
                           "height": render_height,
                       })
 
-                      page.evaluate("""
-                          async () => {
-                              if (document.fonts) {
-                                  await document.fonts.ready;
-                              }
-                          }
-                      """)
-
+                      # Create a screenshot ONLY for whitespace detection.
+                      # This screenshot is NOT used in the final PDF.
                       page.screenshot(
-                          path=str(png_path),
+                          path=str(screenshot_path),
                           full_page=True,
                           omit_background=False,
                           animations="disabled",
                           timeout=120000,
                       )
 
-                      page.close()
-
-                      if not png_path.is_file() or png_path.stat().st_size == 0:
-                          raise RuntimeError(
-                              f"Rendering failed: {relative_path}"
-                          )
-
-                      image = Image.open(png_path).convert("RGBA")
-
-                      # Flatten transparency onto white
-                      white_background = Image.new(
-                          "RGBA",
-                          image.size,
-                          (255, 255, 255, 255),
+                      # Print the original SVG directly to a PDF.
+                      # Chromium retains vector paths and text.
+                      page.pdf(
+                          path=str(pdf_path),
+                          width=f"{RENDER_WIDTH}px",
+                          height=f"{render_height}px",
+                          margin={
+                              "top": "0px",
+                              "right": "0px",
+                              "bottom": "0px",
+                              "left": "0px",
+                          },
+                          print_background=True,
+                          prefer_css_page_size=False,
+                          scale=1,
                       )
 
-                      white_background.alpha_composite(image)
-                      image = white_background.convert("RGB")
+                      page.close()
 
-                      # Find the actual artwork boundaries.
-                      # Ignore nearly-white pixels to remove blank canvas.
+                      if not pdf_path.is_file() or pdf_path.stat().st_size == 0:
+                          raise RuntimeError(
+                              f"Vector PDF generation failed: {relative_path}"
+                          )
+
+                      # Detect artwork boundaries from screenshot
+                      screenshot = Image.open(
+                          screenshot_path
+                      ).convert("RGB")
+
                       difference = ImageChops.difference(
-                          image,
-                          Image.new("RGB", image.size, "white"),
+                          screenshot,
+                          Image.new(
+                              "RGB",
+                              screenshot.size,
+                              "white",
+                          ),
                       )
 
                       grayscale = difference.convert("L")
@@ -282,112 +332,183 @@ jobs:
 
                       if bbox is None:
                           raise RuntimeError(
-                              f"No visible artwork found in {relative_path}"
+                              f"No visible artwork found: {relative_path}"
                           )
 
-                      # Add a small safety border around the artwork
+                      # Add a little breathing room around artwork
                       padding = 12
 
                       left, top, right, bottom = bbox
 
-                      bbox = (
-                          max(0, left - padding),
-                          max(0, top - padding),
-                          min(image.width, right + padding),
-                          min(image.height, bottom + padding),
+                      left = max(0, left - padding)
+                      top = max(0, top - padding)
+
+                      right = min(
+                          screenshot.width,
+                          right + padding,
                       )
 
-                      image = image.crop(bbox)
+                      bottom = min(
+                          screenshot.height,
+                          bottom + padding,
+                      )
 
                       print(
-                          f"Original canvas: "
-                          f"{png_path.stat().st_size} bytes"
+                          f"Detected artwork bounds: "
+                          f"{left}, {top}, {right}, {bottom}"
+                      )
+
+                      # Open the VECTOR PDF, not the screenshot
+                      source_doc = fitz.open(pdf_path)
+
+                      if source_doc.page_count != 1:
+                          raise RuntimeError(
+                              f"Expected one PDF page for {relative_path}"
+                          )
+
+                      source_page = source_doc[0]
+
+                      # Convert screenshot pixel coordinates into
+                      # source PDF point coordinates
+                      scale_x = (
+                          source_page.rect.width / screenshot.width
+                      )
+
+                      scale_y = (
+                          source_page.rect.height / screenshot.height
+                      )
+
+                      clip = fitz.Rect(
+                          left * scale_x,
+                          top * scale_y,
+                          right * scale_x,
+                          bottom * scale_y,
+                      )
+
+                      clip = clip & source_page.rect
+
+                      if clip.is_empty or clip.is_infinite:
+                          raise RuntimeError(
+                              f"Invalid artwork crop: {relative_path}"
+                          )
+
+                      print(
+                          f"Original PDF dimensions: "
+                          f"{source_page.rect.width:.1f} x "
+                          f"{source_page.rect.height:.1f} pt"
                       )
 
                       print(
-                          f"Cropped artwork: "
-                          f"{image.width}x{image.height}"
+                          f"Cropped vector dimensions: "
+                          f"{clip.width:.1f} x {clip.height:.1f} pt"
                       )
 
-                      # Scale actual artwork to maximum page width.
-                      # Preserve the original aspect ratio.
-                      new_height = max(
-                          1,
-                          round(
-                              image.height *
-                              MAX_WIDTH / image.width
-                          ),
-                      )
-
-                      image = image.resize(
-                          (MAX_WIDTH, new_height),
-                          Image.Resampling.LANCZOS,
-                      )
-
-                      rendered_images.append(image)
-
-                      print(
-                          f"Final image size: "
-                          f"{image.width}x{image.height}"
-                      )
+                      source_documents.append(source_doc)
+                      clipped_pages.append(clip)
 
                   browser.close()
 
-              # Calculate page height automatically.
-              # Never shrink the artwork to fit a fixed page.
-              total_image_height = sum(
-                  image.height for image in rendered_images
-              )
+              # Calculate exact output page height.
+              # Every image gets the full available content width.
+              image_heights = [
+                  CONTENT_WIDTH * clip.height / clip.width
+                  for clip in clipped_pages
+              ]
 
-              total_gap_height = GAP * (len(rendered_images) - 1)
-
-              PAGE_HEIGHT = (
-                  MARGIN * 2
-                  + total_image_height
-                  + total_gap_height
+              page_height = (
+                  TOP_MARGIN
+                  + sum(image_heights)
+                  + IMAGE_GAP * (len(image_heights) - 1)
+                  + BOTTOM_MARGIN
               )
 
               print(
-                  f"PDF page dimensions: "
-                  f"{PAGE_WIDTH}x{PAGE_HEIGHT} pixels"
+                  f"Final page dimensions: "
+                  f"{PAGE_WIDTH:.1f} x {page_height:.1f} pt"
               )
 
-              # Create one white page
-              sheet = Image.new(
-                  "RGBA",
-                  (PAGE_WIDTH, PAGE_HEIGHT),
-                  (255, 255, 255, 255),
+              # Create one combined PDF page
+              output_doc = fitz.open()
+
+              output_page = output_doc.new_page(
+                  width=PAGE_WIDTH,
+                  height=page_height,
               )
 
-              # Position images at full available width
-              y = MARGIN
+              y = TOP_MARGIN
 
-              for image in rendered_images:
-                  x = (PAGE_WIDTH - image.width) // 2
+              # Place each original PDF as vector artwork.
+              # Only the whitespace outside its detected bounds is removed.
+              for index, (source_doc, clip) in enumerate(
+                  zip(source_documents, clipped_pages)
+              ):
 
-                  sheet.alpha_composite(image, (x, y))
+                  image_height = image_heights[index]
 
-                  y += image.height + GAP
+                  destination = fitz.Rect(
+                      SIDE_MARGIN,
+                      y,
+                      PAGE_WIDTH - SIDE_MARGIN,
+                      y + image_height,
+                  )
 
-              # Export the single-page PDF
+                  output_page.show_pdf_page(
+                      destination,
+                      source_doc,
+                      0,
+                      clip=clip,
+                      keep_proportion=True,
+                      overlay=True,
+                  )
+
+                  print(
+                      f"Placed vector image {index + 1}/3 "
+                      f"at full width"
+                  )
+
+                  y += image_height + IMAGE_GAP
+
+              # Save final one-page vector PDF
               output_pdf.parent.mkdir(
                   parents=True,
                   exist_ok=True,
               )
 
-              sheet.convert("RGB").save(
+              output_doc.save(
                   output_pdf,
-                  "PDF",
-                  resolution=300.0,
+                  garbage=4,
+                  deflate=True,
               )
 
-          if not output_pdf.is_file() or output_pdf.stat().st_size == 0:
-              raise RuntimeError("Keymap PDF was not created")
+              # Validate output
+              check_doc = fitz.open(output_pdf)
 
-          print(f"Created: {output_pdf}")
-          print(f"PDF size: {output_pdf.stat().st_size} bytes")
+              if check_doc.page_count != 1:
+                  raise RuntimeError(
+                      "Final keymap PDF must contain exactly one page"
+                  )
+
+              print(
+                  f"Successfully created: {output_pdf}"
+              )
+
+              print(
+                  f"PDF page count: {check_doc.page_count}"
+              )
+
+              print(
+                  f"PDF size: {output_pdf.stat().st_size} bytes"
+              )
+
+              check_doc.close()
+              output_doc.close()
+
+              for source_doc in source_documents:
+                  source_doc.close()
+
           PY
 
+      # Download firmware and generate Keymap Printouts
       - name: Collect firmware and create Keymap Printouts
         env:
           GH_TOKEN: ${{ github.token }}
@@ -438,7 +559,7 @@ jobs:
             echo "Collected firmware for $label"
           }
 
-          # Collect firmware from the release build
+          # Collect firmware from release build
           download_firmware \
             "$GITHUB_RUN_ID" \
             "package/release" \
@@ -513,7 +634,7 @@ jobs:
 
             rm "$source_archive"
 
-            # Generate full-width Keymap Printout
+            # Generate vector-based Keymap Printout
             echo "Creating Keymap-Printout.pdf for $branch..."
 
             python "$RUNNER_TEMP/create_keymap_pdf.py" \
