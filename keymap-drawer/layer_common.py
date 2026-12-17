@@ -24,10 +24,10 @@ SIDE = r"(?:LEFT |RIGHT |L|R)?"
 # normalized binding text -> symbol (svg glyph)
 SYMBOLS = [
     (r"TAB", "g_tab"),
-    (r"(?:SFT\+|SHIFT\+)?CAPS ?LOCK", "g_caps"),
-    (r"ENTER|RETURN|RET", "g_enter"),
+    (r"(?:SFT\+|SHIFT\+)?CAPS ?LOCK|CAPS|CLCK", "g_caps"),
+    (r"ENTER|RETURN|RET|KP ENTER", "g_enter"),
     (r"SPACE", "g_space"),
-    (r"BACKSPACE", "g_bksp"),
+    (r"BACKSPACE|BSPC", "g_bksp"),
     (r"DELETE|DEL", "g_del"),
     (r"UP ARROW|UP", "g_up"), (r"DOWN ARROW|DOWN", "g_down"),
     (r"LEFT ARROW|LEFT", "g_left"), (r"RIGHT ARROW|RIGHT", "g_right"),
@@ -42,17 +42,54 @@ SYMBOLS = [
 # normalized binding text -> short text (for functions with no good symbol)
 TEXTS = [
     (SIDE + r"(?:CTRL|CONTROL)", "CTRL"),
-    (SIDE + r"(?:GUI|WIN|WINDOWS|CMD|COMMAND|META|SUPER)", "GUI"),
+    # GUI remains the display form for the Windows / Command aliases.
+    # META is listed separately because some keymaps preserve that spelling.
+    (SIDE + r"(?:GUI|WIN|WINDOWS|CMD|COMMAND)", "GUI"),
+    (SIDE + r"META", "META"),
+    (SIDE + r"SUPER", "SUP"),       # accepted for custom aliases; not a stock ZMK keycode
     (SIDE + r"(?:ALT|OPT|OPTION)", "ALT"),
     (r"ESC|ESCAPE", "ESC"),
+    (r"MEH", "MEH"),
+    (r"HYPER|HYP", "HYP"),
+    (r"INSERT|INS", "INS"),
+    (r"RETURN2|RET2", "RET2"),
+    (r"SCROLL ?LOCK|SLCK", "SCRL"),
+    (r"PRINT ?SCREEN|PSCRN", "PRTSC"),
+    (r"PAUSE ?BREAK", "PAUS"),
+    (r"LOCKING CAPS|LCAPS", "LCAP"),
+    (r"LOCKING SCROLL|LSLCK", "LSCR"),
+    (r"LOCKING NUM|LNLCK", "LNUM"),
+    (r"SYSREQ|ATTENTION", "SYSRQ"),
+    (r"K CANCEL", "CANC"),
+    (r"CLEAR AGAIN", "CLAG"),
+    (r"(?:KP )?CLEAR|CLEAR2", "CLR"),
+    (r"CRSEL", "CRSL"),
+    (r"PRIOR", "PRIO"),
+    (r"SEPARATOR", "SEPR"),
+    (r"OPER", "OPER"),
+    (r"EXSEL", "EXSL"),
+    (r"ALT ERASE", "ERASE"),
+    (r"K EDIT", "EDIT"),
+    (r"KP NUMLOCK|KP NUM|KP NLCK", "NUMLK"),
+    (r"K MENU", "MENU"),
+    (r"K SELECT", "SEL"),
+    (r"K EXECUTE|K EXEC", "EXEC"),
+    (r"K REFRESH", "REFR"),
+    (r"K STOP", "STOP"),
+    (r"K FORWARD", "FWD"),
+    (r"K BACK", "BACK"),
     (r"F\d{1,2}", None),          # None = show as is (F1 ... F24)
 ]
 # hold part of a hold-tap -> symbol or text
 HOLDS = [
     (r".*\b(?:SHIFT|SHFT|SFT)\b.*", ("glyph", "g_shift")),
     (r".*\b(?:CTRL|CONTROL)\b.*", ("text", "CTRL")),
-    (r".*\b(?:GUI|WIN|WINDOWS|CMD|COMMAND|META|SUPER)\b.*", ("text", "GUI")),
+    (r".*\b(?:GUI|WIN|WINDOWS|CMD|COMMAND)\b.*", ("text", "GUI")),
+    (r".*\bMETA\b.*", ("text", "META")),
+    (r".*\bSUPER\b.*", ("text", "SUP")),
     (r".*\b(?:ALT|OPT|OPTION)\b.*", ("text", "ALT")),
+    (r".*\bMEH\b.*", ("text", "MEH")),
+    (r".*\bHYPER\b.*", ("text", "HYP")),
 ]
 
 # ---- glyph library: name -> (svg content, bounding box x y w h, visible height in px)
@@ -208,6 +245,15 @@ class Resolver:
         if not tap or tap.lower() in self.low_names:        # empty, or a layer name (&mo / &to)
             return None
         n = norm(tap)
+
+        # keymap-drawer formats the built-in ZMK modifier combinations as
+        # "Meh+ A" and "Hyper+ A". Keep the modified key visible while shortening
+        # only the modifier name; accept the same form for custom Meta/Super maps.
+        m = re.fullmatch(r"(MEH|HYPER|SUPER|META)\s*\+\s*(.+)", n)
+        if m:
+            modifier = {"MEH": "MEH", "HYPER": "HYP", "SUPER": "SUP", "META": "META"}[m.group(1)]
+            return ("text", f"{modifier}+{m.group(2)}")
+
         if n == "BT" and re.fullmatch(r"\d", hold.strip()):
             return ("glyph", f"g_bt{hold.strip()}")
         m = re.fullmatch(r"BT (?:SEL )?(\d)", n)
@@ -219,6 +265,16 @@ class Resolver:
         for pattern, text in TEXTS:
             if re.fullmatch(pattern, n):
                 return ("text", text or tap)
+
+        # ZMK's language and international key families are numbered; retain
+        # their number in a compact legend instead of hiding the longer names.
+        m = re.fullmatch(r"(?:LANGUAGE|LANG) ?([1-9])", n)
+        if m:
+            return ("text", f"LANG{m.group(1)}")
+        m = re.fullmatch(r"INTERNATIONAL ?([1-9])", n)
+        if m:
+            return ("text", f"INTL{m.group(1)}")
+
         if len(tap) == 1 or (not tap.startswith("&") and len(tap) <= 3):
             return ("text", tap)
         self.hidden[(layer, tap)] += 1
