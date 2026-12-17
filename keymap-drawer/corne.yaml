@@ -267,7 +267,7 @@ layers:
   - {t: F10, type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: Alpha, h: toggle}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - VOLUME UP
@@ -279,7 +279,7 @@ layers:
   - F11
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: Alpha, h: toggle}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - VOL DN
