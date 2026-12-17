@@ -13,11 +13,9 @@ on:
         type: string
 
 jobs:
-  # Build firmware for the release or manually selected branch
   build:
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
 
-  # Build every branch and package all firmware together
   publish:
     runs-on: ubuntu-latest
     needs: build
@@ -28,7 +26,6 @@ jobs:
       contents: write
 
     steps:
-      # Discover every branch and trigger its build
       - name: Discover and build all branches
         env:
           GH_TOKEN: ${{ github.token }}
@@ -77,7 +74,6 @@ jobs:
 
           echo "All branch builds started!"
 
-      # Set up Python and Chromium
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -92,7 +88,7 @@ jobs:
 
           python -m playwright install --with-deps chromium
 
-      # Create the single-page keymap PDF generator
+      # Generate a single-page, full-width keymap PDF
       - name: Create keymap PDF generator
         shell: bash
         run: |
@@ -107,7 +103,7 @@ jobs:
           source_root = Path(sys.argv[1]).resolve()
           output_pdf = Path(sys.argv[2]).resolve()
 
-          # SVG files in the exact requested order
+          # Exact SVG order
           svg_files = [
               "keymap-drawer/basic-layers.svg",
               "keymap-drawer/legend-card.svg",
@@ -125,18 +121,15 @@ jobs:
                   print(f"  - {name}")
               sys.exit(1)
 
-          # US Letter page at 300 DPI
+          # PDF dimensions at 300 DPI
+          # 8.5-inch page width with approximately 0.47-inch margins
           PAGE_WIDTH = 2550
-          PAGE_HEIGHT = 3300
-
           MARGIN = 140
-          GAP = 70
+          GAP = 60
 
           MAX_WIDTH = PAGE_WIDTH - (2 * MARGIN)
-          MAX_HEIGHT = (
-              PAGE_HEIGHT - (2 * MARGIN) - (2 * GAP)
-          ) // 3
 
+          # Render SVGs at high resolution
           RENDER_WIDTH = 2600
 
           rendered_images = []
@@ -144,8 +137,6 @@ jobs:
           with tempfile.TemporaryDirectory() as temp:
               temp_dir = Path(temp)
 
-              # Use Chromium to render the original SVGs
-              # This supports browser SVG rendering features
               with sync_playwright() as playwright:
 
                   browser = playwright.chromium.launch(
@@ -157,7 +148,7 @@ jobs:
                       svg_path = source_root / relative_path
                       png_path = temp_dir / f"keymap-{index}.png"
 
-                      print(f"Rendering with Chromium: {relative_path}")
+                      print(f"Rendering: {relative_path}")
 
                       page = browser.new_page(
                           viewport={
@@ -168,14 +159,13 @@ jobs:
                           color_scheme="light",
                       )
 
-                      # Open the original SVG as a full document
                       page.goto(
                           svg_path.as_uri(),
                           wait_until="load",
                           timeout=120000,
                       )
 
-                      # Wait for fonts and SVG resources
+                      # Wait for fonts and embedded image resources
                       page.evaluate("""
                           async () => {
                               if (document.fonts) {
@@ -201,7 +191,6 @@ jobs:
                           }
                       """)
 
-                      # Read the actual SVG viewBox dimensions
                       dimensions = page.evaluate("""
                           () => {
                               const svg =
@@ -239,7 +228,6 @@ jobs:
                           ),
                       )
 
-                      # Match the viewport to the SVG aspect ratio
                       page.set_viewport_size({
                           "width": RENDER_WIDTH,
                           "height": render_height,
@@ -253,7 +241,6 @@ jobs:
                           }
                       """)
 
-                      # Capture the complete rendered SVG
                       page.screenshot(
                           path=str(png_path),
                           full_page=True,
@@ -266,25 +253,25 @@ jobs:
 
                       if not png_path.is_file() or png_path.stat().st_size == 0:
                           raise RuntimeError(
-                              f"Chromium rendering failed: {relative_path}"
+                              f"Rendering failed: {relative_path}"
                           )
 
-                      # Prepare image for the PDF
                       image = Image.open(png_path).convert("RGBA")
 
-                      # Flatten transparency onto white
-                      white = Image.new(
-                          "RGBA",
-                          image.size,
-                          (255, 255, 255, 255),
+                      original_width, original_height = image.size
+
+                      # Always use the FULL available page width.
+                      # Never restrict individual image height.
+                      new_height = max(
+                          1,
+                          round(
+                              original_height *
+                              MAX_WIDTH / original_width
+                          ),
                       )
 
-                      white.alpha_composite(image)
-                      image = white.convert("RGBA")
-
-                      # Fit image while preserving aspect ratio
-                      image.thumbnail(
-                          (MAX_WIDTH, MAX_HEIGHT),
+                      image = image.resize(
+                          (MAX_WIDTH, new_height),
                           Image.Resampling.LANCZOS,
                       )
 
@@ -292,54 +279,44 @@ jobs:
 
                       print(
                           f"Rendered {relative_path}: "
+                          f"{original_width}x{original_height}"
+                      )
+
+                      print(
+                          f"Final size: "
                           f"{image.width}x{image.height}"
                       )
 
                   browser.close()
 
-              # Calculate available image height
-              total_height = (
-                  sum(image.height for image in rendered_images)
-                  + GAP * (len(rendered_images) - 1)
+              # Calculate the total required page height.
+              # The page expands instead of shrinking images.
+              total_image_height = sum(
+                  image.height for image in rendered_images
               )
 
-              available_height = PAGE_HEIGHT - (2 * MARGIN)
+              total_gap_height = GAP * (len(rendered_images) - 1)
 
-              # Scale down if necessary
-              if total_height > available_height:
-                  scale = available_height / total_height
+              PAGE_HEIGHT = (
+                  MARGIN * 2
+                  + total_image_height
+                  + total_gap_height
+              )
 
-                  resized_images = []
+              print(
+                  f"Final PDF page dimensions: "
+                  f"{PAGE_WIDTH}x{PAGE_HEIGHT} pixels"
+              )
 
-                  for image in rendered_images:
-                      new_size = (
-                          max(1, int(image.width * scale)),
-                          max(1, int(image.height * scale)),
-                      )
-
-                      resized_images.append(
-                          image.resize(
-                              new_size,
-                              Image.Resampling.LANCZOS,
-                          )
-                      )
-
-                  rendered_images = resized_images
-
-                  total_height = (
-                      sum(image.height for image in rendered_images)
-                      + GAP * (len(rendered_images) - 1)
-                  )
-
-              # Create a white Letter-sized page
+              # Create one custom-height white PDF page
               sheet = Image.new(
                   "RGBA",
                   (PAGE_WIDTH, PAGE_HEIGHT),
                   (255, 255, 255, 255),
               )
 
-              # Center all three images on one page
-              y = (PAGE_HEIGHT - total_height) // 2
+              # Center images horizontally, preserving full width
+              y = MARGIN
 
               for image in rendered_images:
                   x = (PAGE_WIDTH - image.width) // 2
@@ -348,7 +325,7 @@ jobs:
 
                   y += image.height + GAP
 
-              # Save one-page PDF
+              # Export a single-page PDF at 300 DPI
               output_pdf.parent.mkdir(
                   parents=True,
                   exist_ok=True,
@@ -367,7 +344,6 @@ jobs:
           print(f"PDF size: {output_pdf.stat().st_size} bytes")
           PY
 
-      # Download firmware and create keymap printouts
       - name: Collect firmware and create Keymap Printouts
         env:
           GH_TOKEN: ${{ github.token }}
@@ -418,7 +394,7 @@ jobs:
             echo "Collected firmware for $label"
           }
 
-          # Collect firmware from the release build
+          # Collect firmware from release build
           download_firmware \
             "$GITHUB_RUN_ID" \
             "package/release" \
@@ -459,7 +435,6 @@ jobs:
 
             echo "Build successful: $branch"
 
-            # Download firmware into its branch folder
             branch_dir="package/branches/${branch}"
 
             download_firmware \
@@ -467,7 +442,7 @@ jobs:
               "$branch_dir" \
               "$branch"
 
-            # Get the exact commit used for the firmware build
+            # Get the exact commit used for firmware
             head_sha=$(jq -r '.head_sha // empty' <<< "$run_json")
 
             if [[ -z "$head_sha" ]]; then
@@ -475,7 +450,7 @@ jobs:
               exit 1
             fi
 
-            # Download complete source at the exact build commit
+            # Download complete repository source
             source_dir=$(mktemp -d)
             source_archive="/tmp/source-${run_id}.tar.gz"
 
@@ -488,14 +463,13 @@ jobs:
               "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${head_sha}" \
               --output "$source_archive"
 
-            # Extract the complete repository
             tar -xzf "$source_archive" \
               -C "$source_dir" \
               --strip-components=1
 
             rm "$source_archive"
 
-            # Generate Keymap-Printout.pdf
+            # Generate full-width single-page keymap PDF
             echo "Creating Keymap-Printout.pdf for $branch..."
 
             python "$RUNNER_TEMP/create_keymap_pdf.py" \
