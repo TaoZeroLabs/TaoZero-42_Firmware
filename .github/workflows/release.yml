@@ -4,12 +4,6 @@ name: Build and publish firmware release
 on:
   release:
     types: [published]
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: Existing release tag to upload firmware to
-        required: true
-        type: string
 
 jobs:
   build:
@@ -18,44 +12,161 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     needs: build
+    timeout-minutes: 360
     permissions:
-      actions: read
+      actions: write
       contents: write
 
     steps:
-      - name: Download original firmware ZIP
+      - name: Discover and build all branches
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
 
-          ARTIFACT_ID=$(gh api \
+          gh api --paginate \
+            "repos/${GITHUB_REPOSITORY}/branches?per_page=100" \
+            --jq '.[].name' > branches.txt
+
+          if [[ ! -s branches.txt ]]; then
+            echo "::error::No branches found!"
+            exit 1
+          fi
+
+          echo "Branches to build:"
+          cat branches.txt
+
+          : > branch-runs.tsv
+
+          while IFS= read -r branch; do
+            [[ -n "$branch" ]] || continue
+
+            echo "Starting build for: $branch"
+
+            response=$(gh api --method POST \
+              "repos/${GITHUB_REPOSITORY}/actions/workflows/build.yml/dispatches" \
+              -f ref="$branch")
+
+            run_id=$(jq -r '.workflow_run_id // empty' <<< "$response")
+
+            if [[ -z "$run_id" ]]; then
+              echo "::error::Could not start build for $branch"
+              exit 1
+            fi
+
+            printf '%s\t%s\n' "$branch" "$run_id" \
+              >> branch-runs.tsv
+
+            echo "Started run $run_id for $branch"
+
+          done < branches.txt
+
+      - name: Download and collect all firmware
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p package/release package/branches
+
+          # Download firmware built from the release tag
+          echo "Downloading release firmware..."
+
+          artifact_id=$(gh api \
             "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" \
             --jq '.artifacts[] | select(.name == "firmware" and .expired == false) | .id' \
             | head -n 1)
 
-          if [[ -z "$ARTIFACT_ID" ]]; then
-            echo "::error::Could not find the firmware artifact!"
+          if [[ -z "$artifact_id" ]]; then
+            echo "::error::Release firmware artifact not found!"
             exit 1
           fi
 
-          echo "Found firmware artifact: $ARTIFACT_ID"
-
           curl --fail --location --show-error \
-            -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer ${GH_TOKEN}" \
-            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" \
-            --output firmware.zip
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}/zip" \
+            --output /tmp/release-firmware.zip
 
-          unzip -t firmware.zip
-          ls -lh firmware.zip
+          unzip -q /tmp/release-firmware.zip -d package/release
 
-      - name: Upload ZIP to GitHub Release
+          # Wait for each branch build and collect its firmware
+          while IFS=$'\t' read -r branch run_id; do
+            echo "Waiting for branch: $branch"
+
+            completed=false
+
+            for attempt in $(seq 1 180); do
+              run_json=$(gh api \
+                "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}")
+
+              status=$(jq -r '.status' <<< "$run_json")
+              conclusion=$(jq -r '.conclusion // empty' <<< "$run_json")
+
+              if [[ "$status" == "completed" ]]; then
+                completed=true
+                break
+              fi
+
+              sleep 20
+            done
+
+            if [[ "$completed" != true ]]; then
+              echo "::error::Build timed out for $branch"
+              exit 1
+            fi
+
+            if [[ "$conclusion" != "success" ]]; then
+              echo "::error::Build failed for $branch: $conclusion"
+              exit 1
+            fi
+
+            echo "Build succeeded: $branch"
+
+            artifact_id=$(gh api \
+              "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}/artifacts" \
+              --jq '.artifacts[] | select(.name == "firmware" and .expired == false) | .id' \
+              | head -n 1)
+
+            if [[ -z "$artifact_id" ]]; then
+              echo "::error::Firmware artifact missing for $branch"
+              exit 1
+            fi
+
+            artifact_zip="/tmp/branch-${run_id}.zip"
+
+            curl --fail --location --show-error \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}/zip" \
+              --output "$artifact_zip"
+
+            destination="package/branches/${branch}"
+            mkdir -p "$destination"
+
+            unzip -q "$artifact_zip" -d "$destination"
+
+            echo "Collected firmware for $branch"
+
+          done < branch-runs.tsv
+
+      - name: Create combined firmware ZIP
+        run: |
+          set -euo pipefail
+
+          echo "Collected firmware:"
+          find package -type f -print
+
+          cd package
+          zip -qr "$GITHUB_WORKSPACE/firmware.zip" .
+
+          unzip -t "$GITHUB_WORKSPACE/firmware.zip"
+          ls -lh "$GITHUB_WORKSPACE/firmware.zip"
+
+      - name: Attach ZIP to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
-        shell: bash
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           set -euo pipefail
 
@@ -63,7 +174,7 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --clobber
 
-          echo "Successfully attached firmware.zip!"
+          echo "Successfully published combined firmware ZIP!"
 
           gh release view "$RELEASE_TAG" \
             --repo "$GITHUB_REPOSITORY" \
