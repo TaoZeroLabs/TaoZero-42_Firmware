@@ -5,6 +5,10 @@ Current features:
 -5min deep sleep  
 -Custom Bluetooth name 
 
+Download firmware in Releases.  
+Zip contains multiple layouts to choose from.  
+Includes Keymap PDF you can printout in color.  
+
 Edit on ZMK.studio live over USB  
 
 or
@@ -23,4 +27,5 @@ Hold MOUS and hollow-arrows for mouse movement, also hold CTRL for mouse-slow, F
 
 Hold both NAV and MOUS for POWER layer, which has window and browser hotkeys (OS dependant)
 
-![Keymap](keymap-drawer/advanced-layers.svg)
+![Keymap](keymap-drawer/advanced-layers.svg)  
+Keymap images show your current mapping and will update to reflect changes.
