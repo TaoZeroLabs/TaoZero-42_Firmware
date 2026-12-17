@@ -77,8 +77,179 @@ jobs:
 
           echo "All branch builds started!"
 
-      # Download firmware and generate README PDFs
-      - name: Collect firmware and create README PDFs
+      # Set up Python for PDF generation
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Install Inkscape and Pillow
+      - name: Install PDF tools
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          sudo apt-get update
+          sudo apt-get install -y inkscape
+
+          python -m pip install --upgrade Pillow
+
+      # Create the single-page keymap PDF generator
+      - name: Create keymap PDF generator
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/create_keymap_pdf.py" <<'PY'
+          import sys
+          import subprocess
+          import tempfile
+          from pathlib import Path
+
+          from PIL import Image
+
+          source_root = Path(sys.argv[1]).resolve()
+          output_pdf = Path(sys.argv[2]).resolve()
+
+          # SVG files in the exact requested order
+          svg_files = [
+              "keymap-drawer/basic-layers.svg",
+              "keymap-drawer/legend-card.svg",
+              "keymap-drawer/advanced-layers.svg",
+          ]
+
+          missing = [
+              name for name in svg_files
+              if not (source_root / name).is_file()
+          ]
+
+          if missing:
+              print("Missing required keymap SVG files:")
+              for name in missing:
+                  print(f"  - {name}")
+              sys.exit(1)
+
+          # US Letter page at 300 DPI
+          PAGE_WIDTH = 2550
+          PAGE_HEIGHT = 3300
+
+          MARGIN = 140
+          GAP = 70
+
+          MAX_WIDTH = PAGE_WIDTH - (2 * MARGIN)
+          MAX_HEIGHT = (
+              PAGE_HEIGHT - (2 * MARGIN) - (2 * GAP)
+          ) // 3
+
+          rendered_images = []
+
+          with tempfile.TemporaryDirectory() as temp:
+              temp_dir = Path(temp)
+
+              # Render each SVG using Inkscape
+              for index, relative_path in enumerate(svg_files):
+                  svg_path = source_root / relative_path
+                  png_path = temp_dir / f"keymap-{index}.png"
+
+                  print(f"Rendering {relative_path}...")
+
+                  subprocess.run(
+                      [
+                          "inkscape",
+                          str(svg_path),
+                          "--export-type=png",
+                          f"--export-filename={png_path}",
+                          "--export-width=2600",
+                      ],
+                      check=True,
+                      cwd=source_root,
+                  )
+
+                  if not png_path.is_file() or png_path.stat().st_size == 0:
+                      raise RuntimeError(
+                          f"Inkscape failed to render {relative_path}"
+                      )
+
+                  image = Image.open(png_path).convert("RGBA")
+
+                  # Preserve aspect ratio while fitting the page
+                  image.thumbnail(
+                      (MAX_WIDTH, MAX_HEIGHT),
+                      Image.Resampling.LANCZOS,
+                  )
+
+                  rendered_images.append(image)
+
+              # Calculate total image height
+              total_height = (
+                  sum(image.height for image in rendered_images)
+                  + GAP * (len(rendered_images) - 1)
+              )
+
+              available_height = PAGE_HEIGHT - (2 * MARGIN)
+
+              # Scale down if necessary
+              if total_height > available_height:
+                  scale = available_height / total_height
+
+                  resized_images = []
+
+                  for image in rendered_images:
+                      new_size = (
+                          max(1, int(image.width * scale)),
+                          max(1, int(image.height * scale)),
+                      )
+
+                      resized_images.append(
+                          image.resize(
+                              new_size,
+                              Image.Resampling.LANCZOS,
+                          )
+                      )
+
+                  rendered_images = resized_images
+
+                  total_height = (
+                      sum(image.height for image in rendered_images)
+                      + GAP * (len(rendered_images) - 1)
+                  )
+
+              # Create a single white Letter-sized page
+              page = Image.new(
+                  "RGBA",
+                  (PAGE_WIDTH, PAGE_HEIGHT),
+                  (255, 255, 255, 255),
+              )
+
+              # Center all three images vertically and horizontally
+              y = (PAGE_HEIGHT - total_height) // 2
+
+              for image in rendered_images:
+                  x = (PAGE_WIDTH - image.width) // 2
+
+                  page.alpha_composite(image, (x, y))
+
+                  y += image.height + GAP
+
+              # Export exactly one page
+              output_pdf.parent.mkdir(
+                  parents=True,
+                  exist_ok=True,
+              )
+
+              page.convert("RGB").save(
+                  output_pdf,
+                  "PDF",
+                  resolution=300.0,
+              )
+
+          if not output_pdf.is_file() or output_pdf.stat().st_size == 0:
+              raise RuntimeError("Keymap PDF was not created")
+
+          print(f"Created: {output_pdf}")
+          print(f"PDF size: {output_pdf.stat().st_size} bytes")
+          PY
+
+      # Download firmware and create keymap printouts
+      - name: Collect firmware and create Keymap Printouts
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -86,20 +257,6 @@ jobs:
           set -euo pipefail
 
           mkdir -p package/release package/branches
-
-          # Build Pandoc with SVG rendering support
-          cat > "$RUNNER_TEMP/Dockerfile.pandoc-svg" <<'EOF'
-          FROM pandoc/latex:3.11-debian
-          USER root
-          RUN apt-get update \
-              && apt-get install -y --no-install-recommends librsvg2-bin \
-              && rm -rf /var/lib/apt/lists/*
-          EOF
-
-          docker build \
-            -t pandoc-latex-svg:local \
-            -f "$RUNNER_TEMP/Dockerfile.pandoc-svg" \
-            "$RUNNER_TEMP"
 
           download_firmware() {
             local run_id="$1"
@@ -185,12 +342,14 @@ jobs:
             echo "Build successful: $branch"
 
             # Download firmware into its branch folder
+            branch_dir="package/branches/${branch}"
+
             download_firmware \
               "$run_id" \
-              "package/branches/${branch}" \
+              "$branch_dir" \
               "$branch"
 
-            # Get the exact commit used for this firmware build
+            # Get the exact commit used for the firmware build
             head_sha=$(jq -r '.head_sha // empty' <<< "$run_json")
 
             if [[ -z "$head_sha" ]]; then
@@ -198,13 +357,12 @@ jobs:
               exit 1
             fi
 
-            # Create temporary README directory
-            readme_tmp=$(mktemp -d)
+            # Download complete source at the exact build commit
+            source_dir=$(mktemp -d)
             source_archive="/tmp/source-${run_id}.tar.gz"
 
-            echo "Downloading source archive for $branch at $head_sha..."
+            echo "Downloading source for $branch at $head_sha..."
 
-            # Download the complete repository at the exact build commit
             curl --fail --location --show-error \
               -H "Accept: application/vnd.github+json" \
               -H "Authorization: Bearer ${GH_TOKEN}" \
@@ -212,61 +370,23 @@ jobs:
               "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${head_sha}" \
               --output "$source_archive"
 
-            # Extract all files, including README images and SVGs
+            # Extract the complete repository
             tar -xzf "$source_archive" \
-              -C "$readme_tmp" \
+              -C "$source_dir" \
               --strip-components=1
 
             rm "$source_archive"
 
-            # Find the root README
-            readme_file=$(find "$readme_tmp" \
-              -maxdepth 1 \
-              -type f \
-              \( -iname 'README.md' -o -iname 'README.markdown' \) \
-              -print -quit)
+            # Generate Keymap-Printout.pdf
+            echo "Creating Keymap-Printout.pdf for $branch..."
 
-            if [[ -z "$readme_file" ]]; then
+            python "$RUNNER_TEMP/create_keymap_pdf.py" \
+              "$source_dir" \
+              "${branch_dir}/Keymap-Printout.pdf"
 
-              echo "::warning::No README found for $branch"
+            rm -rf "$source_dir"
 
-            else
-
-              # Normalize the README filename
-              if [[ "$readme_file" != "$readme_tmp/README.md" ]]; then
-                cp "$readme_file" "$readme_tmp/README.md"
-              fi
-
-              # Count available SVG files
-              svg_count=$(find "$readme_tmp" \
-                -type f -iname '*.svg' | wc -l)
-
-              echo "Found $svg_count SVG files for $branch"
-
-              # Convert Markdown to PDF with SVG support
-              docker run --rm \
-                --volume "$readme_tmp:/data" \
-                --workdir /data \
-                --user "$(id -u):$(id -g)" \
-                pandoc-latex-svg:local \
-                README.md \
-                --resource-path=. \
-                -o README.pdf
-
-              if [[ ! -s "$readme_tmp/README.pdf" ]]; then
-                echo "::error::PDF generation failed for $branch"
-                exit 1
-              fi
-
-              # Place PDF alongside firmware
-              cp "$readme_tmp/README.pdf" \
-                "package/branches/${branch}/README.pdf"
-
-              echo "README.pdf created with images for $branch"
-
-            fi
-
-            rm -rf "$readme_tmp"
+            echo "Keymap-Printout.pdf completed for $branch"
 
           done < branch-runs.tsv
 
@@ -276,7 +396,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          echo "Collected firmware and documentation:"
+          echo "Collected firmware and keymap printouts:"
           find package/branches -type f -print
 
           if [[ -z "$(find package/branches -type f -print -quit)" ]]; then
