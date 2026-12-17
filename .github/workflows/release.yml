@@ -6,18 +6,22 @@ on:
     types: [published]
 
 jobs:
+  # Build firmware for the release tag
   build:
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
 
+  # Build every branch and package everything together
   publish:
     runs-on: ubuntu-latest
     needs: build
     timeout-minutes: 360
+
     permissions:
       actions: write
       contents: write
 
     steps:
+      # Find every branch and trigger its build
       - name: Discover and build all branches
         env:
           GH_TOKEN: ${{ github.token }}
@@ -34,7 +38,7 @@ jobs:
             exit 1
           fi
 
-          echo "Branches to build:"
+          echo "Branches found:"
           cat branches.txt
 
           : > branch-runs.tsv
@@ -44,25 +48,30 @@ jobs:
 
             echo "Starting build for: $branch"
 
-            response=$(gh api --method POST \
-              "repos/${GITHUB_REPOSITORY}/actions/workflows/build.yml/dispatches" \
-              -f ref="$branch")
+            response=$(curl --fail-with-body \
+              --silent \
+              --show-error \
+              --request POST \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "X-GitHub-Api-Version: 2026-03-10" \
+              -H "Content-Type: application/json" \
+              --data "$(jq -nc --arg ref "$branch" '{ref: $ref}')" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/build.yml/dispatches")
 
-            run_id=$(jq -r '.workflow_run_id // empty' <<< "$response")
-
-            if [[ -z "$run_id" ]]; then
-              echo "::error::Could not start build for $branch"
-              exit 1
-            fi
+            run_id=$(jq -er '.workflow_run_id' <<< "$response")
 
             printf '%s\t%s\n' "$branch" "$run_id" \
               >> branch-runs.tsv
 
-            echo "Started run $run_id for $branch"
+            echo "Started build $run_id for $branch"
 
           done < branches.txt
 
-      - name: Download and collect all firmware
+          echo "All branch builds started!"
+
+      # Wait for builds and download their firmware
+      - name: Collect all firmware
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -71,33 +80,57 @@ jobs:
 
           mkdir -p package/release package/branches
 
-          # Download firmware built from the release tag
-          echo "Downloading release firmware..."
+          download_firmware() {
+            local run_id="$1"
+            local destination="$2"
+            local label="$3"
 
-          artifact_id=$(gh api \
-            "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" \
-            --jq '.artifacts[] | select(.name == "firmware" and .expired == false) | .id' \
-            | head -n 1)
+            echo "Finding firmware artifact for $label..."
 
-          if [[ -z "$artifact_id" ]]; then
-            echo "::error::Release firmware artifact not found!"
-            exit 1
-          fi
+            local artifact_id
 
-          curl --fail --location --show-error \
-            -H "Authorization: Bearer ${GH_TOKEN}" \
-            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}/zip" \
-            --output /tmp/release-firmware.zip
+            artifact_id=$(gh api \
+              "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}/artifacts?per_page=100" \
+              --jq '[.artifacts[] | select(.name == "firmware" and .expired == false)][0].id // empty')
 
-          unzip -q /tmp/release-firmware.zip -d package/release
+            if [[ -z "$artifact_id" ]]; then
+              echo "::error::Firmware artifact not found for $label"
+              exit 1
+            fi
 
-          # Wait for each branch build and collect its firmware
+            local artifact_zip="/tmp/firmware-${run_id}.zip"
+
+            curl --fail --location --show-error \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}/zip" \
+              --output "$artifact_zip"
+
+            unzip -tq "$artifact_zip"
+            mkdir -p "$destination"
+            unzip -q "$artifact_zip" -d "$destination"
+
+            rm "$artifact_zip"
+
+            echo "Collected firmware for $label"
+          }
+
+          # Collect firmware from the release tag
+          download_firmware \
+            "$GITHUB_RUN_ID" \
+            "package/release" \
+            "release"
+
+          # Wait for each branch build and collect firmware
           while IFS=$'\t' read -r branch run_id; do
-            echo "Waiting for branch: $branch"
+            [[ -n "$branch" ]] || continue
+
+            echo "Waiting for build: $branch"
 
             completed=false
 
             for attempt in $(seq 1 180); do
+
               run_json=$(gh api \
                 "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}")
 
@@ -122,51 +155,45 @@ jobs:
               exit 1
             fi
 
-            echo "Build succeeded: $branch"
+            echo "Build successful: $branch"
 
-            artifact_id=$(gh api \
-              "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}/artifacts" \
-              --jq '.artifacts[] | select(.name == "firmware" and .expired == false) | .id' \
-              | head -n 1)
-
-            if [[ -z "$artifact_id" ]]; then
-              echo "::error::Firmware artifact missing for $branch"
-              exit 1
-            fi
-
-            artifact_zip="/tmp/branch-${run_id}.zip"
-
-            curl --fail --location --show-error \
-              -H "Authorization: Bearer ${GH_TOKEN}" \
-              "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}/zip" \
-              --output "$artifact_zip"
-
-            destination="package/branches/${branch}"
-            mkdir -p "$destination"
-
-            unzip -q "$artifact_zip" -d "$destination"
-
-            echo "Collected firmware for $branch"
+            # Use the actual branch name as the folder name
+            download_firmware \
+              "$run_id" \
+              "package/branches/${branch}" \
+              "$branch"
 
           done < branch-runs.tsv
 
+      # Package all firmware into one ZIP
       - name: Create combined firmware ZIP
+        shell: bash
         run: |
           set -euo pipefail
 
-          echo "Collected firmware:"
+          echo "Collected firmware files:"
           find package -type f -print
 
+          if [[ -z "$(find package -type f -print -quit)" ]]; then
+            echo "::error::No firmware files collected!"
+            exit 1
+          fi
+
           cd package
+
           zip -qr "$GITHUB_WORKSPACE/firmware.zip" .
 
-          unzip -t "$GITHUB_WORKSPACE/firmware.zip"
+          echo "Checking ZIP..."
+          unzip -tq "$GITHUB_WORKSPACE/firmware.zip"
+
           ls -lh "$GITHUB_WORKSPACE/firmware.zip"
 
-      - name: Attach ZIP to GitHub Release
+      # Upload ZIP to the GitHub Release
+      - name: Attach firmware ZIP to release
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
+        shell: bash
         run: |
           set -euo pipefail
 
@@ -174,7 +201,7 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --clobber
 
-          echo "Successfully published combined firmware ZIP!"
+          echo "Successfully published firmware.zip!"
 
           gh release view "$RELEASE_TAG" \
             --repo "$GITHUB_REPOSITORY" \
