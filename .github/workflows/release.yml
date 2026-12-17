@@ -185,14 +185,14 @@ jobs:
           set -euo pipefail
 
           echo "Collected firmware files:"
-          find package -type f -print
+          find package/branches -type f -print
 
-          if [[ -z "$(find package -type f -print -quit)" ]]; then
-            echo "::error::No firmware files collected!"
+          if [[ -z "$(find package/branches -type f -print -quit)" ]]; then
+            echo "::error::No branch firmware files collected!"
             exit 1
           fi
 
-          cd package
+          cd package/branches
 
           zip -qr "$GITHUB_WORKSPACE/firmware.zip" .
 
@@ -200,6 +200,7 @@ jobs:
           unzip -tq "$GITHUB_WORKSPACE/firmware.zip"
 
           ls -lh "$GITHUB_WORKSPACE/firmware.zip"
+
 
       # Upload ZIP to GitHub Release
       - name: Attach firmware ZIP to release
