@@ -354,13 +354,13 @@ use.A6 { fill: #ffffff !important; stroke: #ffffff !important; }
 <text x="-23" y="23" class="key P1L2 P3L0 P7L1 P9L3 bl">_</text>
 <text x="23" y="23" class="key P1L2 P3L0 P7L1 P9L3 br">P</text>
 </g>
-<g transform="translate(396, 54)" class="key P3L0 P7L1 keypos-5">
-<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P3L0 P7L1"/>
-<use href="#g_bksp-7" xlink:href="#g_bksp-7" x="-23" y="-23" height="24" width="31.058823529411764" class="key P3L0 P7L1 tl glyph g_bksp-7"/>
-<use href="#g_del-3" xlink:href="#g_del-3" x="-1" y="-1" height="24" width="24.0" class="key P3L0 P7L1 br glyph g_del-3"/>
+<g transform="translate(396, 54)" class="key P3L0 P7L1 A6 keypos-5">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P3L0 P7L1 A6"/>
+<use href="#g_bksp-7" xlink:href="#g_bksp-7" x="-23" y="-23" height="24" width="31.058823529411764" class="key P3L0 P7L1 A6 tl glyph g_bksp-7"/>
+<use href="#g_del-3" xlink:href="#g_del-3" x="-1" y="-1" height="24" width="24.0" class="key P3L0 P7L1 A6 br glyph g_del-3"/>
 </g>
-<g transform="translate(684, 54)" class="key keypos-6">
-<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key"/>
+<g transform="translate(684, 54)" class="key A6 keypos-6">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key A6"/>
 </g>
 <g transform="translate(756, 45)" class="key P1L2 P3L0 P7L3 P9L4 keypos-7">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P1L2 P3L0 P7L3 P9L4"/>
@@ -545,23 +545,23 @@ use.A6 { fill: #ffffff !important; stroke: #ffffff !important; }
 <text x="0" y="23" class="key P2L0 P9L0 hold">ESC</text>
 <use href="#g_shift-9" xlink:href="#g_shift-9" x="-2" y="-23" height="24" width="24.618961133309117" class="key P2L0 P9L0 tr glyph g_shift-9"/>
 </g>
-<g transform="translate(367, 274) rotate(15.0)" class="key P3L0 A2 keypos-37">
-<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P3L0 A2"/>
-<use href="#g_space-3" xlink:href="#g_space-3" x="-30" y="-1" height="24" width="53.33333333333333" class="key P3L0 A2 br glyph g_space-3"/>
+<g transform="translate(367, 274) rotate(15.0)" class="key P3L0 A1 keypos-37">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P3L0 A1"/>
+<use href="#g_space-3" xlink:href="#g_space-3" x="-30" y="-1" height="24" width="53.33333333333333" class="key P3L0 A1 br glyph g_space-3"/>
 </g>
-<g transform="translate(442, 304) rotate(30.0)" class="key P3L0 P9L4 A4 keypos-38">
+<g transform="translate(442, 304) rotate(30.0)" class="key P3L0 P9L3 A3 keypos-38">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P3L0 P9L3 A3"/>
+<text x="23" y="-23" class="key P3L0 P9L3 A3 tr">NAV</text>
+<use href="#g_enter-3" xlink:href="#g_enter-3" x="-4" y="-1" height="24" width="27.429999999999996" class="key P3L0 P9L3 A3 br glyph g_enter-3"/>
+</g>
+<g transform="translate(638, 304) rotate(-30.0)" class="key P3L0 P9L4 A4 keypos-39">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P3L0 P9L4 A4"/>
 <text x="23" y="-23" class="key P3L0 P9L4 A4 tr">MOUS</text>
 <use href="#g_enter-3" xlink:href="#g_enter-3" x="-4" y="-1" height="24" width="27.429999999999996" class="key P3L0 P9L4 A4 br glyph g_enter-3"/>
 </g>
-<g transform="translate(638, 304) rotate(-30.0)" class="key P3L0 keypos-39">
-<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P3L0"/>
-<use href="#g_enter-3" xlink:href="#g_enter-3" x="-4" y="-1" height="24" width="27.429999999999996" class="key P3L0 br glyph g_enter-3"/>
-</g>
-<g transform="translate(713, 274) rotate(-15.0)" class="key P3L0 P9L3 A3 keypos-40">
-<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P3L0 P9L3 A3"/>
-<text x="23" y="-23" class="key P3L0 P9L3 A3 tr">NAV</text>
-<use href="#g_space-3" xlink:href="#g_space-3" x="-30" y="-1" height="24" width="53.33333333333333" class="key P3L0 P9L3 A3 br glyph g_space-3"/>
+<g transform="translate(713, 274) rotate(-15.0)" class="key P3L0 A2 keypos-40">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P3L0 A2"/>
+<use href="#g_space-3" xlink:href="#g_space-3" x="-30" y="-1" height="24" width="53.33333333333333" class="key P3L0 A2 br glyph g_space-3"/>
 </g>
 <g transform="translate(792, 263)" class="key P3L0 P9L0 keypos-41">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P3L0 P9L0"/>

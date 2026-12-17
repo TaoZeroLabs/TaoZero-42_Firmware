@@ -232,8 +232,8 @@ layers:
     type: P1L2 P3L0 P7L1 P9L3
   - br: $$g_del-3$$
     tl: $$g_bksp-7$$
-    type: P3L0 P7L1
-  - {}
+    type: P3L0 P7L1 A6
+  - type: A6
   - br: J
     bl: '['
     tr: $$g_fwd-9$$
@@ -358,15 +358,15 @@ layers:
     tr: $$g_shift-9$$
     type: P2L0 P9L0
   - br: $$g_space-3$$
-    type: P3L0 A2
+    type: P3L0 A1
+  - br: $$g_enter-3$$
+    tr: NAV
+    type: P3L0 P9L3 A3
   - br: $$g_enter-3$$
     tr: MOUS
     type: P3L0 P9L4 A4
-  - br: $$g_enter-3$$
-    type: P3L0
   - br: $$g_space-3$$
-    tr: NAV
-    type: P3L0 P9L3 A3
+    type: P3L0 A2
   - br: $$g_bksp-3$$
     tr: $$g_shift-9$$
     type: P3L0 P9L0

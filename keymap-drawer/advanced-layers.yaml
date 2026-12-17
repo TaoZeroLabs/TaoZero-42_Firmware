@@ -128,8 +128,8 @@ layers:
   - {}
   - {}
   - t: PWR
+    type: A3
+  - t: PWR
     type: A4
   - {}
-  - t: PWR
-    type: A3
   - {}

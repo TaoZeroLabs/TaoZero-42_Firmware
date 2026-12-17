@@ -6,8 +6,8 @@ layers:
   - W
   - F
   - P
-  - {t: DELETE, h: Power}
-  - {t: INSERT, h: Power}
+  - {t: DELETE, h: Function}
+  - {t: INSERT, h: Function}
   - J
   - U
   - L
@@ -38,10 +38,10 @@ layers:
   - Q
   - RIGHT GUI
   - {t: ESCAPE, h: LEFT SHIFT}
-  - {t: SPACE, h: Symbols}
+  - {t: SPACE, h: NumPunc}
+  - {t: ENTER, h: Navigation}
   - {t: ENTER, h: Mouse}
-  - {t: ENTER, h: MouseSlow}
-  - {t: SPACE, h: Navigation}
+  - {t: SPACE, h: Symbols}
   - {t: BACKSPACE, h: RIGHT SHIFT}
   NumPunc:
   - +
@@ -81,7 +81,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {type: held}
   - {t: ▽, type: trans}
   - ENTER
   - SPACE
@@ -124,10 +124,10 @@ layers:
   - '~'
   - {t: ▽, type: trans}
   - ESCAPE
-  - {t: SPACE, type: held}
+  - SPACE
   - ENTER
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {type: held}
   - {t: ▽, type: trans}
   Navigation:
   - {t: ▽, type: trans}
@@ -168,9 +168,9 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - Power
   - {type: held}
+  - Power
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   Mouse:
   - {t: ▽, type: trans}
@@ -211,8 +211,8 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: Power, type: held}
-  - {t: ▽, type: trans}
+  - Power
+  - {type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   MouseSlow:
@@ -228,7 +228,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -264,7 +264,7 @@ layers:
   - F7
   - F8
   - F9
-  - F10
+  - {t: F10, type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: Alpha, h: toggle}
@@ -307,7 +307,7 @@ layers:
   - Ctl+Gui+LEFT ARROW
   - Ctl+T
   - Ctl+Gui+RIGHT ARROW
-  - {type: held}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - Gui+LEFT
   - Gui+UP ARROW
@@ -340,7 +340,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {type: held}
+  - {type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
