@@ -97,13 +97,13 @@ jobs:
           import tempfile
           from pathlib import Path
 
-          from PIL import Image
+          from PIL import Image, ImageChops
           from playwright.sync_api import sync_playwright
 
           source_root = Path(sys.argv[1]).resolve()
           output_pdf = Path(sys.argv[2]).resolve()
 
-          # Exact SVG order
+          # SVG files in the exact requested order
           svg_files = [
               "keymap-drawer/basic-layers.svg",
               "keymap-drawer/legend-card.svg",
@@ -121,16 +121,13 @@ jobs:
                   print(f"  - {name}")
               sys.exit(1)
 
-          # PDF dimensions at 300 DPI
-          # 8.5-inch page width with approximately 0.47-inch margins
+          # PDF page settings at 300 DPI
           PAGE_WIDTH = 2550
           MARGIN = 140
           GAP = 60
 
           MAX_WIDTH = PAGE_WIDTH - (2 * MARGIN)
-
-          # Render SVGs at high resolution
-          RENDER_WIDTH = 2600
+          RENDER_WIDTH = 3200
 
           rendered_images = []
 
@@ -258,15 +255,67 @@ jobs:
 
                       image = Image.open(png_path).convert("RGBA")
 
-                      original_width, original_height = image.size
+                      # Flatten transparency onto white
+                      white_background = Image.new(
+                          "RGBA",
+                          image.size,
+                          (255, 255, 255, 255),
+                      )
 
-                      # Always use the FULL available page width.
-                      # Never restrict individual image height.
+                      white_background.alpha_composite(image)
+                      image = white_background.convert("RGB")
+
+                      # Find the actual artwork boundaries.
+                      # Ignore nearly-white pixels to remove blank canvas.
+                      difference = ImageChops.difference(
+                          image,
+                          Image.new("RGB", image.size, "white"),
+                      )
+
+                      grayscale = difference.convert("L")
+
+                      mask = grayscale.point(
+                          lambda value: 255 if value > 8 else 0
+                      )
+
+                      bbox = mask.getbbox()
+
+                      if bbox is None:
+                          raise RuntimeError(
+                              f"No visible artwork found in {relative_path}"
+                          )
+
+                      # Add a small safety border around the artwork
+                      padding = 12
+
+                      left, top, right, bottom = bbox
+
+                      bbox = (
+                          max(0, left - padding),
+                          max(0, top - padding),
+                          min(image.width, right + padding),
+                          min(image.height, bottom + padding),
+                      )
+
+                      image = image.crop(bbox)
+
+                      print(
+                          f"Original canvas: "
+                          f"{png_path.stat().st_size} bytes"
+                      )
+
+                      print(
+                          f"Cropped artwork: "
+                          f"{image.width}x{image.height}"
+                      )
+
+                      # Scale actual artwork to maximum page width.
+                      # Preserve the original aspect ratio.
                       new_height = max(
                           1,
                           round(
-                              original_height *
-                              MAX_WIDTH / original_width
+                              image.height *
+                              MAX_WIDTH / image.width
                           ),
                       )
 
@@ -278,19 +327,14 @@ jobs:
                       rendered_images.append(image)
 
                       print(
-                          f"Rendered {relative_path}: "
-                          f"{original_width}x{original_height}"
-                      )
-
-                      print(
-                          f"Final size: "
+                          f"Final image size: "
                           f"{image.width}x{image.height}"
                       )
 
                   browser.close()
 
-              # Calculate the total required page height.
-              # The page expands instead of shrinking images.
+              # Calculate page height automatically.
+              # Never shrink the artwork to fit a fixed page.
               total_image_height = sum(
                   image.height for image in rendered_images
               )
@@ -304,18 +348,18 @@ jobs:
               )
 
               print(
-                  f"Final PDF page dimensions: "
+                  f"PDF page dimensions: "
                   f"{PAGE_WIDTH}x{PAGE_HEIGHT} pixels"
               )
 
-              # Create one custom-height white PDF page
+              # Create one white page
               sheet = Image.new(
                   "RGBA",
                   (PAGE_WIDTH, PAGE_HEIGHT),
                   (255, 255, 255, 255),
               )
 
-              # Center images horizontally, preserving full width
+              # Position images at full available width
               y = MARGIN
 
               for image in rendered_images:
@@ -325,7 +369,7 @@ jobs:
 
                   y += image.height + GAP
 
-              # Export a single-page PDF at 300 DPI
+              # Export the single-page PDF
               output_pdf.parent.mkdir(
                   parents=True,
                   exist_ok=True,
@@ -394,7 +438,7 @@ jobs:
             echo "Collected firmware for $label"
           }
 
-          # Collect firmware from release build
+          # Collect firmware from the release build
           download_firmware \
             "$GITHUB_RUN_ID" \
             "package/release" \
@@ -442,7 +486,7 @@ jobs:
               "$branch_dir" \
               "$branch"
 
-            # Get the exact commit used for firmware
+            # Get exact commit used for firmware
             head_sha=$(jq -r '.head_sha // empty' <<< "$run_json")
 
             if [[ -z "$head_sha" ]]; then
@@ -469,7 +513,7 @@ jobs:
 
             rm "$source_archive"
 
-            # Generate full-width single-page keymap PDF
+            # Generate full-width Keymap Printout
             echo "Creating Keymap-Printout.pdf for $branch..."
 
             python "$RUNNER_TEMP/create_keymap_pdf.py" \
