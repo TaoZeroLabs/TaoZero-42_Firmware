@@ -87,8 +87,19 @@ jobs:
 
           mkdir -p package/release package/branches
 
-          # Download Pandoc and its PDF dependencies
-          docker pull pandoc/latex:3.11
+          # Build Pandoc with SVG rendering support
+          cat > "$RUNNER_TEMP/Dockerfile.pandoc-svg" <<'EOF'
+          FROM pandoc/latex:3.11-debian
+          USER root
+          RUN apt-get update \
+              && apt-get install -y --no-install-recommends librsvg2-bin \
+              && rm -rf /var/lib/apt/lists/*
+          EOF
+
+          docker build \
+            -t pandoc-latex-svg:local \
+            -f "$RUNNER_TEMP/Dockerfile.pandoc-svg" \
+            "$RUNNER_TEMP"
 
           download_firmware() {
             local run_id="$1"
@@ -101,8 +112,7 @@ jobs:
 
             artifact_id=$(gh api \
               "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}/artifacts?per_page=100" \
-              --jq '.artifacts[] | select(.name == "firmware" and .expired == false) | .id' \
-              | head -n 1)
+              --jq '[.artifacts[] | select(.name == "firmware" and .expired == false)][0].id // empty')
 
             if [[ -z "$artifact_id" ]]; then
               echo "::error::Firmware artifact not found for $label"
@@ -181,53 +191,79 @@ jobs:
               "$branch"
 
             # Get the exact commit used for this firmware build
-            head_sha=$(jq -r '.head_sha' <<< "$run_json")
+            head_sha=$(jq -r '.head_sha // empty' <<< "$run_json")
 
-            if [[ -z "$head_sha" || "$head_sha" == "null" ]]; then
+            if [[ -z "$head_sha" ]]; then
               echo "::error::Could not determine commit for $branch"
               exit 1
             fi
 
             # Create temporary README directory
             readme_tmp=$(mktemp -d)
+            source_archive="/tmp/source-${run_id}.tar.gz"
 
-            echo "Downloading README for $branch..."
+            echo "Downloading source archive for $branch at $head_sha..."
 
-            # Download README from the exact firmware commit
-            if gh api --method GET \
-              -H "Accept: application/vnd.github.raw+json" \
-              "repos/${GITHUB_REPOSITORY}/readme" \
-              -f "ref=${head_sha}" \
-              > "$readme_tmp/README.md"; then
+            # Download the complete repository at the exact build commit
+            curl --fail --location --show-error \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "X-GitHub-Api-Version: 2026-03-10" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${head_sha}" \
+              --output "$source_archive"
 
-              if [[ ! -s "$readme_tmp/README.md" ]]; then
-                echo "::warning::README is empty for $branch"
-              else
+            # Extract all files, including README images and SVGs
+            tar -xzf "$source_archive" \
+              -C "$readme_tmp" \
+              --strip-components=1
 
-                echo "Converting README to PDF for $branch..."
+            rm "$source_archive"
 
-                # Convert Markdown to PDF
-                docker run --rm \
-                  --volume "$readme_tmp:/data" \
-                  --workdir /data \
-                  --user "$(id -u):$(id -g)" \
-                  pandoc/latex:3.11 \
-                  README.md -o README.pdf
+            # Find the root README
+            readme_file=$(find "$readme_tmp" \
+              -maxdepth 1 \
+              -type f \
+              \( -iname 'README.md' -o -iname 'README.markdown' \) \
+              -print -quit)
 
-                if [[ ! -s "$readme_tmp/README.pdf" ]]; then
-                  echo "::error::PDF generation failed for $branch"
-                  exit 1
-                fi
+            if [[ -z "$readme_file" ]]; then
 
-                # Place README PDF alongside firmware
-                cp "$readme_tmp/README.pdf" \
-                  "package/branches/${branch}/README.pdf"
-
-                echo "README.pdf created for $branch"
-              fi
+              echo "::warning::No README found for $branch"
 
             else
-              echo "::warning::No README found for $branch. Skipping PDF."
+
+              # Normalize the README filename
+              if [[ "$readme_file" != "$readme_tmp/README.md" ]]; then
+                cp "$readme_file" "$readme_tmp/README.md"
+              fi
+
+              # Count available SVG files
+              svg_count=$(find "$readme_tmp" \
+                -type f -iname '*.svg' | wc -l)
+
+              echo "Found $svg_count SVG files for $branch"
+
+              # Convert Markdown to PDF with SVG support
+              docker run --rm \
+                --volume "$readme_tmp:/data" \
+                --workdir /data \
+                --user "$(id -u):$(id -g)" \
+                pandoc-latex-svg:local \
+                README.md \
+                --resource-path=. \
+                -o README.pdf
+
+              if [[ ! -s "$readme_tmp/README.pdf" ]]; then
+                echo "::error::PDF generation failed for $branch"
+                exit 1
+              fi
+
+              # Place PDF alongside firmware
+              cp "$readme_tmp/README.pdf" \
+                "package/branches/${branch}/README.pdf"
+
+              echo "README.pdf created with images for $branch"
+
             fi
 
             rm -rf "$readme_tmp"
