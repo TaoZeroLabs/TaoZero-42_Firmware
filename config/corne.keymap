@@ -105,8 +105,8 @@
 
         Function {
             bindings = <
-&bt BT_SEL 0  &bt BT_SEL 1  &kp F7  &kp F8  &kp F9  &kp F10    &trans  &trans  &trans  &trans  &trans  &kp C_VOLUME_UP
-&bt BT_SEL 2  &bt BT_SEL 3  &kp F4  &kp F5  &kp F6  &kp F11    &trans  &trans  &trans  &trans  &trans  &kp C_VOL_DN
+&bt BT_SEL 0  &bt BT_SEL 1  &kp F7  &kp F8  &kp F9  &kp F10    &trans  &trans  &trans  &trans  &to 0   &kp C_VOLUME_UP
+&bt BT_SEL 2  &bt BT_SEL 3  &kp F4  &kp F5  &kp F6  &kp F11    &trans  &trans  &trans  &trans  &to 8   &kp C_VOL_DN
 &bt BT_SEL 4  &bt BT_CLR    &kp F1  &kp F2  &kp F3  &kp F12    &trans  &trans  &trans  &trans  &trans  &kp C_MUTE
                                     &trans  &trans  &trans     &trans  &trans  &trans
             >;
@@ -118,6 +118,15 @@
 &trans  &kp LG(D)  &kp LC(LS(TAB))         &kp LC(W)    &kp LC(TAB)              &kp LS(LC(T))    &trans  &kp RA(RS(ESCAPE))   &kp RG(DOWN)      &kp RA(ESCAPE)   &kp RC(N)  &trans
 &trans  &trans     &kp LC(LG(F4))          &kp LG(TAB)  &kp LC(LG(D))            &trans           &trans  &kt RS(RA(RC(TAB)))  &kp RA(F4)        &kp RA(RC(TAB))  &trans     &trans
                                            &trans       &trans                   &trans           &trans  &trans               &trans
+            >;
+        };
+
+        Bravo {
+            bindings = <
+&kp TAB           &kp Q  &kp W  &kp E                  &kp R        &kp T          &kp Y        &kp U        &kp I                      &kp O     &kp P       &kp RS(CAPSLOCK)
+&kp LEFT_CONTROL  &kp A  &kp S  &kp D                  &kp F        &kp G          &kp H        &kp J        &kp K                      &kp L     &kp DELETE  &kp RIGHT_ALT
+&kp LEFT_GUI      &kp Z  &kp X  &kp C                  &kp V        &kp B          &kp N        &kp M        &kp COLON                  &kp SEMI  &mo 6       &kp RS(RC(RIGHT_ALT))
+                                &mt LEFT_SHIFT ESCAPE  &lt 1 SPACE  &lt 3 ENTER    &lt 4 ENTER  &lt 2 SPACE  &mt RIGHT_SHIFT BACKSPACE
             >;
         };
 
