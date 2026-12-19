@@ -269,7 +269,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {t: Alpha, h: toggle}
   - VOLUME UP
   - {t: BT, h: '2'}
   - {t: BT, h: '3'}
@@ -281,7 +281,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {t: Bravo, h: toggle}
   - VOL DN
   - {t: BT, h: '4'}
   - BT CLR
@@ -344,3 +344,46 @@ layers:
   - {type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
+  Bravo:
+  - TAB
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - Sft+CAPSLOCK
+  - LEFT CONTROL
+  - A
+  - S
+  - D
+  - F
+  - G
+  - H
+  - J
+  - K
+  - L
+  - DELETE
+  - RIGHT ALT
+  - LEFT GUI
+  - Z
+  - X
+  - C
+  - V
+  - B
+  - N
+  - M
+  - ':'
+  - ;
+  - Function
+  - Sft+Ctl+RIGHT ALT
+  - {t: ESCAPE, h: LEFT SHIFT}
+  - {t: SPACE, h: NumPunc}
+  - {t: ENTER, h: Navigation}
+  - {t: ENTER, h: Mouse}
+  - {t: SPACE, h: Symbols}
+  - {t: BACKSPACE, h: RIGHT SHIFT}

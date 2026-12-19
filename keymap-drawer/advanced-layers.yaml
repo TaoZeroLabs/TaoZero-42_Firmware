@@ -33,7 +33,12 @@ draw_config:
     use.A4 { fill: #000000 !important; stroke: #000000 !important; }
 
     '
-  glyphs: {}
+  glyphs:
+    g_bksp-5: <svg viewBox="-5.00 -0.75 33.00 25.50"><path d="M9 5 H21 V19 H9 L2 12 Z" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><path d="M12.5 9.5 L17.5 14.5 M17.5 9.5 L12.5 14.5" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
+    g_del-5: <svg viewBox="0.00 0.00 24.00 24.00"><circle cx="12" cy="12" r="9" style="fill:none;stroke-width:2"/><path d="M8.5 8.5 L15.5 15.5 M15.5 8.5 L8.5 15.5" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
+    g_enter-5: <svg viewBox="-0.71 -1.00 27.43 24.00"><path d="M20 5 V13 H6 M10 9 L6 13 L10 17" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
+    g_space-5: <svg viewBox="-12.00 2.70 48.00 21.60"><path d="M3 10 V17 H21 V10" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
+    g_tab-5: <svg viewBox="-5.14 -1.71 34.29 27.43"><path d="M3 12 H18 M13 7 L18 12 L13 17 M21 5 V19" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
 layers:
   Power:
   - {}
@@ -133,3 +138,53 @@ layers:
     type: A4
   - {}
   - {}
+  Bravo:
+  - t: $$g_tab-5$$
+  - t: Q
+  - t: W
+  - t: E
+  - t: R
+  - t: T
+  - t: Y
+  - t: U
+  - t: I
+  - t: O
+  - t: P
+  - s: SHIFT
+    t: CAPSLOCK
+    type: W
+  - t: CTRL
+  - t: A
+  - t: S
+  - t: D
+  - t: F
+  - t: G
+  - t: H
+  - t: J
+  - t: K
+  - t: L
+  - t: $$g_del-5$$
+  - t: ALT
+  - t: GUI
+  - t: Z
+  - t: X
+  - t: C
+  - t: V
+  - t: B
+  - t: N
+  - t: M
+  - t: ':'
+  - t: ;
+  - {}
+  - s: CTRL
+    t: SHIFT
+    h: RIGHTALT
+    type: W
+  - t: ESC
+  - t: $$g_space-5$$
+  - t: $$g_enter-5$$
+    type: A3
+  - t: $$g_enter-5$$
+    type: A4
+  - t: $$g_space-5$$
+  - t: $$g_bksp-5$$
