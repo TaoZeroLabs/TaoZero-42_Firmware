@@ -43,6 +43,49 @@ layers:
   - {t: ENTER, h: Mouse}
   - {t: SPACE, h: Symbols}
   - {t: BACKSPACE, h: RIGHT SHIFT}
+  Bravo:
+  - TAB
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - Sft+CAPSLOCK
+  - LEFT CONTROL
+  - A
+  - S
+  - D
+  - F
+  - G
+  - H
+  - J
+  - K
+  - L
+  - DELETE
+  - RIGHT ALT
+  - LEFT GUI
+  - Z
+  - X
+  - C
+  - V
+  - B
+  - N
+  - M
+  - ':'
+  - ;
+  - Function
+  - Sft+Ctl+RIGHT ALT
+  - {t: ESCAPE, h: LEFT SHIFT}
+  - {t: SPACE, h: NumPunc}
+  - {t: ENTER, h: Navigation}
+  - {t: ENTER, h: Mouse}
+  - {t: SPACE, h: Symbols}
+  - {t: BACKSPACE, h: RIGHT SHIFT}
   NumPunc:
   - +
   - ;
@@ -344,46 +387,3 @@ layers:
   - {type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  Bravo:
-  - TAB
-  - Q
-  - W
-  - E
-  - R
-  - T
-  - Y
-  - U
-  - I
-  - O
-  - P
-  - Sft+CAPSLOCK
-  - LEFT CONTROL
-  - A
-  - S
-  - D
-  - F
-  - G
-  - H
-  - J
-  - K
-  - L
-  - DELETE
-  - RIGHT ALT
-  - LEFT GUI
-  - Z
-  - X
-  - C
-  - V
-  - B
-  - N
-  - M
-  - ':'
-  - ;
-  - Function
-  - Sft+Ctl+RIGHT ALT
-  - {t: ESCAPE, h: LEFT SHIFT}
-  - {t: SPACE, h: NumPunc}
-  - {t: ENTER, h: Navigation}
-  - {t: ENTER, h: Mouse}
-  - {t: SPACE, h: Symbols}
-  - {t: BACKSPACE, h: RIGHT SHIFT}

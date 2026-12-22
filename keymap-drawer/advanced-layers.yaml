@@ -34,12 +34,61 @@ draw_config:
 
     '
   glyphs:
-    g_bksp-5: <svg viewBox="-5.00 -0.75 33.00 25.50"><path d="M9 5 H21 V19 H9 L2 12 Z" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><path d="M12.5 9.5 L17.5 14.5 M17.5 9.5 L12.5 14.5" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
-    g_del-5: <svg viewBox="0.00 0.00 24.00 24.00"><circle cx="12" cy="12" r="9" style="fill:none;stroke-width:2"/><path d="M8.5 8.5 L15.5 15.5 M15.5 8.5 L8.5 15.5" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
-    g_enter-5: <svg viewBox="-0.71 -1.00 27.43 24.00"><path d="M20 5 V13 H6 M10 9 L6 13 L10 17" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
-    g_space-5: <svg viewBox="-12.00 2.70 48.00 21.60"><path d="M3 10 V17 H21 V10" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
-    g_tab-5: <svg viewBox="-5.14 -1.71 34.29 27.43"><path d="M3 12 H18 M13 7 L18 12 L13 17 M21 5 V19" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
+    g_bt0-5: <svg viewBox="-5.68 -4.65 38.96 31.91"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M5.5 0 C10 0 11 3.5 11 10 C11 16.5 10 20 5.5 20 C1 20 0 16.5 0 10 C0 3.5 1 0 5.5 0 Z" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>
+    g_bt1-5: <svg viewBox="-5.68 -4.65 38.96 31.91"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M1 5 L6 0 V20" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>
+    g_bt2-5: <svg viewBox="-5.68 -4.65 38.96 31.91"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M0.5 5 C0.5 2 3 0 5.5 0 C8.5 0 10.5 2 10.5 5.5 C10.5 9 7 11.5 0.5 20 H11" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>
+    g_bt3-5: <svg viewBox="-5.68 -4.65 38.96 31.91"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M1 3 C2 1 3.5 0 5.5 0 C8.5 0 10.5 2 10.5 5 C10.5 8.5 7.5 10 4.5 10 C8 10 11 11.5 11 15 C11 18.5 8.5 20 5.5 20 C3 20 1.5 19 0.5 17" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>
+    g_bt4-5: <svg viewBox="-5.68 -4.65 38.96 31.91"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M8 20 V0 L0.5 14 H11.5" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>
+    g_btX-5: <svg viewBox="-5.68 -4.65 38.96 31.91"><path d="M1.3 6.3 L11.3 16.3 L6.3 21.3 L6.3 1.3 L11.3 6.3 L1.3 16.3" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/><g transform="translate(14.6 1.3)"><path d="M0.5 0 L11 20 M11 0 L0.5 20" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none"/></g></svg>
+    g_mute-5: <svg viewBox="-3.03 -0.71 31.06 25.41"><path d="M2.5 9 H7 L12.5 4 V20 L7 15 H2.5 Z" stroke="none"/><path d="M16 9 L22 15 M22 9 L16 15" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
+    g_vol_dn-5: <svg viewBox="-2.41 -0.71 26.82 25.41"><path d="M2.5 9 H7 L12.5 4 V20 L7 15 H2.5 Z" stroke="none"/><path d="M16 8.5 A5 5 0 0 1 16 15.5" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
+    g_vol_up-5: <svg viewBox="-3.03 -0.71 31.06 25.41"><path d="M2.5 9 H7 L12.5 4 V20 L7 15 H2.5 Z" stroke="none"/><path d="M16 8.5 A5 5 0 0 1 16 15.5" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><path d="M18.5 5.5 A9 9 0 0 1 18.5 18.5" style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>
 layers:
+  Function:
+  - t: $$g_bt0-5$$
+  - t: $$g_bt1-5$$
+  - t: F7
+  - t: F8
+  - t: F9
+  - t: F10
+  - {}
+  - {}
+  - {}
+  - {}
+  - {}
+  - t: $$g_vol_up-5$$
+  - t: $$g_bt2-5$$
+  - t: $$g_bt3-5$$
+  - t: F4
+  - t: F5
+  - t: F6
+  - t: F11
+  - {}
+  - {}
+  - {}
+  - {}
+  - {}
+  - t: $$g_vol_dn-5$$
+  - t: $$g_bt4-5$$
+  - t: $$g_btX-5$$
+  - t: F1
+  - t: F2
+  - t: F3
+  - t: F12
+  - {}
+  - {}
+  - {}
+  - {}
+  - {}
+  - t: $$g_mute-5$$
+  - {}
+  - {}
+  - t: PWR
+    type: A4
+  - {}
+  - t: PWR
+    type: A3
+  - {}
   Power:
   - {}
   - {}
@@ -132,59 +181,9 @@ layers:
   - {}
   - {}
   - {}
-  - t: PWR
-    type: A3
-  - t: PWR
+  - t: MOUS
     type: A4
   - {}
-  - {}
-  Bravo:
-  - t: $$g_tab-5$$
-  - t: Q
-  - t: W
-  - t: E
-  - t: R
-  - t: T
-  - t: Y
-  - t: U
-  - t: I
-  - t: O
-  - t: P
-  - s: SHIFT
-    t: CAPSLOCK
-    type: W
-  - t: CTRL
-  - t: A
-  - t: S
-  - t: D
-  - t: F
-  - t: G
-  - t: H
-  - t: J
-  - t: K
-  - t: L
-  - t: $$g_del-5$$
-  - t: ALT
-  - t: GUI
-  - t: Z
-  - t: X
-  - t: C
-  - t: V
-  - t: B
-  - t: N
-  - t: M
-  - t: ':'
-  - t: ;
-  - {}
-  - s: CTRL
-    t: SHIFT
-    h: RIGHTALT
-    type: W
-  - t: ESC
-  - t: $$g_space-5$$
-  - t: $$g_enter-5$$
+  - t: NAV
     type: A3
-  - t: $$g_enter-5$$
-    type: A4
-  - t: $$g_space-5$$
-  - t: $$g_bksp-5$$
+  - {}
