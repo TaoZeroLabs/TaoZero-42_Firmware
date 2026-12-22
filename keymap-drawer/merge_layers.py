@@ -47,11 +47,11 @@ HOLD_POS = 9        # spot for the hold part of a hold-tap: mod-tap holds (shift
 # reorder layers, update the numbers here - the build log prints which name each number points to.)
 LAYERS = {
     0: {"pos": 3, "color": WHITE},                    # Alpha
-    1: {"pos": 7, "color": RED},                      # NumPunc
-    2: {"pos": 1, "color": GREEN},                    # Symbols
-    4: {"pos": 9, "color": WHITE, "label": "MOUS"},   # Mouse
-    3: {"pos": 9, "color": WHITE, "label": "NAV"},    # Navigation
-    6: {"pos": 9, "color": BLUE, "size": 16},         # Function
+    2: {"pos": 7, "color": RED},                      # NumPunc
+    3: {"pos": 1, "color": GREEN},                    # Symbols
+    5: {"pos": 9, "color": WHITE, "label": "MOUS"},   # Mouse
+    4: {"pos": 9, "color": WHITE, "label": "NAV"},    # Navigation
+    7: {"pos": 9, "color": BLUE, "size": 16},         # Function
 }
 
 # Functions that are never shown from non-base layers (none: every legend is shown if it has a spot)
