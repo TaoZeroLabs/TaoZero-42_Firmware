@@ -20,17 +20,17 @@ draw_config:
 
     text.W { font-size: 12px; }
 
-    rect.A3 { fill: #ffffff; }
-
-    text.A3 { fill: #000000 !important; }
-
-    use.A3 { fill: #000000 !important; stroke: #000000 !important; }
-
     rect.A4 { fill: #ffffff; }
 
     text.A4 { fill: #000000 !important; }
 
     use.A4 { fill: #000000 !important; stroke: #000000 !important; }
+
+    rect.A5 { fill: #ffffff; }
+
+    text.A5 { fill: #000000 !important; }
+
+    use.A5 { fill: #000000 !important; stroke: #000000 !important; }
 
     '
   glyphs: {}
@@ -128,8 +128,8 @@ layers:
   - {}
   - {}
   - t: PWR
-    type: A3
-  - t: PWR
     type: A4
+  - t: PWR
+    type: A5
   - {}
   - {}
