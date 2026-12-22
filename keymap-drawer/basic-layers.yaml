@@ -233,7 +233,8 @@ layers:
   - br: $$g_del-3$$
     tl: $$g_bksp-7$$
     type: P3L0 P7L2 A7
-  - type: A7
+  - h: INS
+    type: P2L0 A7
   - br: J
     bl: '['
     tr: $$g_fwd-9$$
@@ -334,7 +335,7 @@ layers:
     tl: ''''
     tr: '?'
     type: P2L0 P7L2 P9L3
-  - h: ALT
+  - h: AGR
     tl: '"'
     type: P2L0 P7L2
   - br: H

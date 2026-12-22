@@ -359,8 +359,9 @@ use.A7 { fill: #ffffff !important; stroke: #ffffff !important; }
 <use href="#g_bksp-7" xlink:href="#g_bksp-7" x="-23" y="-23" height="24" width="31.058823529411764" class="key P3L0 P7L2 A7 tl glyph g_bksp-7"/>
 <use href="#g_del-3" xlink:href="#g_del-3" x="-1" y="-1" height="24" width="24.0" class="key P3L0 P7L2 A7 br glyph g_del-3"/>
 </g>
-<g transform="translate(684, 54)" class="key A7 keypos-6">
-<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key A7"/>
+<g transform="translate(684, 54)" class="key P2L0 A7 keypos-6">
+<rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P2L0 A7"/>
+<text x="0" y="23" class="key P2L0 A7 hold">INS</text>
 </g>
 <g transform="translate(756, 45)" class="key P1L3 P3L0 P7L4 P9L5 keypos-7">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P1L3 P3L0 P7L4 P9L5"/>
@@ -510,7 +511,7 @@ use.A7 { fill: #ffffff !important; stroke: #ffffff !important; }
 </g>
 <g transform="translate(684, 198)" class="key P2L0 P7L2 keypos-30">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P2L0 P7L2"/>
-<text x="0" y="23" class="key P2L0 P7L2 hold">ALT</text>
+<text x="0" y="23" class="key P2L0 P7L2 hold">AGR</text>
 <text x="-23" y="-23" class="key P2L0 P7L2 tl">&quot;</text>
 </g>
 <g transform="translate(756, 189)" class="key P1L3 P3L0 P9L4 keypos-31">
