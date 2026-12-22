@@ -3,7 +3,7 @@ Current features:
 -Mouse keys  
 -ZMK studio  
 -5min deep sleep  
--Battery LED indicator blinks
+-Battery LED indicator blinks  
 -Custom Bluetooth name 
 
 Download firmware in Releases.  
