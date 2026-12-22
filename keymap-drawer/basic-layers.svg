@@ -330,7 +330,7 @@ use.A7 { fill: #ffffff !important; stroke: #ffffff !important; }
 <g transform="translate(108, 63)" class="key P3L0 P7L2 P9L7 keypos-1">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P3L0 P7L2 P9L7"/>
 <text x="-23" y="-23" class="key P3L0 P7L2 P9L7 tl">;</text>
-<use href="#g_bt1-9" xlink:href="#g_bt1-9" x="-6" y="-23" height="24" width="29.30241303666562" class="key P3L0 P7L2 P9L7 tr glyph g_bt1-9"/>
+<use href="#g_bt3-9" xlink:href="#g_bt3-9" x="-6" y="-23" height="24" width="29.30241303666562" class="key P3L0 P7L2 P9L7 tr glyph g_bt3-9"/>
 <text x="23" y="23" class="key P3L0 P7L2 P9L7 br">V</text>
 </g>
 <g transform="translate(180, 45)" class="key P1L3 P3L0 P7L2 P9L4 keypos-2">
@@ -398,12 +398,12 @@ use.A7 { fill: #ffffff !important; stroke: #ffffff !important; }
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P2L0 P7L2 P9L7"/>
 <text x="0" y="23" class="key P2L0 P7L2 P9L7 hold">CTRL</text>
 <text x="-23" y="-23" class="key P2L0 P7L2 P9L7 tl">-</text>
-<use href="#g_bt2-9" xlink:href="#g_bt2-9" x="-6" y="-23" height="24" width="29.30241303666562" class="key P2L0 P7L2 P9L7 tr glyph g_bt2-9"/>
+<use href="#g_bt1-9" xlink:href="#g_bt1-9" x="-6" y="-23" height="24" width="29.30241303666562" class="key P2L0 P7L2 P9L7 tr glyph g_bt1-9"/>
 </g>
 <g transform="translate(108, 135)" class="key P3L0 P7L2 P9L7 keypos-13">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P3L0 P7L2 P9L7"/>
 <text x="-23" y="-23" class="key P3L0 P7L2 P9L7 tl">0</text>
-<use href="#g_bt3-9" xlink:href="#g_bt3-9" x="-6" y="-23" height="24" width="29.30241303666562" class="key P3L0 P7L2 P9L7 tr glyph g_bt3-9"/>
+<use href="#g_bt4-9" xlink:href="#g_bt4-9" x="-6" y="-23" height="24" width="29.30241303666562" class="key P3L0 P7L2 P9L7 tr glyph g_bt4-9"/>
 <text x="23" y="23" class="key P3L0 P7L2 P9L7 br">A</text>
 </g>
 <g transform="translate(180, 117)" class="key P1L3 P3L0 P7L2 P9L5 keypos-14">
@@ -474,7 +474,7 @@ use.A7 { fill: #ffffff !important; stroke: #ffffff !important; }
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P2L0 P7L2 P9L7"/>
 <text x="0" y="23" class="key P2L0 P7L2 P9L7 hold">GUI</text>
 <text x="-23" y="-23" class="key P2L0 P7L2 P9L7 tl">=</text>
-<use href="#g_bt4-9" xlink:href="#g_bt4-9" x="-6" y="-23" height="24" width="29.30241303666562" class="key P2L0 P7L2 P9L7 tr glyph g_bt4-9"/>
+<use href="#g_bt2-9" xlink:href="#g_bt2-9" x="-6" y="-23" height="24" width="29.30241303666562" class="key P2L0 P7L2 P9L7 tr glyph g_bt2-9"/>
 </g>
 <g transform="translate(108, 207)" class="key P3L0 P7L2 P9L7 keypos-25">
 <rect rx="6" ry="6" x="-34" y="-34" width="68" height="68" class="key P3L0 P7L2 P9L7"/>

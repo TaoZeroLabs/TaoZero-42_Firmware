@@ -303,7 +303,7 @@ layers:
   - {t: ▽, type: trans}
   Function:
   - {t: BT, h: '0'}
-  - {t: BT, h: '1'}
+  - {t: BT, h: '3'}
   - F7
   - F8
   - F9
@@ -314,8 +314,8 @@ layers:
   - {t: ▽, type: trans}
   - {t: Alpha, h: toggle}
   - VOLUME UP
-  - {t: BT, h: '2'}
-  - {t: BT, h: '3'}
+  - {t: BT, h: '1'}
+  - {t: BT, h: '4'}
   - F4
   - F5
   - F6
@@ -326,7 +326,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: Bravo, h: toggle}
   - VOL DN
-  - {t: BT, h: '4'}
+  - {t: BT, h: '2'}
   - BT CLR
   - F1
   - F2

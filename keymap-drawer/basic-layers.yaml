@@ -213,7 +213,7 @@ layers:
     type: P3L0 P7L2 P9L7
   - br: V
     tl: ;
-    tr: $$g_bt1-9$$
+    tr: $$g_bt3-9$$
     type: P3L0 P7L2 P9L7
   - br: W
     tl: '7'
@@ -258,11 +258,11 @@ layers:
     type: P3L0 P9L7
   - h: CTRL
     tl: '-'
-    tr: $$g_bt2-9$$
+    tr: $$g_bt1-9$$
     type: P2L0 P7L2 P9L7
   - br: A
     tl: '0'
-    tr: $$g_bt3-9$$
+    tr: $$g_bt4-9$$
     type: P3L0 P7L2 P9L7
   - br: R
     tl: '4'
@@ -310,7 +310,7 @@ layers:
     type: P2L0 P9L7
   - h: GUI
     tl: '='
-    tr: $$g_bt4-9$$
+    tr: $$g_bt2-9$$
     type: P2L0 P7L2 P9L7
   - br: Z
     tl: ','
