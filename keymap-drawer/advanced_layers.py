@@ -17,7 +17,7 @@ import sys
 
 import yaml
 
-from layer_common import BASE_CSS, FIELD, WHITE, Resolver, draw_config, glyph_variant, ink_for, norm, split, write_view
+from layer_common import BASE_CSS, FIELD, WHITE, Resolver, draw_config, glyph_variant, ink_for, modifier_label, norm, split, write_view
 
 # ============================== SETTINGS ==============================
 BASE = 0            # layer number of the base layer ("Alpha"): where the Nav / Mouse keys are found
@@ -117,7 +117,7 @@ for n in range(ADV_START, len(nums)):
         key, tokens = {}, []
         tap, _ = split(k)
         if tap and tap.lower() not in R.low_names:
-            mods, name = parse_combo(tap)
+            mods, name = (frozenset(), tap) if modifier_label(tap) else parse_combo(tap)
             words = index.get((mods, name))
             if words is None and mods:
                 words = fallback_words(mods, name)

@@ -41,6 +41,12 @@ SYMBOLS = [
 ]
 # normalized binding text -> short text (for functions with no good symbol)
 TEXTS = [
+    (r"INSERT|INS", "INS"),
+    (r"PRINT ?SCREEN|PSCRN|PSCR|PRTSCN?|PRT", "PRT"),
+    (r"SCROLL ?LOCK|SLCK|SLK", "SLK"),
+    (r"NUM ?LOCK|KP NUM ?LOCK|NLCK|NUM", "NUM"),
+    (r"PAUSE(?: BREAK)?|BREAK|PAU", "PAU"),
+    (r"APPLICATION|MENU|APP", "APP"),
     (SIDE + r"(?:CTRL|CONTROL)", "CTRL"),
     (SIDE + r"(?:GUI|WIN|WINDOWS|CMD|COMMAND|META|SUPER)", "GUI"),
     (SIDE + r"(?:ALT|OPT|OPTION)", "ALT"),
@@ -180,6 +186,33 @@ def write_view(path, config, layers):
                    allow_unicode=True, sort_keys=False, width=10 ** 6)
 
 
+MODIFIER_CODES = {
+    "CTL": "C", "CTRL": "C", "CONTROL": "C",
+    "ALT": "A", "ALTGR": "A", "OPT": "A", "OPTION": "A",
+    "SHIFT": "S", "SFT": "S", "SHFT": "S",
+    "GUI": "G", "WIN": "G", "WINDOWS": "G", "META": "G", "SUPER": "G",
+    "CMD": "G", "COMMAND": "G", "MEH": "ACS", "HYPER": "ACGS",
+}
+MODIFIER_LABELS = {"AC": "CA", "CS": "CS", "AS": "AS", "ACS": "MEH",
+                   "ACG": "CAG", "ACGS": "HYP"}
+
+
+def modifier_label(text):
+    """Only abbreviate pure modifiers. Keep the final key of shortcuts intact."""
+    name = norm(text)
+    if name in ("ALTGR", "ALT GR", "RIGHT ALT", "RALT"):
+        return "AGR"
+    codes = set()
+    for part in name.split("+"):
+        part = part.strip()
+        if part not in MODIFIER_CODES:
+            part = re.sub(r"^(?:LEFT |RIGHT |L|R)", "", part)
+        if part not in MODIFIER_CODES:
+            return None
+        codes.update(MODIFIER_CODES[part])
+    return MODIFIER_LABELS.get("".join(sorted(codes)))
+
+
 class Resolver:
     """Turns parsed keymap-drawer legends into symbols (svg glyphs) or short text."""
 
@@ -216,6 +249,9 @@ class Resolver:
         for pattern, glyph in SYMBOLS:
             if re.fullmatch(pattern, n):
                 return ("glyph", glyph)
+        label = modifier_label(n)
+        if label:
+            return ("text", label)
         for pattern, text in TEXTS:
             if re.fullmatch(pattern, n):
                 return ("text", text or tap)
@@ -227,6 +263,9 @@ class Resolver:
     @staticmethod
     def resolve_hold(hold):
         """Symbol or text for the hold part of a hold-tap (shift, ctrl, ...)."""
+        label = modifier_label(hold)
+        if label:
+            return ("text", label)
         for pattern, legend in HOLDS:
             if re.fullmatch(pattern, norm(hold)):
                 return legend
