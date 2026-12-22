@@ -52,10 +52,12 @@ TEXTS = [
     (r"MEH", "MEH"),
     (r"HYPER|HYP", "HYP"),
     (r"INSERT|INS", "INS"),
+    (r"PRINT ?SCREEN|PSCRN|PSCR|PRTSCN?|PRT", "PRT"),
+    (r"SCROLL ?LOCK|SLCK|SLK", "SLK"),
+    (r"NUM ?LOCK|KP NUM ?LOCK|KP NUM|KP NLCK|NLCK|NUM", "NUM"),
+    (r"PAUSE(?: ?BREAK)?|BREAK|PAU", "PAU"),
+    (r"APPLICATION|MENU|APP", "APP"),
     (r"RETURN2|RET2", "RET2"),
-    (r"SCROLL ?LOCK|SLCK", "SCRL"),
-    (r"PRINT ?SCREEN|PSCRN", "PRTSC"),
-    (r"PAUSE ?BREAK", "PAUS"),
     (r"LOCKING CAPS|LCAPS", "LCAP"),
     (r"LOCKING SCROLL|LSLCK", "LSCR"),
     (r"LOCKING NUM|LNLCK", "LNUM"),
@@ -70,7 +72,6 @@ TEXTS = [
     (r"EXSEL", "EXSL"),
     (r"ALT ERASE", "ERASE"),
     (r"K EDIT", "EDIT"),
-    (r"KP NUMLOCK|KP NUM|KP NLCK", "NUMLK"),
     (r"K MENU", "MENU"),
     (r"K SELECT", "SEL"),
     (r"K EXECUTE|K EXEC", "EXEC"),
@@ -217,6 +218,33 @@ def write_view(path, config, layers):
                    allow_unicode=True, sort_keys=False, width=10 ** 6)
 
 
+MODIFIER_CODES = {
+    "CTL": "C", "CTRL": "C", "CONTROL": "C",
+    "ALT": "A", "ALTGR": "A", "OPT": "A", "OPTION": "A",
+    "SHIFT": "S", "SFT": "S", "SHFT": "S",
+    "GUI": "G", "WIN": "G", "WINDOWS": "G", "META": "G", "SUPER": "G",
+    "CMD": "G", "COMMAND": "G", "MEH": "ACS", "HYPER": "ACGS",
+}
+MODIFIER_LABELS = {"AC": "CA", "CS": "CS", "AS": "AS", "ACS": "MEH",
+                   "ACG": "CAG", "ACGS": "HYP"}
+
+
+def modifier_label(text):
+    """Only abbreviate pure modifiers. Keep the final key of shortcuts intact."""
+    name = norm(text)
+    if name in ("ALTGR", "ALT GR", "RIGHT ALT", "RALT"):
+        return "AGR"
+    codes = set()
+    for part in name.split("+"):
+        part = part.strip()
+        if part not in MODIFIER_CODES:
+            part = re.sub(r"^(?:LEFT |RIGHT |L|R)", "", part)
+        if part not in MODIFIER_CODES:
+            return None
+        codes.update(MODIFIER_CODES[part])
+    return MODIFIER_LABELS.get("".join(sorted(codes)))
+
+
 class Resolver:
     """Turns parsed keymap-drawer legends into symbols (svg glyphs) or short text."""
 
@@ -245,6 +273,10 @@ class Resolver:
         if not tap or tap.lower() in self.low_names:        # empty, or a layer name (&mo / &to)
             return None
         n = norm(tap)
+
+        label = modifier_label(n)
+        if label:
+            return ("text", label)
 
         # keymap-drawer formats the built-in ZMK modifier combinations as
         # "Meh+ A" and "Hyper+ A". Keep the modified key visible while shortening
@@ -283,6 +315,9 @@ class Resolver:
     @staticmethod
     def resolve_hold(hold):
         """Symbol or text for the hold part of a hold-tap (shift, ctrl, ...)."""
+        label = modifier_label(hold)
+        if label:
+            return ("text", label)
         for pattern, legend in HOLDS:
             if re.fullmatch(pattern, norm(hold)):
                 return legend

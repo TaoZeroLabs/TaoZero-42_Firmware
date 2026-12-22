@@ -17,21 +17,21 @@ import sys
 
 import yaml
 
-from layer_common import BASE_CSS, FIELD, WHITE, Resolver, draw_config, glyph_variant, ink_for, norm, split, write_view
+from layer_common import BASE_CSS, FIELD, WHITE, Resolver, draw_config, glyph_variant, ink_for, modifier_label, norm, split, write_view
 
 # ============================== SETTINGS ==============================
 BASE = 0            # layer number of the base layer ("Alpha"): where the Nav / Mouse keys are found
-ADV_START = 7       # first layer number shown (the Power layer)
+ADV_START = 8       # first layer number shown (the Power layer)
 HOTKEYS = "hotkeys-windows.yaml"   # hotkey index (next to this script); one index per operating system
 WORD_SIZE = 12      # font size (px) of hotkey words
 # layer number -> color of the keys that activate it (+ their default label)
 ACTIVATORS = {
-    3: {"color": WHITE, "label": "NAV"},    # Navigation
-    4: {"color": WHITE, "label": "MOUS"},   # Mouse
+    4: {"color": WHITE, "label": "NAV"},    # Navigation
+    5: {"color": WHITE, "label": "MOUS"},   # Mouse
 }
 # shown layer number -> label on those keys while that layer is drawn (the keys you hold to reach it)
 LAYER_LABELS = {
-    7: "PWR",                                # Power
+    8: "PWR",                                # Power
 }
 # ======================================================================
 
@@ -117,7 +117,7 @@ for n in range(ADV_START, len(nums)):
         key, tokens = {}, []
         tap, _ = split(k)
         if tap and tap.lower() not in R.low_names:
-            mods, name = parse_combo(tap)
+            mods, name = (frozenset(), tap) if modifier_label(tap) else parse_combo(tap)
             words = index.get((mods, name))
             if words is None and mods:
                 words = fallback_words(mods, name)
