@@ -1,0 +1,6 @@
+if SHIELD_TAOZERO_TEST
+
+config ZMK_KEYBOARD_NAME
+    default "TaoZero Test"
+
+endif
