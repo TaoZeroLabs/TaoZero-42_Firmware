@@ -1,3 +1,4 @@
 include:
   - board: seeeduino_xiao_ble
     shield: taozero_test
+    artifact-name: taozero-left-grouped
